@@ -31,7 +31,7 @@ msgstr ""
 #, kde-format
 msgctxt "Copyright text, keep the © symbol and the en dash for the year range"
 msgid "© 2025–%1 Drawy authors"
-msgstr ""
+msgstr "© 2025–%1 Drawy 作者"
 
 #: apps/main.cpp:51
 #, kde-format
@@ -64,7 +64,7 @@ msgstr ""
 #: apps/main.cpp:53
 #, kde-format
 msgid "GSoc 2026 developper (Improve text component)"
-msgstr ""
+msgstr "GSoc 2026 开发者（改进文本组件）"
 
 #: apps/main.cpp:54
 #, kde-format
@@ -75,7 +75,7 @@ msgstr ""
 #: apps/main.cpp:54
 #, kde-format
 msgid "Bug Fixing. Import/Export Files"
-msgstr ""
+msgstr "缺陷修复、导入/导出文件"
 
 #: apps/main.cpp:64
 #, kde-format
@@ -106,7 +106,7 @@ msgstr "更改不透明度"
 #: gui/properties/property.cpp:123
 #, kde-format
 msgid "Change Font Family"
-msgstr ""
+msgstr "更改字体"
 
 #: gui/properties/property.cpp:125
 #, kde-format
@@ -116,7 +116,7 @@ msgstr "更改字体大小"
 #: gui/properties/property.cpp:127
 #, kde-format
 msgid "Change Font Style"
-msgstr ""
+msgstr "更改字体样式"
 
 #: gui/properties/property.cpp:129
 #, kde-format
@@ -137,12 +137,12 @@ msgstr "更改描边样式"
 #: gui/properties/property.cpp:135
 #, kde-format
 msgid "Change Background Color"
-msgstr ""
+msgstr "更改背景颜色"
 
 #: gui/properties/property.cpp:137
 #, kde-format
 msgid "Change Background Style"
-msgstr ""
+msgstr "更改背景样式"
 
 #: gui/properties/property.cpp:139
 #, kde-format
@@ -172,7 +172,7 @@ msgstr "更改边角矩形类型"
 #: gui/properties/property.cpp:152
 #, kde-format
 msgid "Change List Style"
-msgstr ""
+msgstr "更改列表样式"
 
 #: plugins/basicshapes/basicshapesplugin.cpp:31
 #, kde-format
@@ -226,12 +226,12 @@ msgstr "插入对象"
 #: widgets/command/lineresizeitemcommand.cpp:77
 #, kde-format
 msgid "Resize Line"
-msgstr ""
+msgstr "调整线段"
 
 #: widgets/command/lockcommand.cpp:36
 #, kde-format
 msgid "Change Lock"
-msgstr ""
+msgstr "更改锁定状态"
 
 #: widgets/command/moveitemcommand.cpp:72
 #, kde-format
@@ -287,13 +287,13 @@ msgstr "重置缩放"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Manage Pages"
-msgstr ""
+msgstr "管理页面"
 
 #: widgets/components/bottomleftwidgets.cpp:135
 #, kde-format
 msgctxt "@action:button page name"
 msgid "%1"
-msgstr ""
+msgstr "%1"
 
 #: widgets/components/toolbar.cpp:63
 #, kde-format
@@ -412,7 +412,7 @@ msgctxt ""
 "Reason for inhibiting the screensaver activation, when the presentation mode "
 "is active"
 msgid "Giving a presentation"
-msgstr ""
+msgstr "正在进行演示"
 
 #: widgets/dialog/configuresettingsdialog.cpp:39
 #, kde-format
@@ -435,12 +435,12 @@ msgstr "输入"
 #: widgets/dialog/configuresettingsdialog.cpp:58
 #, kde-format
 msgid "Misc"
-msgstr ""
+msgstr "其他"
 
 #: widgets/dialog/general/autosavewidget.cpp:22
 #, kde-format
 msgid "Session"
-msgstr ""
+msgstr "会话"
 
 #: widgets/dialog/general/autosavewidget.cpp:30
 #, kde-format
@@ -527,25 +527,25 @@ msgstr "控制压力与线宽的关系。"
 #: widgets/dialog/input/selectionsettingswidget.cpp:14
 #, kde-format
 msgid "Selection Settings"
-msgstr ""
+msgstr "选择设置"
 
 #: widgets/dialog/input/selectionsettingswidget.cpp:15
 #, kde-format
 msgctxt "@option:radio"
 msgid "Select items fully contained"
-msgstr ""
+msgstr "选择完全包含于框内的项"
 
 #: widgets/dialog/input/selectionsettingswidget.cpp:16
 #, kde-format
 msgctxt "@option:radio"
 msgid "Select items mostly contained"
-msgstr ""
+msgstr "选择大部分包含于框内的项"
 
 #: widgets/dialog/input/selectionsettingswidget.cpp:17
 #, kde-format
 msgctxt "@option:radio"
 msgid "Select items on overlap"
-msgstr ""
+msgstr "选择与框重叠的项"
 
 #: widgets/dialog/input/selectionsettingswidget.cpp:19
 #, kde-format
@@ -557,13 +557,13 @@ msgstr "只有元素完全位于选区内才能被选中"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Items mostly in the selection box will be selected"
-msgstr ""
+msgstr "大部分位于选择框内的项将被选中"
 
 #: widgets/dialog/input/selectionsettingswidget.cpp:21
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Any item touching the selection box will be selected"
-msgstr ""
+msgstr "任何触及选择框的项都会被选中"
 
 #: widgets/dialog/misc/powermanagerwidget.cpp:13
 #, kde-format
@@ -590,7 +590,7 @@ msgstr "启用调试模式"
 #: widgets/jobs/deserializejob.cpp:87
 #, kde-format
 msgid "Page 1"
-msgstr ""
+msgstr "页面 1"
 
 #: widgets/keybindings/actionmanager.cpp:93
 #: widgets/keybindings/actionmanager.cpp:98
@@ -603,7 +603,7 @@ msgstr "导出为图像"
 #, kde-format
 msgctxt "@action"
 msgid "Group Items"
-msgstr ""
+msgstr "组合项目"
 
 #: widgets/keybindings/actionmanager.cpp:103
 #, kde-format
@@ -627,67 +627,67 @@ msgstr "清空画布"
 #, kde-format
 msgctxt "@action"
 msgid "Freeform Tool"
-msgstr ""
+msgstr "自由曲线工具"
 
 #: widgets/keybindings/actionmanager.cpp:116
 #, kde-format
 msgctxt "@action"
 msgid "Eraser Tool"
-msgstr ""
+msgstr "橡皮擦工具"
 
 #: widgets/keybindings/actionmanager.cpp:117
 #, kde-format
 msgctxt "@action"
 msgid "Selection Tool"
-msgstr ""
+msgstr "选择工具"
 
 #: widgets/keybindings/actionmanager.cpp:118
 #, kde-format
 msgctxt "@action"
 msgid "Rectangle Tool"
-msgstr ""
+msgstr "矩形工具"
 
 #: widgets/keybindings/actionmanager.cpp:119
 #, kde-format
 msgctxt "@action"
 msgid "Ellipse Tool"
-msgstr ""
+msgstr "椭圆工具"
 
 #: widgets/keybindings/actionmanager.cpp:120
 #, kde-format
 msgctxt "@action"
 msgid "Line Tool"
-msgstr ""
+msgstr "直线工具"
 
 #: widgets/keybindings/actionmanager.cpp:121
 #, kde-format
 msgctxt "@action"
 msgid "Text Tool"
-msgstr ""
+msgstr "文本工具"
 
 #: widgets/keybindings/actionmanager.cpp:122
 #, kde-format
 msgctxt "@action"
 msgid "Arrow Tool"
-msgstr ""
+msgstr "箭头工具"
 
 #: widgets/keybindings/actionmanager.cpp:123
 #, kde-format
 msgctxt "@action"
 msgid "Move Tool"
-msgstr ""
+msgstr "移动工具"
 
 #: widgets/keybindings/actionmanager.cpp:124
 #, kde-format
 msgctxt "@action"
 msgid "Image Tool"
-msgstr ""
+msgstr "图片工具"
 
 #: widgets/keybindings/actionmanager.cpp:125
 #, kde-format
 msgctxt "@action"
 msgid "Diamond Tool"
-msgstr ""
+msgstr "菱形工具"
 
 #: widgets/keybindings/actionmanager.cpp:127
 #, kde-format
@@ -753,66 +753,66 @@ msgstr "靠右对齐"
 #, kde-format
 msgctxt "@action"
 msgid "Lock"
-msgstr ""
+msgstr "锁定"
 
 #: widgets/keybindings/actionmanager.cpp:161
 #, kde-format
 msgctxt "@action"
 msgid "Unlock"
-msgstr ""
+msgstr "解锁"
 
 #: widgets/keybindings/actionmanager.cpp:163
 #, kde-format
 msgctxt "@action"
 msgid "Add to Library"
-msgstr ""
+msgstr "添加到库"
 
 #: widgets/keybindings/actionmanager.cpp:166
 #, kde-format
 msgctxt "@action"
 msgid "Create New Page"
-msgstr ""
+msgstr "新建页面"
 
 #: widgets/keybindings/actionmanager.cpp:171 widgets/page/pageslistview.cpp:154
 #, kde-format
 msgctxt "@action"
 msgid "Delete Page"
-msgstr ""
+msgstr "删除页面"
 
 #: widgets/keybindings/actionmanager.cpp:173
 #, kde-format
 msgctxt "@action"
 msgid "Next Page"
-msgstr ""
+msgstr "下一页"
 
 #: widgets/keybindings/actionmanager.cpp:179
 #, kde-format
 msgctxt "@action"
 msgid "Previous Page"
-msgstr ""
+msgstr "上一页"
 
 #: widgets/keybindings/actionmanager.cpp:185
 #, kde-format
 msgctxt "@action"
 msgid "Debug"
-msgstr ""
+msgstr "调试"
 
 #: widgets/keybindings/actionmanager.cpp:187
 #, kde-format
 msgctxt "@action"
 msgid "What's new"
-msgstr ""
+msgstr "更新内容"
 
 #: widgets/keybindings/actionmanager.cpp:580
 #, kde-format
 msgid "Untitled.%1"
-msgstr ""
+msgstr "未命名.%1"
 
 #: widgets/keybindings/actionmanager.cpp:582
 #: widgets/keybindings/actionmanager.cpp:658
 #, kde-format
 msgid "Drawy (*.%1)"
-msgstr ""
+msgstr "Drawy 文件 (*.%1)"
 
 #: widgets/keybindings/actionmanager.cpp:583
 #, kde-format
@@ -841,12 +841,12 @@ msgstr "打开文件"
 #: widgets/keybindings/actionmanager.cpp:674
 #, kde-format
 msgid "Untitled.svg"
-msgstr ""
+msgstr "未命名.svg"
 
 #: widgets/keybindings/actionmanager.cpp:677
 #, kde-format
 msgid "SVG (*.svg)"
-msgstr ""
+msgstr "SVG 文件 (*.svg)"
 
 #: widgets/keybindings/actionmanager.cpp:678
 #, kde-format
@@ -872,53 +872,53 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Action Required"
-msgstr ""
+msgstr "需要操作"
 
 #: widgets/keybindings/actionmanager.cpp:765
 #, kde-format
 msgid "Unable to load \"%1\"."
-msgstr ""
+msgstr "无法加载“%1”。"
 
 #: widgets/keybindings/actionmanager.cpp:765
 #, kde-format
 msgctxt "@title:window"
 msgid "Load File"
-msgstr ""
+msgstr "加载文件"
 
 #: widgets/keybindings/actionmanager.cpp:794
 #, kde-format
 msgid "Do you really want to delete the page \"%1\" and its content?"
-msgstr ""
+msgstr "确定要删除页面“%1”及其内容吗？"
 
 #: widgets/keybindings/actionmanager.cpp:795
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Page"
-msgstr ""
+msgstr "删除页面"
 
 #: widgets/page/page.cpp:43
 #, kde-format
 msgctxt "@label default page name"
 msgid "Page %1"
-msgstr ""
+msgstr "页面 %1"
 
 #: widgets/page/pageslistview.cpp:141
 #, kde-format
 msgctxt "@action"
 msgid "Rename…"
-msgstr ""
+msgstr "重命名…"
 
 #: widgets/page/pageslistview.cpp:144
 #, kde-format
 msgctxt "@action"
 msgid "Move Up"
-msgstr ""
+msgstr "上移"
 
 #: widgets/page/pageslistview.cpp:148
 #, kde-format
 msgctxt "@action"
 msgid "Move Down"
-msgstr ""
+msgstr "下移"
 
 #: widgets/properties/widgets/actionswidget.cpp:30
 #, kde-format
@@ -930,13 +930,13 @@ msgstr "删除选中内容"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Group selection"
-msgstr ""
+msgstr "组合所选项目"
 
 #: widgets/properties/widgets/actionswidget.cpp:32
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Ungroup selection"
-msgstr ""
+msgstr "取消组合所选项目"
 
 #: widgets/properties/widgets/alignmentwidget.cpp:64
 #, kde-format
@@ -947,7 +947,7 @@ msgstr "对齐"
 #, kde-format
 msgctxt "Tooltip for arrow head"
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: widgets/properties/widgets/arrowtypewidget.cpp:42
 #, kde-format
@@ -971,7 +971,7 @@ msgstr "实心三角形"
 #, kde-format
 msgctxt "Tooltip for arrow head"
 msgid "Circle"
-msgstr ""
+msgstr "圆形"
 
 #: widgets/properties/widgets/arrowtypewidget.cpp:46
 #, kde-format
@@ -994,26 +994,26 @@ msgstr "填充色"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: widgets/properties/widgets/backgroundstylewidget.cpp:39
 #: widgets/properties/widgets/stokestylewidget.cpp:28
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Solid"
-msgstr ""
+msgstr "实心"
 
 #: widgets/properties/widgets/backgroundstylewidget.cpp:48
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Diagonal Cross"
-msgstr ""
+msgstr "对角交叉"
 
 #: widgets/properties/widgets/backgroundstylewidget.cpp:57
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Diagonal"
-msgstr ""
+msgstr "对角线"
 
 #: widgets/properties/widgets/backgroundstylewidget.cpp:78
 #, kde-format
@@ -1029,24 +1029,24 @@ msgstr "选择自定义颜色"
 #: widgets/properties/widgets/colorwidgetbase.cpp:119
 #, kde-format
 msgid "Color"
-msgstr ""
+msgstr "颜色"
 
 #: widgets/properties/widgets/cornerrectangletypewidget.cpp:26
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Rounded Corner"
-msgstr ""
+msgstr "圆角"
 
 #: widgets/properties/widgets/cornerrectangletypewidget.cpp:34
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Pointed Corner"
-msgstr ""
+msgstr "尖角"
 
 #: widgets/properties/widgets/cornerrectangletypewidget.cpp:53
 #, kde-format
 msgid "Corner Type"
-msgstr ""
+msgstr "拐角类型"
 
 #: widgets/properties/widgets/endarrowtypewidget.cpp:20
 #, kde-format
@@ -1062,7 +1062,7 @@ msgstr "橡皮大小"
 #: widgets/properties/widgets/fontfamilywidget.cpp:79
 #, kde-format
 msgid "Font Family"
-msgstr ""
+msgstr "字体"
 
 #: widgets/properties/widgets/fontsizewidget.cpp:39
 #, kde-format
@@ -1091,62 +1091,62 @@ msgstr "下划线"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
-msgstr ""
+msgstr "删除线"
 
 #: widgets/properties/widgets/fontstylewidget.cpp:84
 #, kde-format
 msgid "Font Style"
-msgstr ""
+msgstr "字体样式"
 
 #: widgets/properties/widgets/liststylewidget.cpp:26
 #, kde-format
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: widgets/properties/widgets/liststylewidget.cpp:27
 #, kde-format
 msgid "Bullet (Disc)"
-msgstr ""
+msgstr "项目符号（实心圆点）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:28
 #, kde-format
 msgid "Bullet (Circle)"
-msgstr ""
+msgstr "项目符号（空心圆圈）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:29
 #, kde-format
 msgid "Bullet (Square)"
-msgstr ""
+msgstr "项目符号（方块）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:30
 #, kde-format
 msgid "Numbered (Decimal)"
-msgstr ""
+msgstr "编号（十进制）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:31
 #, kde-format
 msgid "Numbered (Lower Alpha)"
-msgstr ""
+msgstr "编号（小写字母）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:32
 #, kde-format
 msgid "Numbered (Upper Alpha)"
-msgstr ""
+msgstr "编号（大写字母）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:33
 #, kde-format
 msgid "Numbered (Lower Roman)"
-msgstr ""
+msgstr "编号（小写罗马数字）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:34
 #, kde-format
 msgid "Numbered (Upper Roman)"
-msgstr ""
+msgstr "编号（大写罗马数字）"
 
 #: widgets/properties/widgets/liststylewidget.cpp:59
 #, kde-format
 msgid "List Style"
-msgstr ""
+msgstr "列表样式"
 
 #: widgets/properties/widgets/opacitywidget.cpp:99
 #, kde-format
@@ -1163,13 +1163,13 @@ msgstr "开始箭头"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Dashed"
-msgstr ""
+msgstr "虚线"
 
 #: widgets/properties/widgets/stokestylewidget.cpp:42
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Dotted"
-msgstr ""
+msgstr "点线"
 
 #: widgets/properties/widgets/stokestylewidget.cpp:63
 #, kde-format
@@ -1208,12 +1208,12 @@ msgstr "靠右对齐"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Justify"
-msgstr ""
+msgstr "两端对齐"
 
 #: widgets/properties/widgets/textalignmentwidget.cpp:101
 #, kde-format
 msgid "Text Alignment"
-msgstr ""
+msgstr "文本对齐"
 
 #: widgets/properties/widgets/zorderwidget.cpp:46
 #, kde-format
@@ -1234,10 +1234,10 @@ msgstr "插入图片"
 #: widgets/tools/texttool.cpp:152
 #, kde-format
 msgid "ctrl + click to open: %1"
-msgstr ""
+msgstr "按住 Ctrl 点击打开：%1"
 
 #: widgets/window/window.cpp:207
 #, kde-format
 msgctxt "@title:window %1 is a filename"
 msgid "%1 — Drawy"
-msgstr ""
+msgstr "%1 — Drawy"
