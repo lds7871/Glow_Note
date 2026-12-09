@@ -1,0 +1,49 @@
+{
+    "end": {
+        "x": 0,
+        "y": 0
+    },
+    "id": "b06576a8e6d648ba9b282c8a57fa8225",
+    "properties": [
+        {
+            "type": "StartArrowType",
+            "value": "None"
+        },
+        {
+            "type": "EndArrowType",
+            "value": "Open"
+        },
+        {
+            "type": "Opacity",
+            "value": 255
+        },
+        {
+            "type": "StrokeColor",
+            "value": "#000000"
+        },
+        {
+            "type": "StrokeStyle",
+            "value": "Solid"
+        },
+        {
+            "type": "StrokeWidth",
+            "value": 1
+        }
+    ],
+    "start": {
+        "x": 0,
+        "y": 0
+    },
+    "transform": {
+        "m11": 1,
+        "m12": 0,
+        "m13": 0,
+        "m21": 0,
+        "m22": 1,
+        "m23": 0,
+        "m31": 0,
+        "m32": 0,
+        "m33": 1
+    },
+    "type": "ARROW"
+}

@@ -1,0 +1,49 @@
+{
+    "end": {
+        "x": 8,
+        "y": 7.5
+    },
+    "id": "70a68950047e4a2797ee2f32b21cba61",
+    "properties": [
+        {
+            "type": "BackgroundColor",
+            "value": "#00000000"
+        },
+        {
+            "type": "BackgroundStyle",
+            "value": "None"
+        },
+        {
+            "type": "Opacity",
+            "value": 255
+        },
+        {
+            "type": "StrokeColor",
+            "value": "#0000ff"
+        },
+        {
+            "type": "StrokeStyle",
+            "value": "Solid"
+        },
+        {
+            "type": "StrokeWidth",
+            "value": 5
+        }
+    ],
+    "start": {
+        "x": 0.7,
+        "y": 5
+    },
+    "transform": {
+        "m11": 1,
+        "m12": 0,
+        "m13": 0,
+        "m21": 0,
+        "m22": 1,
+        "m23": 0,
+        "m31": 0,
+        "m32": 0,
+        "m33": 1
+    },
+    "type": "ELLIPSE"
+}
