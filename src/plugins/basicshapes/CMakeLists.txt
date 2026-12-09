@@ -55,6 +55,17 @@ install(
 
 kcoreaddons_add_plugin(basicshapesform_plugin INSTALL_NAMESPACE drawypluginforms)
 
+# 本地二次开发修改：KPluginMetaData::findPlugins() 只搜 applicationDirPath 与 Qt libraryPaths，
+# 不含 KDE 惯例的 lib/plugins；故在可执行文件同目录再装一份，保证安装版（如 ~/.local）能发现插件
+install(
+    TARGETS
+        basicshapesform_plugin
+    LIBRARY
+        NAMELINK_SKIP
+        DESTINATION
+            ${CMAKE_INSTALL_BINDIR}/drawypluginforms
+)
+
 target_sources(
     basicshapesform_plugin
     PRIVATE
