@@ -1,8 +1,7 @@
 <?xml version="1.0" ?>
 <!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN"
 "dtd/kdedbx45.dtd" [
-  <!-- Define an entity for your application if it is not part of KDE
-       CVS -->
+  <!-- 如果你的应用不属于 KDE CVS，请为你的应用定义一个实体 -->
   <!ENTITY i18n-kapplication "<application>Drawy</application>">
   <!ENTITY kappname "&i18n-kapplication;">
   <!ENTITY % addindex "IGNORE">
@@ -18,7 +17,7 @@
 
 <bookinfo id="drawyinfo">
 
-<title>The &i18n-kapplication; Handbook</title>
+<title>&i18n-kapplication; 手册</title>
 
 <authorgroup>
 <author>
@@ -43,7 +42,7 @@
 
 <abstract>
 <para>
-&i18n-kapplication; is a work-in-progress infinite whiteboard tool.
+&i18n-kapplication; 是一个仍在开发中的无限白板工具。
 </para>
 </abstract>
 
@@ -54,13 +53,13 @@
 </bookinfo>
 
 <chapter id="introduction">
-<title>Introduction</title>
-<para>&i18n-kapplication; is a work-in-progress infinite whiteboard tool written in Qt/C++.</para>
+<title>简介</title>
+<para>&i18n-kapplication; 是一个用 Qt/C++ 编写的、仍在开发中的无限白板工具。</para>
 
 <sect1 id="using-kapp">
-<title>Using &i18n-kapplication;</title>
+<title>使用 &i18n-kapplication;</title>
 
-<para>&i18n-kapplication; is a work-in-progress infinite whiteboard tool written in Qt/C++, which aims to be a native-desktop alternative to the amazing web-based Excalidraw.</para>
+<para>&i18n-kapplication; 是一个用 Qt/C++ 编写的、仍在开发中的无限白板工具，旨在成为出色的网页应用 Excalidraw 的原生桌面替代品。</para>
 
 </sect1>
 
@@ -68,14 +67,14 @@
 
 <chapter id="credits">
 
-<title>Credits and License</title>
+<title>致谢与许可</title>
 
 <para>&i18n-kapplication;</para>
 <para>
-Program copyright 2026 &Laurent.Montel; &Laurent.Montel.mail;
+程序版权归 2026 年 &Laurent.Montel; &Laurent.Montel.mail; 所有
 </para>
 <para>
-Documentation Copyright &copy; &Laurent.Montel; &Laurent.Montel.mail;
+文档版权归 &copy; &Laurent.Montel; &Laurent.Montel.mail; 所有
 </para>
 
 <!-- TRANS:CREDIT_FOR_TRANSLATORS -->

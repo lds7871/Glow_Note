@@ -2,13 +2,13 @@
 '
 ' SPDX-License-Identifier: CC-BY-SA-4.0
 
+' o-- 拥有关系
+' ..> 使用
+' *-- 包含（不能独立存在）
+
 @startuml plantuml
 
-' o-- has-a relationship
-' ..> uses
-' *-- contains (can not exist without it)
-
-node "Meaning of Arrows" {
+node "箭头含义" {
     () "Class A" as ClassA
     () "Class B" as ClassB
     () "Class C" as ClassC
@@ -18,10 +18,10 @@ node "Meaning of Arrows" {
     () "Class G" as ClassG
     () "Class H" as ClassH
 
-    ClassA ..> ClassB : uses\n(association)
-    ClassC o-- ClassD : has a pointer to\n(aggregation)
-    ClassE *-- ClassF : owns/contains\n(composition)
-    ClassG <|-- ClassH: is inherited by\n(inheritance)
+    ClassA ..> ClassB : 使用\n（关联）
+    ClassC o-- ClassD : 持有指针\n（聚合）
+    ClassE *-- ClassF : 拥有/包含\n（组合）
+    ClassG <|-- ClassH: 被继承\n（继承）
 }
 
 class Canvas extends QWidget {
@@ -30,7 +30,7 @@ class Canvas extends QWidget {
     +canvas(): QImage
     +overlay(): QImage
 
-    .. Signals ..
+    .. 信号 ..
     +mousePressed(): QMouseEvent*
     +mouseReleased(): QMouseEvent*
     +mouseMoved(): QMouseEvent*
@@ -44,7 +44,7 @@ class Canvas extends QWidget {
 
 class Controller extends QObject {
     -m_context: ApplicationContext*
-    .. Slots ..
+    .. 槽 ..
     +mousePressed(QMouseEvent*)
     +mouseMoved(QMouseEvent*)
     +mouseReleased(QMouseEvent*)
@@ -62,13 +62,13 @@ class ToolBar extends QFrame {
     +curTool(): Tool&
     +addTool(tool: Tool*): void
 
-    .. Signals ..
+    .. 信号 ..
     +toolChanged(): Tool&
 }
 ToolBar *-- Tool
 
 class PropertyBar extends QFrame {
-    .. Slots ..
+    .. 槽 ..
     +toolChanged(Tool&): void
 }
 class ActionBar extends QFrame

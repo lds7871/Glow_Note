@@ -1,0 +1,129 @@
+---
+name: drawy-project
+description: Drawy 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-master）架构知识库：项目简介、目录结构与快速定位表。在本项目中开发、修改代码或排查问题前应先加载；项目结构改动后必须同步更新本 skill，有必要时更新 README。
+---
+
+# Drawy 项目知识库
+
+## 项目简介
+
+- **Drawy** 是 KDE 官方轻量级无限白板/头脑风暴工具（GPL-3.0-or-later），版本 1.0.43。
+- **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KCrash/KConfig/KXmlGui/KI18n/IconThemes/Sonnet 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。
+- **本地副本**：`/home/lds7871/CodeSave/drawy-master`（上游源码压缩包副本，无 `.git`；已清理云端 CI 配置与上游 pre-commit 配置；文档已中文化，法律文本 LICENSES/ 保留英文）。
+- **核心功能**：压感手绘（Bezier 平滑）、无限画布、图片/文本/基础形状（矩形/椭圆/直线/箭头/菱形）、PNG/SVG 导出、多页面、撤销/重做、自动保存、插件系统、拖放与剪贴板。
+- **三层库结构**：`libdrawygui`（src/gui，纯数据模型）→ `libdrawywidgets`（src/widgets，运行时+UI）→ `drawy` 可执行（src/apps）。依赖单向，模型层可独立测试。
+- **文件格式**：`.drawy` = JSON + ZSTD 压缩。
+- **关键机制**：QuadTree 空间索引（命中检测+按需重绘）、命令模式（撤销/重做）、ItemCache/CacheGrid 渲染缓存、Canvas 内容层+覆盖层双缓冲、每 Page 独立撤销栈。
+- **构建**：`cmake --preset release && cmake --build build-release`。本机依赖已全部就绪（Qt6/KF6/ECM/kdoctools/ktextaddons/libzstd）。
+- **插件扩展点**：`KPluginMetaData::findPlugins("drawypluginforms")`，参考 `src/plugins/basicshapes/`（Triangle/XBox 示例，每种形状含 item + factory + serializer/deserializer 四件套）。
+
+## 目录结构
+
+```text
+drawy/
+├── CMakeLists.txt               顶层构建脚本：版本、依赖检查、编译选项
+├── CMakePresets.json            CMake 构建预设
+├── config-drawy.h.in            版本宏头文件模板
+├── sanitizers.supp              ASAN/LSAN 泄漏抑制文件
+├── Doxyfile                     Doxygen 文档配置
+├── .dsh/skills/drawy-project/   本 skill（项目级架构知识库）
+├── assets/
+│   ├── screenshot.png           应用截图
+│   └── uml/                     UML 类图（puml 源 + png）
+├── doc/                         KDE 手册（docbook，已中文化）
+├── LICENSES/                    REUSE 合规许可证文本（法律文本，保留英文原文）
+├── po/                          中文翻译（仅 zh_CN；英文为源语言，其余 28 种已精简删除）
+└── src/
+    ├── apps/                    可执行目标
+    │   ├── main.cpp             ★ 程序入口：KCrash/图标主题/命令行解析/MainWindow
+    │   └── autotests/
+    ├── config/
+    │   └── drawyglobalconfig.kcfg   全局配置定义（kcfg）
+    ├── data/                    desktop 入口、AppStream 元数据、application-x-drawy MIME 定义
+    ├── icons/                   应用图标资源
+    ├── gui/                     ★ 库 libdrawygui：数据模型层
+    │   ├── item/                图元模型
+    │   │   ├── item.hpp         ★ Item 抽象基类：绘制/命中检测/属性/变换/序列化接口
+    │   │   ├── freeform.*       自由曲线（Bezier 平滑、压感）
+    │   │   ├── rectangle.* / ellipse.* / line.* / diamond.* / polygon.*
+    │   │   ├── arrow/           箭头 + 6 种箭头头部（none/open/unfilled/filled/circle/diamond）
+    │   │   ├── text.*           文本图元
+    │   │   ├── image.*          图片图元
+    │   │   ├── group.*          分组图元
+    │   │   └── factory/         ★ 各形状的 ItemFactory（创建入口）
+    │   ├── properties/          属性系统（描边/填充/字号/不透明度等）
+    │   ├── serializer/          ★ JSON 序列化/反序列化（每种形状一套）+ PNG/SVG 导出
+    │   ├── pluginform/          ★ 插件接口 PluginForm + KPluginMetaData 发现与管理
+    │   ├── customelements/      用户自定义元素（保存复用）
+    │   └── common/utils/        ZSTD 压缩、数学、手绘工具函数、拼写检查高亮
+    ├── widgets/                 ★ 库 libdrawywidgets：运行时与 UI 层
+    │   ├── window/              ★ MainWindow 主窗口 + BoardLayout 布局
+    │   ├── context/             ★ ApplicationContext（准单例）聚合层
+    │   │   ├── renderingcontext.*    画布渲染/缩放/FPS
+    │   │   ├── spatialcontext.*      QuadTree + 坐标变换 + 命令历史
+    │   │   ├── uicontext.*           工具栏/属性栏/按键绑定等 UI 聚合（内置工具在此注册）
+    │   │   ├── selectioncontext.*    选中集合与变换句柄
+    │   │   └── coordinatetransformer.* 世界坐标 ↔ 屏幕坐标
+    │   ├── controller/          ★ Controller：事件分发中枢（鼠标/键盘/触控笔/滚轮/拖放）
+    │   ├── canvas/              Canvas 部件（内容层 + 覆盖层双缓冲）
+    │   ├── tools/               ★ 13 种绘图工具（继承 Tool 接口）
+    │   │   └── selectiontool/   选择工具（状态机：移动/缩放/旋转）
+    │   ├── item/itemcache/      逐图元渲染缓存（CacheGrid 瓦片）
+    │   ├── command/             ★ 命令模式：撤销/重做（插入/删除/移动/旋转/分组等）
+    │   ├── data-structures/     QuadTree 空间索引 / CacheGrid 瓦片缓存 / OrderedList z 序
+    │   ├── page/                ★ 多页面：Page（独立 QuadTree + 撤销栈）/ PageManager
+    │   ├── jobs/                SaveAs/Load/Serialize/Deserialize/AutoSave 作业
+    │   ├── mime/                拖放与剪贴板（drawy/图片/SVG/文本 MIME 处理）
+    │   ├── transformhandler/    移动/缩放/旋转/线段专用变换句柄
+    │   ├── keybindings/         ActionManager（动作+快捷键）/ KeybindManager
+    │   ├── components/          ToolBar / PropertyBar / TopWidgets 等 UI 组件
+    │   ├── customelementswidget/ 自定义元素列表 UI
+    │   ├── dialog/              设置对话框（通用/输入/其他/用户反馈）
+    │   ├── dbus/                ManagePowerManagement（全屏时抑制锁屏）
+    │   ├── userfeedback/        KUserFeedback 遥测（可选依赖）
+    │   ├── debug/               调试对话框
+    │   ├── resources/           光标/字体/图标 qrc 资源
+    │   └── autotests/           widgets 层单元测试
+    └── plugins/                 ★ 插件目录
+        └── basicshapes/         官方示例插件 Basic Shapes：Triangle / XBox
+            └── （每种形状含 item + factory + serializer/deserializer 四件套）
+```
+
+## 快速定位
+
+| 想修改/查看什么 | 去哪里 |
+| --- | --- |
+| 程序入口、命令行参数 | `src/apps/main.cpp` |
+| 主窗口组装、窗口标题、关闭逻辑 | `src/widgets/window/window.cpp` |
+| 事件分发（鼠标/键盘/触控笔/手势） | `src/widgets/controller/controller.cpp` |
+| 新增绘图工具 | 在 `src/widgets/tools/` 继承 `Tool`，再到 `src/widgets/context/uicontext.cpp` 的 `initializeUIContext()` 注册 |
+| 新增形状图元 | `src/gui/item/` 加 item + `factory/`，`src/gui/serializer/` 加序列化 |
+| 画布渲染、缩放逻辑 | `src/widgets/context/renderingcontext.cpp`、`src/widgets/canvas/` |
+| 渲染性能/缓存 | `src/widgets/item/itemcache/`、`src/widgets/data-structures/cachegrid.cpp` |
+| 撤销/重做 | `src/widgets/command/`（每种操作一个 Command 类） |
+| .drawy 文件格式（保存） | `src/gui/serializer/` + `src/widgets/jobs/serializejob.cpp` |
+| 文件加载/自动保存 | `src/widgets/jobs/loadjob.cpp`、`src/widgets/jobs/autosavejob.cpp` |
+| 命中检测、空间查询 | `src/widgets/data-structures/quadtree.cpp` |
+| 坐标变换（世界 ↔ 屏幕） | `src/widgets/context/coordinatetransformer.cpp` |
+| 多页面管理 | `src/widgets/page/` |
+| 快捷键、菜单动作 | `src/widgets/keybindings/actionmanager.cpp` |
+| 属性栏（线宽/颜色等） | `src/widgets/components/propertybar.cpp` + `src/gui/properties/` |
+| 默认调色板 | `src/widgets/dialog/general/defaultcolorswidget.cpp` |
+| 拖放导入/复制粘贴 | `src/widgets/mime/` |
+| 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
+| 开发形状插件 | 参考 `src/gui/pluginform/` 与示例 `src/plugins/basicshapes/` |
+| 设置项 | `src/config/drawyglobalconfig.kcfg` + `src/widgets/dialog/` |
+| 图标/光标资源 | `src/widgets/resources/`、`src/icons/` |
+| 中文翻译 | `po/zh_CN/drawy.po` |
+| 单元测试 | `src/gui/autotests/`、`src/widgets/autotests/` |
+| UML 类图 | `assets/uml/uml-diagram.png`（源：`assets/uml/uml-plan.puml`） |
+
+## 同步维护规则（重要）
+
+项目发生改动后，必须执行以下同步维护：
+
+1. **本 skill（必须）**：只要新增/删除/重命名了目录或关键文件，或新增工具/图元/插件/命令等结构性变化，必须同步更新本 skill 的「目录结构」与「快速定位」。
+2. **README.md（有必要时）**：若改动涉及对外信息（功能描述、构建方式、依赖、架构调整），还须同步更新 README。
+3. **变动记录**：按 agent-daily-log 规范将本次改动记入当天日志（`/home/lds7871/桌面/Agent日志/年_月_日_日志.md`）。
+
+本 skill 位于 `<项目根>/.dsh/skills/drawy-project/SKILL.md`（项目级 skill，Agent 在本项目工作时自动发现）。
