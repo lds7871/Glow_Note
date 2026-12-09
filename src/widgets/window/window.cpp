@@ -20,7 +20,6 @@
 #include "boardlayout.hpp"
 #include "canvas/canvas.hpp"
 #include "common/constants.hpp"
-#include "common/utils/spellcheckhighlighter.hpp"
 #include "components/bottomleftwidgets.hpp"
 #include "components/propertybar.hpp"
 #include "components/topleftwidgets.hpp"
@@ -42,11 +41,6 @@
 #if WITH_DBUS
 #include "dbus/managepowermanagement.hpp"
 #endif
-#if HAVE_KUSERFEEDBACK
-#include "userfeedback/userfeedbackmanager.hpp"
-#include <KUserFeedback/NotificationPopup>
-#include <KUserFeedback/Provider>
-#endif
 using namespace Qt::Literals::StringLiterals;
 
 namespace
@@ -65,7 +59,6 @@ MainWindow::MainWindow(
     , mManagePowerManagement(new ManagePowerManagement(this))
 #endif
 {
-    SpellCheckHighlighter::init();
     loadCustomFonts();
     m_autoSaveJob = new AutoSaveJob{mApplicationContext, this};
     auto layout{new BoardLayout(this)};
@@ -121,10 +114,6 @@ MainWindow::MainWindow(
     actionCollection->associateWidget(this);
 
     readConfig();
-#if HAVE_KUSERFEEDBACK
-    auto userFeedBackNotificationPopup = new KUserFeedback::NotificationPopup(this);
-    userFeedBackNotificationPopup->setFeedbackProvider(UserFeedBackManager::self()->userFeedbackProvider());
-#endif
 }
 
 MainWindow::~MainWindow() = default;

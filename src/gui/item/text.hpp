@@ -11,7 +11,6 @@
 #include <QTextDocument>
 
 #include "item.hpp"
-class SpellCheckHighlighter;
 
 class LIBDRAWYGUI_EXPORT TextItem : public Item
 {
@@ -52,8 +51,6 @@ public:
     [[nodiscard]] QString html() const;
     void setHtml(const QString &html);
 
-    [[nodiscard]] SpellCheckHighlighter *highlighter() const;
-
     [[nodiscard]] QRectF cursorRect() const;
 
     void updatePreedit(const QString &preedit, const QList<QInputMethodEvent::Attribute> &attributes);
@@ -84,7 +81,6 @@ private:
     LIBDRAWYGUI_NO_EXPORT void updateIntendWidth();
 
     QTextDocument m_document;
-    SpellCheckHighlighter *const m_highlighter;
     QTextCursor m_cursor;
     QTextCharFormat m_currentFormat;
     Mode m_mode{Mode::Normal};

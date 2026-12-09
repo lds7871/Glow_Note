@@ -20,9 +20,6 @@ void DrawyCommandLineParserTest::shouldHaveDefaultValues()
 {
     QCOMPARE(DrawyCommandLineParser::optionParserFromEnum(DrawyCommandLineParser::OptionParser::FullScreen), u"fullscreen"_s);
     QCOMPARE(DrawyCommandLineParser::optionParserFromEnum(DrawyCommandLineParser::OptionParser::Debug), u"debug"_s);
-#if HAVE_KUSERFEEDBACK
-    QCOMPARE(DrawyCommandLineParser::optionParserFromEnum(DrawyCommandLineParser::OptionParser::FeedBack), u"feedback"_s);
-#endif
     QCOMPARE(DrawyCommandLineParser::optionParserFromEnum(DrawyCommandLineParser::OptionParser::SelfTest), u"self-test"_s);
 }
 

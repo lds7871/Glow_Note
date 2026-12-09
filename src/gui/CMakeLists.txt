@@ -144,8 +144,6 @@ target_sources(
         customelements/customelementsmanager.cpp
         customelements/customelement.hpp
         customelements/customelement.cpp
-        common/utils/spellcheckhighlighter.cpp
-        common/utils/spellcheckhighlighter.hpp
         customelements/customelementsutils.hpp
         customelements/customelementsutils.cpp
         customelements/customelementsmodel.hpp
@@ -219,7 +217,6 @@ target_link_libraries(
         Qt::Gui
         KF6::I18n
         KF6::CoreAddons
-        KF6::SonnetCore
         drawyconfig
         ${ZSTD_LINK_LIBRARIES}
 )

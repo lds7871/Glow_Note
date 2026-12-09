@@ -22,7 +22,7 @@ Drawy 是一款以**简洁**与**高性能**为设计目标的轻量级无限白
 | --- | --- |
 | 语言标准 | C++23 |
 | GUI 框架 | Qt 6 Widgets（≥ 6.10） |
-| KDE Frameworks | KF6（≥ 6.19）：KCrash、KConfig、KXmlGui、KI18n、IconThemes、Sonnet 等 |
+| KDE Frameworks | KF6（≥ 6.19）：KCrash、KConfig、KXmlGui、KI18n、IconThemes 等 |
 | 构建 | CMake（≥ 3.27）+ ECM（extra-cmake-modules） |
 | 压缩库 | libzstd（.drawy 文件为 JSON + ZSTD 压缩） |
 

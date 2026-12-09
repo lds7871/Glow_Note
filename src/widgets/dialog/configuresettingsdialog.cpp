@@ -14,10 +14,6 @@
 #include <KWindowConfig>
 #include <QPushButton>
 #include <QWindow>
-#include <Sonnet/ConfigWidget>
-#if HAVE_KUSERFEEDBACK
-#include "userfeedback/configureuserfeedbackwidget.hpp"
-#endif
 
 namespace
 {
@@ -28,12 +24,8 @@ ConfigureSettingsDialog::ConfigureSettingsDialog(QWidget *parent)
     : KPageDialog(parent)
     , mConfigureGeneralWidget(new ConfigureGeneralWidget(this))
     , mConfigureInputWidget(new ConfigureInputWidget(this))
-    , mSonnetConfigWidget(new Sonnet::ConfigWidget(this))
 #if WITH_DBUS
     , mConfigureMiscWidget(new ConfigureMiscWidget(this))
-#endif
-#if HAVE_KUSERFEEDBACK
-    , mConfigureUserFeedBackWidget(new ConfigureUserFeedbackWidget(this))
 #endif
 {
     setWindowTitle(i18nc("@title:window", "Configure Drawy"));
@@ -49,22 +41,13 @@ ConfigureSettingsDialog::ConfigureSettingsDialog(QWidget *parent)
     mConfigureInputWidgetPage->setIcon(QIcon::fromTheme(u"dialog-input-devices-symbolic"_s));
     addPage(mConfigureInputWidgetPage);
 
-    const QString spellCheckPageName = i18n("Spell Checking");
-    mSonnetConfigWidgetPage = new KPageWidgetItem(mSonnetConfigWidget, spellCheckPageName);
-    mSonnetConfigWidgetPage->setIcon(QIcon::fromTheme(u"tools-check-spelling"_s));
-    addPage(mSonnetConfigWidgetPage);
+
 
 #if WITH_DBUS
     const QString miscPageName = i18n("Misc");
     mConfigureMiscWidgetPage = new KPageWidgetItem(mConfigureMiscWidget, miscPageName);
     mConfigureMiscWidgetPage->setIcon(QIcon::fromTheme(u"preferences-other"_s));
     addPage(mConfigureMiscWidgetPage);
-#endif
-#if HAVE_KUSERFEEDBACK
-    const QString userFeedBackPageName = i18nc("@title Preferences page name", "User Feedback");
-    mConfigureUserFeedBackWidgetPage = new KPageWidgetItem(mConfigureUserFeedBackWidget, userFeedBackPageName);
-    mConfigureUserFeedBackWidgetPage->setIcon(QIcon::fromTheme(u"preferences-other"_s));
-    addPage(mConfigureUserFeedBackWidgetPage);
 #endif
     buttonBox()->setStandardButtons(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::RestoreDefaults);
 
@@ -97,14 +80,10 @@ void ConfigureSettingsDialog::writeConfig()
 
 void ConfigureSettingsDialog::slotAccepted()
 {
-    mSonnetConfigWidget->save();
     mConfigureGeneralWidget->save();
     mConfigureInputWidget->save();
 #if WITH_DBUS
     mConfigureMiscWidget->save();
-#endif
-#if HAVE_KUSERFEEDBACK
-    mConfigureUserFeedBackWidget->save();
 #endif
 }
 
@@ -115,21 +94,14 @@ void ConfigureSettingsDialog::load()
 #if WITH_DBUS
     mConfigureMiscWidget->load();
 #endif
-#if HAVE_KUSERFEEDBACK
-    mConfigureUserFeedBackWidget->load();
-#endif
 }
 
 void ConfigureSettingsDialog::slotRestoreDefaults()
 {
     mConfigureGeneralWidget->restoreToDefaults();
     mConfigureInputWidget->restoreToDefaults();
-    mSonnetConfigWidget->slotDefault();
 #if WITH_DBUS
     mConfigureMiscWidget->restoreToDefaults();
-#endif
-#if HAVE_KUSERFEEDBACK
-    mConfigureUserFeedBackWidget->restoreToDefaults();
 #endif
 }
 

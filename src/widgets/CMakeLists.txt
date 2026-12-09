@@ -285,23 +285,6 @@ if(USE_DBUS)
     )
 endif()
 
-if(TARGET KF6::UserFeedbackWidgets)
-    target_sources(
-        libdrawywidgets
-        PRIVATE
-            userfeedback/userfeedbackmanager.cpp
-            userfeedback/userfeedbackmanager.hpp
-            userfeedback/drawyuserfeedbackprovider.cpp
-            userfeedback/drawyuserfeedbackprovider.hpp
-            dialog/userfeedback/configureuserfeedbackwidget.cpp
-            dialog/userfeedback/configureuserfeedbackwidget.hpp
-    )
-endif()
-
-if(TARGET KF6::UserFeedbackWidgets)
-    target_link_libraries(libdrawywidgets PUBLIC KF6::UserFeedbackWidgets)
-endif()
-
 if(TARGET KF6::TextAddonsWidgets)
     target_link_libraries(libdrawywidgets PUBLIC KF6::TextAddonsWidgets)
 endif()
@@ -338,7 +321,6 @@ target_link_libraries(
         KF6::XmlGui
         KF6::I18n
         KF6::SyntaxHighlighting
-        KF6::SonnetUi
         drawyconfig
 )
 

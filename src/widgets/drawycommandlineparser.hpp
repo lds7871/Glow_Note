@@ -14,7 +14,6 @@ public:
     enum class OptionParser : uint8_t {
         FullScreen = 0,
         Debug,
-        FeedBack,
         SelfTest,
     };
     explicit DrawyCommandLineParser(QCommandLineParser *parser);

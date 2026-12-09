@@ -8,7 +8,7 @@ description: Drawy 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-mast
 ## 项目简介
 
 - **Drawy** 是 KDE 官方轻量级无限白板/头脑风暴工具（GPL-3.0-or-later），版本 1.0.43。
-- **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KCrash/KConfig/KXmlGui/KI18n/IconThemes/Sonnet 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。
+- **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KCrash/KConfig/KXmlGui/KI18n/IconThemes 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。本地二次开发已移除：UserFeedback 遥测、Sonnet 拼写检查。
 - **本地副本**：`/home/lds7871/CodeSave/drawy-master`（上游源码压缩包副本，无 `.git`；已清理云端 CI 配置与上游 pre-commit 配置；文档已中文化，法律文本 LICENSES/ 保留英文）。
 - **核心功能**：压感手绘（Bezier 平滑）、无限画布、图片/文本/基础形状（矩形/椭圆/直线/箭头/菱形）、PNG/SVG 导出、多页面、撤销/重做、自动保存、插件系统、拖放与剪贴板。
 - **三层库结构**：`libdrawygui`（src/gui，纯数据模型）→ `libdrawywidgets`（src/widgets，运行时+UI）→ `drawy` 可执行（src/apps）。依赖单向，模型层可独立测试。
@@ -55,7 +55,7 @@ drawy/
     │   ├── serializer/          ★ JSON 序列化/反序列化（每种形状一套）+ PNG/SVG 导出
     │   ├── pluginform/          ★ 插件接口 PluginForm + KPluginMetaData 发现与管理
     │   ├── customelements/      用户自定义元素（保存复用）
-    │   └── common/utils/        ZSTD 压缩、数学、手绘工具函数、拼写检查高亮
+    │   └── common/utils/        ZSTD 压缩、数学、手绘工具函数
     ├── widgets/                 ★ 库 libdrawywidgets：运行时与 UI 层
     │   ├── window/              ★ MainWindow 主窗口 + BoardLayout 布局
     │   ├── context/             ★ ApplicationContext（准单例）聚合层
@@ -78,9 +78,8 @@ drawy/
     │   ├── keybindings/         ActionManager（动作+快捷键）/ KeybindManager
     │   ├── components/          ToolBar / PropertyBar / TopWidgets 等 UI 组件
     │   ├── customelementswidget/ 自定义元素列表 UI
-    │   ├── dialog/              设置对话框（通用/输入/其他/用户反馈）
+    │   ├── dialog/              设置对话框（通用/输入/其他）
     │   ├── dbus/                ManagePowerManagement（全屏时抑制锁屏）
-    │   ├── userfeedback/        KUserFeedback 遥测（可选依赖）
     │   ├── debug/               调试对话框
     │   ├── resources/           光标/字体/图标 qrc 资源
     │   └── autotests/           widgets 层单元测试

@@ -9,14 +9,7 @@
 #include <KPageDialog>
 class ConfigureGeneralWidget;
 class ConfigureMiscWidget;
-#if HAVE_KUSERFEEDBACK
-class ConfigureUserFeedbackWidget;
-#endif
 class ConfigureInputWidget;
-namespace Sonnet
-{
-class ConfigWidget;
-}
 
 class LIBDRAWYWIDGETS_TESTS_EXPORT ConfigureSettingsDialog : public KPageDialog
 {
@@ -34,15 +27,9 @@ private:
     ConfigureGeneralWidget *const mConfigureGeneralWidget;
     ConfigureInputWidget *const mConfigureInputWidget;
     KPageWidgetItem *mConfigureInputWidgetPage = nullptr;
-    Sonnet::ConfigWidget *const mSonnetConfigWidget;
-    KPageWidgetItem *mSonnetConfigWidgetPage = nullptr;
     KPageWidgetItem *mConfigureGeneralWidgetPage = nullptr;
 #if WITH_DBUS
     ConfigureMiscWidget *const mConfigureMiscWidget;
     KPageWidgetItem *mConfigureMiscWidgetPage = nullptr;
-#endif
-#if HAVE_KUSERFEEDBACK
-    KPageWidgetItem *mConfigureUserFeedBackWidgetPage = nullptr;
-    ConfigureUserFeedbackWidget *const mConfigureUserFeedBackWidget = nullptr;
 #endif
 };

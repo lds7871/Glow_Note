@@ -58,20 +58,6 @@ find_package(
         IconThemes
         I18n
         SyntaxHighlighting
-        Sonnet
-)
-
-find_package(KF6UserFeedback ${KF_MIN_VERSION} CONFIG)
-set(HAVE_KUSERFEEDBACK ${KF6UserFeedback_FOUND})
-set_package_properties(
-    KF6UserFeedback
-    PROPERTIES
-        DESCRIPTION
-            "User Feedback lib"
-        TYPE
-            OPTIONAL
-        PURPOSE
-            "Allow to send Telemetry Information (optional)."
 )
 
 find_package(KF6DocTools ${KF_MIN_VERSION})
@@ -227,6 +213,11 @@ add_definitions(-DQT_NO_CONTEXTLESS_CONNECT)
 if(KF6_VERSION VERSION_GREATER_EQUAL "6.33.0")
     add_definitions(-DQT_LEAN_HEADERS=2)
 endif()
+
+# 本地二次开发修改：安装 RPATH 使用相对路径，使安装到任意前缀（如 ~/.local）后
+# 仍能在同前缀的 lib/lib64 下找到本项目的库，实现可重定位安装
+set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib;$ORIGIN/../lib64")
+
 add_subdirectory(src)
 
 ecm_qt_install_logging_categories(

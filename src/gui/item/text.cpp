@@ -5,7 +5,6 @@
 #include "text.hpp"
 
 #include "common/utils/math.hpp"
-#include "common/utils/spellcheckhighlighter.hpp"
 #include <QAbstractTextDocumentLayout>
 #include <QFontMetricsF>
 #include <QJsonObject>
@@ -23,8 +22,7 @@
 
 using namespace Qt::Literals::StringLiterals;
 TextItem::TextItem()
-    : m_highlighter(new SpellCheckHighlighter(&m_document))
-    , m_cursor(&m_document)
+    : m_cursor(&m_document)
 {
     m_properties[Property::Type::StrokeColor] = Property{QColor(Qt::white), Property::Type::StrokeColor};
     m_properties[Property::Type::Opacity] = Property{255, Property::Type::Opacity};
@@ -217,10 +215,8 @@ void TextItem::setMode(const Mode mode)
         m_mode = mode;
         if (m_mode == Mode::Normal) {
             m_document.setUndoRedoEnabled(false);
-            m_highlighter->setActive(false);
         } else {
             m_document.setUndoRedoEnabled(true);
-            m_highlighter->setActive(true);
         }
         setDirty(true);
     }
@@ -371,11 +367,6 @@ QString TextItem::html() const
 void TextItem::setHtml(const QString &html)
 {
     m_document.setHtml(html);
-}
-
-SpellCheckHighlighter *TextItem::highlighter() const
-{
-    return m_highlighter;
 }
 
 Item::FormType TextItem::formType() const
