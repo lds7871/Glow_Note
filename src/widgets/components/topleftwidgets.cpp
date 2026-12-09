@@ -3,8 +3,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "topleftwidgets.hpp"
-#include "config-drawy.hpp"
-#include "context/helpmenu.hpp"
 #include "context/uicontext.hpp"
 #include "frame.hpp"
 #include "keybindings/actionmanager.hpp"
@@ -20,7 +18,6 @@ using namespace Qt::StringLiterals;
 TopLeftWidgets::TopLeftWidgets(ActionManager *actionManager, QWidget *parent)
     : QWidget{parent}
     , m_layout{new QHBoxLayout{this}}
-    , mHelpMenu(new HelpMenu(this))
     , mColorSchemeMenu(KColorSchemeMenu::createMenu(KColorSchemeManager::instance(), this))
 {
     m_layout->setContentsMargins(0, 0, 0, 0);
@@ -57,12 +54,6 @@ TopLeftWidgets::TopLeftWidgets(ActionManager *actionManager, QWidget *parent)
         menu->addAction(actionManager->action(KStandardActions::KeyBindings));
         menu->addAction(actionManager->action(KStandardActions::Preferences));
         menu->addSeparator();
-        menu->addMenu(mHelpMenu->menu());
-        menu->addSeparator();
-#if HAVE_WHATSNEWSNGSUPPORT
-        menu->addAction(actionManager->action(ActionManager::Action::WhatsNew));
-        menu->addSeparator();
-#endif
         menu->addAction(actionManager->action(KStandardActions::Quit));
     });
 

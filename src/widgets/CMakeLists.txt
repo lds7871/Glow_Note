@@ -81,8 +81,7 @@ target_sources(
         context/uicontext.hpp
         context/aboutdata.hpp
         context/aboutdata.cpp
-        context/helpmenu.hpp
-        context/helpmenu.cpp
+
         controller/controller.cpp
         controller/controller.hpp
         data-structures/cachegrid.cpp

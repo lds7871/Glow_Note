@@ -6,7 +6,6 @@
 
 #include <QHBoxLayout>
 #include <QWidget>
-class HelpMenu;
 class KActionMenu;
 class ActionManager;
 class TopLeftWidgets : public QWidget
@@ -17,6 +16,5 @@ public:
 
 private:
     QHBoxLayout *const m_layout;
-    HelpMenu *const mHelpMenu;
     KActionMenu *const mColorSchemeMenu;
 };

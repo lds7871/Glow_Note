@@ -62,10 +62,6 @@
 #include "serializer/svgserializer.hpp"
 #include "tools/selectiontool/selectiontool.hpp"
 
-#if HAVE_WHATSNEWSNGSUPPORT
-#include <TextAddonsWidgets/WhatsNewNgDialog>
-#endif
-
 using namespace Qt::StringLiterals;
 ActionManager::ActionManager(KActionCollection *actionCollection, ApplicationContext *context)
     : QObject(context)
@@ -183,9 +179,6 @@ ActionManager::ActionManager(KActionCollection *actionCollection, ApplicationCon
         ->setIcon(QIcon::fromTheme(u"go-previous"_s));
 
     createAction(Action::Debug, i18nc("@action", "Debug"), {}, this, &ActionManager::slotDebug);
-#if HAVE_WHATSNEWSNGSUPPORT
-    createAction(Action::WhatsNew, i18nc("@action", "What's new"), {}, this, &ActionManager::slotShowWhatsNew);
-#endif
     actionCollection->readSettings();
 
     // managing actions
@@ -287,8 +280,6 @@ QString ActionManager::actionName(Action type) const
         return u"switch_to_diamond_tool"_s;
     case Action::SwitchToImageTool:
         return u"switch_to_image_tool"_s;
-    case Action::WhatsNew:
-        return u"whatsnew"_s;
     case Action::LockItems:
         return u"lock_items"_s;
     case Action::UnLockItem:
@@ -613,13 +604,6 @@ void ActionManager::clear()
 }
 
 #if HAVE_WHATSNEWSNGSUPPORT
-void ActionManager::slotShowWhatsNew()
-{
-    TextAddonsWidgets::WhatsNewNgDialog dlg;
-    dlg.setReleases(m_releases);
-    dlg.exec();
-}
-
 void ActionManager::setReleasesInfo(const QList<KAboutRelease> &releases)
 {
     m_releases = releases;

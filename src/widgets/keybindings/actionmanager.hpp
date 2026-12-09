@@ -53,7 +53,6 @@ public:
         AlignHorizontalCenter,
         AlignRight,
         Debug,
-        WhatsNew,
         LockItems,
         UnLockItem,
         AddCustomElement,
@@ -113,9 +112,6 @@ private:
     void slotUpdateZoomButtons();
     void slotUpdateHistoryButtons();
     void slotUpdateZorderAndGroupButtons();
-#if HAVE_WHATSNEWSNGSUPPORT
-    void slotShowWhatsNew();
-#endif
     void slotLock();
     void slotUnLock();
     void slotDebug();
