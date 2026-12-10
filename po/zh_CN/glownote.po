@@ -14,7 +14,7 @@ msgstr ""
 "X-Crowdin-Project: kdeorg\n"
 "X-Crowdin-Project-ID: 269464\n"
 "X-Crowdin-Language: zh-CN\n"
-"X-Crowdin-File: /kf6-trunk/messages/drawy/drawy.pot\n"
+"X-Crowdin-File: /kf6-trunk/messages/glownote/glownote.pot\n"
 "X-Crowdin-File-ID: 59992\n"
 
 #, kde-format
@@ -30,8 +30,8 @@ msgstr ""
 #: apps/main.cpp:45 widgets/context/aboutdata.cpp:19
 #, kde-format
 msgctxt "Copyright text, keep the © symbol and the en dash for the year range"
-msgid "© 2025–%1 Drawy authors"
-msgstr "© 2025–%1 Drawy 作者"
+msgid "© 2025–%1 GlowNote authors"
+msgstr "© 2025–%1 GlowNote 作者"
 
 #: apps/main.cpp:51
 #, kde-format
@@ -315,8 +315,8 @@ msgstr "打开菜单"
 
 #: widgets/context/aboutdata.cpp:13
 #, kde-format
-msgid "Drawy"
-msgstr "Drawy"
+msgid "GlowNote"
+msgstr "GlowNote"
 
 #: widgets/context/aboutdata.cpp:15
 #, kde-format
@@ -417,8 +417,8 @@ msgstr "正在进行演示"
 #: widgets/dialog/configuresettingsdialog.cpp:39
 #, kde-format
 msgctxt "@title:window"
-msgid "Configure Drawy"
-msgstr "配置 Drawy"
+msgid "Configure GlowNote"
+msgstr "配置 GlowNote"
 
 #: widgets/dialog/configuresettingsdialog.cpp:42
 #, kde-format
@@ -619,13 +619,13 @@ msgstr "电源管理"
 msgid "Disable screenlocker during full screen"
 msgstr "在全屏模式下禁用自动熄屏"
 
-#: widgets/drawycommandlineparser.cpp:19
+#: widgets/glownotecommandlineparser.cpp:19
 #, kde-format
 msgctxt "@info:shell"
 msgid "Fullscreen"
 msgstr "全屏模式"
 
-#: widgets/drawycommandlineparser.cpp:20
+#: widgets/glownotecommandlineparser.cpp:20
 #, kde-format
 msgctxt "@info:shell"
 msgid "Activate Debug Mode"
@@ -851,8 +851,8 @@ msgstr "未命名.%1"
 #: widgets/keybindings/actionmanager.cpp:582
 #: widgets/keybindings/actionmanager.cpp:658
 #, kde-format
-msgid "Drawy (*.%1)"
-msgstr "Drawy 文件 (*.%1)"
+msgid "GlowNote (*.%1)"
+msgstr "GlowNote 文件 (*.%1)"
 
 #: widgets/keybindings/actionmanager.cpp:583
 #, kde-format
@@ -1279,5 +1279,5 @@ msgstr "按住 Ctrl 点击打开：%1"
 #: widgets/window/window.cpp:207
 #, kde-format
 msgctxt "@title:window %1 is a filename"
-msgid "%1 — Drawy"
-msgstr "%1 — Drawy"
+msgid "%1 — GlowNote"
+msgstr "%1 — GlowNote"

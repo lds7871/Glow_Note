@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
-#include "config-drawy.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "config-glownote.hpp"
+#include "libglownotewidgets_private_export.h"
 #include <KPageDialog>
 class ConfigureGeneralWidget;
 class ConfigureMiscWidget;
 class ConfigureInputWidget;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT ConfigureSettingsDialog : public KPageDialog
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ConfigureSettingsDialog : public KPageDialog
 {
     Q_OBJECT
 public:
@@ -19,11 +19,11 @@ public:
     ~ConfigureSettingsDialog() override;
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void readConfig();
-    LIBDRAWYWIDGETS_NO_EXPORT void writeConfig();
-    LIBDRAWYWIDGETS_NO_EXPORT void slotAccepted();
-    LIBDRAWYWIDGETS_NO_EXPORT void load();
-    LIBDRAWYWIDGETS_NO_EXPORT void slotRestoreDefaults();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void readConfig();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void writeConfig();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotAccepted();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void load();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotRestoreDefaults();
     ConfigureGeneralWidget *const mConfigureGeneralWidget;
     ConfigureInputWidget *const mConfigureInputWidget;
     KPageWidgetItem *mConfigureInputWidgetPage = nullptr;

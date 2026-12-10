@@ -5,7 +5,7 @@
  */
 
 #include "ellipseitemtest.hpp"
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include "item/ellipse.hpp"
 #include <QJsonObject>
 #include <QTest>

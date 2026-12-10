@@ -5,13 +5,13 @@
  */
 #pragma once
 #include "data-structures/quadtree.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QObject>
 #include <memory>
 class QuadTree;
 class ApplicationContext;
 class CommandHistory;
-class LIBDRAWYWIDGETS_TESTS_EXPORT Page : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT Page : public QObject
 {
     Q_OBJECT
 public:

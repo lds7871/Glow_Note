@@ -3,30 +3,30 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
 add_executable(
-    drawy
+    glownote
     main.cpp
-    drawy.qrc
+    glownote.qrc
 )
 
 target_link_libraries(
-    drawy
+    glownote
     KF6::Crash
     KF6::CoreAddons
     KF6::IconThemes
     KF6::ConfigWidgets
     Qt::Widgets
-    libdrawywidgets
-    drawyconfig
+    libglownotewidgets
+    glownoteconfig
 )
 
-file(GLOB_RECURSE DRAWY_ICONS "${PROJECT_SOURCE_DIR}/src/icons/*-apps-drawy.png")
+file(GLOB_RECURSE GLOWNOTE_ICONS "${PROJECT_SOURCE_DIR}/src/icons/*-apps-glownote.png")
 set(appIcons)
-ecm_add_app_icon(appIcons ICONS "${DRAWY_ICONS}")
-target_sources(drawy PRIVATE ${appIcons})
+ecm_add_app_icon(appIcons ICONS "${GLOWNOTE_ICONS}")
+target_sources(glownote PRIVATE ${appIcons})
 
 install(
     TARGETS
-        drawy
+        glownote
         ${KDE_INSTALL_TARGETS_DEFAULT_ARGS}
 )
 if(BUILD_TESTING)

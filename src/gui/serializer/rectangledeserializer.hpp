@@ -5,11 +5,11 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "polygondeserializer.hpp"
 class RectangleItem;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT RectangleDeserializer : public PolygonDeserializer
+class LIBGLOWNOTEGUI_EXPORT RectangleDeserializer : public PolygonDeserializer
 {
 public:
     explicit RectangleDeserializer(RectangleItem *item);

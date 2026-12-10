@@ -5,12 +5,12 @@
  */
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 
 class FreehandSettingsWidget;
 class SelectionSettingsWidget;
-class LIBDRAWYWIDGETS_TESTS_EXPORT ConfigureInputWidget : public QWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ConfigureInputWidget : public QWidget
 {
     Q_OBJECT
 public:

@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QListView>
 class ActionManager;
-class LIBDRAWYWIDGETS_TESTS_EXPORT PagesListView : public QListView
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PagesListView : public QListView
 {
     Q_OBJECT
 public:
@@ -24,8 +24,8 @@ protected:
     void contextMenuEvent(QContextMenuEvent *event) override;
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void slotSelectCurrentPage();
-    LIBDRAWYWIDGETS_NO_EXPORT void slotCurrentRowChanged(const QModelIndex &current);
-    LIBDRAWYWIDGETS_NO_EXPORT void movePage(int row, int destinationRow);
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotSelectCurrentPage();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotCurrentRowChanged(const QModelIndex &current);
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void movePage(int row, int destinationRow);
     ActionManager *const mActionManager;
 };

@@ -6,10 +6,10 @@
 #pragma once
 
 #include "itemserializer.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 class GroupItem;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT GroupSerializer : public ItemSerializer
+class LIBGLOWNOTEGUI_EXPORT GroupSerializer : public ItemSerializer
 {
 public:
     explicit GroupSerializer(const GroupItem *item);

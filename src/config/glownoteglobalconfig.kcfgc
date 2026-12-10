@@ -1,9 +1,9 @@
 #SPDX-License-Identifier: GPL-3.0-or-later
 #SPDX-FileCopyrightText: Laurent Montel <montel@kde.org>
-File=drawyglobalconfig.kcfg
-ClassName=DrawyGlobalConfig
+File=glownoteglobalconfig.kcfg
+ClassName=GlowNoteGlobalConfig
 Mutators=true
 Singleton=true
 ItemAccessors=true
-Visibility=DRAWYCONFIG_EXPORT
-IncludeFiles=drawyconfig_export.h
+Visibility=GLOWNOTECONFIG_EXPORT
+IncludeFiles=glownoteconfig_export.h

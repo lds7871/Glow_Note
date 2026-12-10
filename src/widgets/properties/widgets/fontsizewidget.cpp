@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fontsizewidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 
 #include "properties/property.hpp"
 #include <KLocalizedString>
@@ -15,15 +15,15 @@ FontSizeWidget::FontSizeWidget(QWidget *parent)
     , mSpinBox(new QSpinBox(parent))
 {
     mSpinBox->setMinimum(Common::minFontSize);
-    mSpinBox->setValue(DrawyGlobalConfig::self()->fontSize());
+    mSpinBox->setValue(GlowNoteGlobalConfig::self()->fontSize());
     mSpinBox->setKeyboardTracking(false);
 
     mSpinBox->hide();
     m_widget = mSpinBox;
 
     connect(mSpinBox, &QSpinBox::valueChanged, this, [this]() {
-        DrawyGlobalConfig::self()->setFontSize(static_cast<QSpinBox *>(mSpinBox)->value());
-        DrawyGlobalConfig::self()->save();
+        GlowNoteGlobalConfig::self()->setFontSize(static_cast<QSpinBox *>(mSpinBox)->value());
+        GlowNoteGlobalConfig::self()->save();
         Q_EMIT changed(value());
     });
 }

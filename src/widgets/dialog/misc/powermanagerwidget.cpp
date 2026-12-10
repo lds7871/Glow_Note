@@ -5,7 +5,7 @@
  */
 
 #include "powermanagerwidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KLocalizedString>
 #include <QCheckBox>
 
@@ -20,13 +20,13 @@ PowerManagerWidget::~PowerManagerWidget() = default;
 
 void PowerManagerWidget::save()
 {
-    DrawyGlobalConfig::self()->setEnabledInFullScreen(mEnabled->isChecked());
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->setEnabledInFullScreen(mEnabled->isChecked());
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void PowerManagerWidget::load()
 {
-    mEnabled->setChecked(DrawyGlobalConfig::self()->enabledInFullScreen());
+    mEnabled->setChecked(GlowNoteGlobalConfig::self()->enabledInFullScreen());
 }
 
 #include "moc_powermanagerwidget.cpp"

@@ -18,7 +18,7 @@
 #include "page/pagemanager.hpp"
 #include "spatialcontext.hpp"
 
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 
 RenderingContext::RenderingContext(ApplicationContext *context)
     : QObject{context}
@@ -58,7 +58,7 @@ RenderingContext::RenderingContext(ApplicationContext *context)
 
 RenderingContext::~RenderingContext()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: RenderingContext";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: RenderingContext";
 }
 
 Canvas *RenderingContext::canvas() const

@@ -4,14 +4,14 @@
 
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QPainterPath>
 #include <deque>
 #include <memory>
 
 #include "item.hpp"
 
-class LIBDRAWYGUI_EXPORT FreeformItem : public Item, public std::enable_shared_from_this<FreeformItem>
+class LIBGLOWNOTEGUI_EXPORT FreeformItem : public Item, public std::enable_shared_from_this<FreeformItem>
 {
 public:
     FreeformItem();
@@ -61,4 +61,4 @@ private:
     QPainterPath m_path;
 };
 
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const FreeformItem &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const FreeformItem &t);

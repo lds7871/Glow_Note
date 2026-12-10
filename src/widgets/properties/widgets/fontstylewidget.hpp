@@ -5,11 +5,11 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "propertywidget.hpp"
 
 class QToolButton;
-class LIBDRAWYWIDGETS_TESTS_EXPORT FontStyleWidget : public PropertyWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT FontStyleWidget : public PropertyWidget
 {
     Q_OBJECT
 public:

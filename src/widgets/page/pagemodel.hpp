@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QAbstractListModel>
 class PageManager;
-class LIBDRAWYWIDGETS_TESTS_EXPORT PageModel : public QAbstractListModel
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PageModel : public QAbstractListModel
 {
     Q_OBJECT
 public:
@@ -28,8 +28,8 @@ public:
     [[nodiscard]] bool moveRows(const QModelIndex &sourceParent, int sourceRow, int count, const QModelIndex &destinationParent, int destinationChild) override;
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void slotResetModel();
-    LIBDRAWYWIDGETS_NO_EXPORT void slotCurrentPageChanged();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotResetModel();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotCurrentPageChanged();
     PageManager *const mPageManager;
     bool mMovingRows = false;
 };

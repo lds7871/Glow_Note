@@ -4,7 +4,7 @@
    SPDX-License-Identifier: LGPL-2.0-or-later
 */
 
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include <QDebug>
 
 #include <QJsonArray>
@@ -42,9 +42,9 @@ void AutoTestHelper::diffFile(const QString &refFile, const QString &generatedFi
 
 void AutoTestHelper::compareFile(const QString &repo, const QByteArray &data, const QString &name)
 {
-    const QString refFile = QLatin1StringView(DRAWY_GUI_DATA_DIR) + repo + name + u".ref"_s;
-    const QString generatedFile = QLatin1StringView(DRAWY_GUI_BINARY_DATA_DIR) + repo + name + u"-generated.ref"_s;
-    QDir().mkpath(QLatin1StringView(DRAWY_GUI_BINARY_DATA_DIR) + repo + name);
+    const QString refFile = QLatin1StringView(GLOWNOTE_GUI_DATA_DIR) + repo + name + u".ref"_s;
+    const QString generatedFile = QLatin1StringView(GLOWNOTE_GUI_BINARY_DATA_DIR) + repo + name + u"-generated.ref"_s;
+    QDir().mkpath(QLatin1StringView(GLOWNOTE_GUI_BINARY_DATA_DIR) + repo + name);
     // Create generated file
     QFile f(generatedFile);
     const bool openFile = f.open(QIODevice::WriteOnly | QIODevice::Truncate);

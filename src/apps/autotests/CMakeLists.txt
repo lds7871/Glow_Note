@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: BSD-2-Clause
 add_test(
-    NAME drawy-self-test
+    NAME glownote-self-test
     COMMAND
-        drawy --self-test
+        glownote --self-test
 )

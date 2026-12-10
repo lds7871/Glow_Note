@@ -4,7 +4,7 @@
 
 #include "tool.hpp"
 
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 
 Tool::Tool(ApplicationContext *context)
     : m_context(context)
@@ -13,7 +13,7 @@ Tool::Tool(ApplicationContext *context)
 
 Tool::~Tool()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: Tool";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: Tool";
 }
 
 bool Tool::useCustomIcon() const

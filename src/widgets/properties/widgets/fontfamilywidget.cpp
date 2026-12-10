@@ -6,7 +6,7 @@
 
 #include "fontfamilywidget.hpp"
 
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include "properties/property.hpp"
 
 #include <KLocalizedString>
@@ -33,7 +33,7 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
     font.setPointSize(fontSize);
     m_fontComboBox->setFont(font);
     m_fontComboBox->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
-    m_fontComboBox->setCurrentFont(QFont(DrawyGlobalConfig::self()->fontFamily()));
+    m_fontComboBox->setCurrentFont(QFont(GlowNoteGlobalConfig::self()->fontFamily()));
     m_fontComboBox->lineEdit()->setCursorPosition(0);
     m_fontComboBox->setObjectName(u"m_fontComboBox"_s);
     m_widget = m_fontComboBox;
@@ -41,8 +41,8 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
     connect(m_fontComboBox, &QFontComboBox::currentIndexChanged, this, [this] {
         const QString font = m_fontComboBox->currentFont().family();
         if (QFontDatabase::families().contains(font, Qt::CaseInsensitive)) {
-            DrawyGlobalConfig::self()->setFontFamily(font);
-            DrawyGlobalConfig::self()->save();
+            GlowNoteGlobalConfig::self()->setFontFamily(font);
+            GlowNoteGlobalConfig::self()->save();
             Q_EMIT changed(value());
         }
     });
@@ -50,11 +50,11 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
     connect(m_fontComboBox->lineEdit(), &QLineEdit::editingFinished, this, [this] {
         const QString font = m_fontComboBox->currentFont().family();
         if (QFontDatabase::families().contains(font, Qt::CaseInsensitive)) {
-            DrawyGlobalConfig::self()->setFontFamily(font);
-            DrawyGlobalConfig::self()->save();
+            GlowNoteGlobalConfig::self()->setFontFamily(font);
+            GlowNoteGlobalConfig::self()->save();
             Q_EMIT changed(value());
         } else {
-            m_fontComboBox->setCurrentFont(QFont(DrawyGlobalConfig::self()->fontFamily()));
+            m_fontComboBox->setCurrentFont(QFont(GlowNoteGlobalConfig::self()->fontFamily()));
         }
     });
     m_fontComboBox->installEventFilter(this);
@@ -63,7 +63,7 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
 void FontFamilyWidget::updateWidget()
 {
     const QSignalBlocker blocker(m_fontComboBox);
-    m_fontComboBox->setCurrentFont(QFont(DrawyGlobalConfig::self()->fontFamily()));
+    m_fontComboBox->setCurrentFont(QFont(GlowNoteGlobalConfig::self()->fontFamily()));
 }
 
 bool FontFamilyWidget::eventFilter(QObject *watched, QEvent *event)

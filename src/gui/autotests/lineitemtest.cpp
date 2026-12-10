@@ -5,7 +5,7 @@
  */
 
 #include "lineitemtest.hpp"
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include "item/line.hpp"
 #include <QJsonObject>
 #include <QTest>

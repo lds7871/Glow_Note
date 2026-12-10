@@ -4,9 +4,9 @@
 
 #pragma once
 #include "itemfactory.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
-class LIBDRAWYGUI_EXPORT ArrowFactory : public ItemFactory
+class LIBGLOWNOTEGUI_EXPORT ArrowFactory : public ItemFactory
 {
 public:
     ArrowFactory();

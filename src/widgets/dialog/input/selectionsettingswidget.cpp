@@ -5,7 +5,7 @@
  */
 
 #include "selectionsettingswidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KLocalizedString>
 #include <QButtonGroup>
 #include <QRadioButton>
@@ -33,20 +33,20 @@ SelectionSettingsWidget::SelectionSettingsWidget(QWidget *parent)
 void SelectionSettingsWidget::save()
 {
     if (m_overlap->isChecked()) {
-        DrawyGlobalConfig::self()->setSelectionMode(DrawyGlobalConfig::EnumSelectionMode::Overlap);
+        GlowNoteGlobalConfig::self()->setSelectionMode(GlowNoteGlobalConfig::EnumSelectionMode::Overlap);
     } else if (m_mostlyContained->isChecked()) {
-        DrawyGlobalConfig::self()->setSelectionMode(DrawyGlobalConfig::EnumSelectionMode::MostlyContained);
+        GlowNoteGlobalConfig::self()->setSelectionMode(GlowNoteGlobalConfig::EnumSelectionMode::MostlyContained);
     } else {
-        DrawyGlobalConfig::self()->setSelectionMode(DrawyGlobalConfig::EnumSelectionMode::FullyContained);
+        GlowNoteGlobalConfig::self()->setSelectionMode(GlowNoteGlobalConfig::EnumSelectionMode::FullyContained);
     }
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void SelectionSettingsWidget::load()
 {
-    if (DrawyGlobalConfig::self()->selectionMode() == DrawyGlobalConfig::EnumSelectionMode::Overlap) {
+    if (GlowNoteGlobalConfig::self()->selectionMode() == GlowNoteGlobalConfig::EnumSelectionMode::Overlap) {
         m_overlap->setChecked(true);
-    } else if (DrawyGlobalConfig::self()->selectionMode() == DrawyGlobalConfig::EnumSelectionMode::MostlyContained) {
+    } else if (GlowNoteGlobalConfig::self()->selectionMode() == GlowNoteGlobalConfig::EnumSelectionMode::MostlyContained) {
         m_mostlyContained->setChecked(true);
     } else {
         m_fullyContained->setChecked(true);

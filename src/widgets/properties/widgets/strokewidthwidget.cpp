@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "strokewidthwidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KLocalizedString>
 #include <QSpinBox>
 
@@ -14,15 +14,15 @@ StrokeWidthWidget::StrokeWidthWidget(QWidget *parent)
     , mSpinBox(new QSpinBox(parent))
 {
     mSpinBox->setRange(1, 10);
-    mSpinBox->setValue(DrawyGlobalConfig::self()->strokeWidth());
+    mSpinBox->setValue(GlowNoteGlobalConfig::self()->strokeWidth());
     mSpinBox->setKeyboardTracking(false);
 
     mSpinBox->hide();
     m_widget = mSpinBox;
 
     connect(mSpinBox, &QSpinBox::valueChanged, this, [this]() {
-        DrawyGlobalConfig::self()->setStrokeWidth(mSpinBox->value());
-        DrawyGlobalConfig::self()->save();
+        GlowNoteGlobalConfig::self()->setStrokeWidth(mSpinBox->value());
+        GlowNoteGlobalConfig::self()->save();
         Q_EMIT changed(value());
     });
 }

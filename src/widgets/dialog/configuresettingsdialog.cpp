@@ -28,7 +28,7 @@ ConfigureSettingsDialog::ConfigureSettingsDialog(QWidget *parent)
     , mConfigureMiscWidget(new ConfigureMiscWidget(this))
 #endif
 {
-    setWindowTitle(i18nc("@title:window", "Configure Drawy"));
+    setWindowTitle(i18nc("@title:window", "Configure GlowNote"));
     setFaceType(KPageDialog::List);
 
     const QString generalPageName = i18n("General");

@@ -5,11 +5,11 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "linedeserializer.hpp"
 class ArrowItem;
 
-class LIBDRAWYGUI_EXPORT ArrowDeserializer : public LineDeserializer
+class LIBGLOWNOTEGUI_EXPORT ArrowDeserializer : public LineDeserializer
 {
 public:
     explicit ArrowDeserializer(ArrowItem *item);

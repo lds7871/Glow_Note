@@ -5,13 +5,13 @@
  */
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QString>
 
 namespace AutoSaveJobUtil
 {
-LIBDRAWYWIDGETS_TESTS_EXPORT void createAutoSaveStandardPath();
-[[nodiscard]] LIBDRAWYWIDGETS_TESTS_EXPORT QString temporaryFileName();
-[[nodiscard]] LIBDRAWYWIDGETS_TESTS_EXPORT bool checkExistingAutoSaveFile();
-LIBDRAWYWIDGETS_TESTS_EXPORT void removeAutoSaveFile();
+LIBGLOWNOTEWIDGETS_TESTS_EXPORT void createAutoSaveStandardPath();
+[[nodiscard]] LIBGLOWNOTEWIDGETS_TESTS_EXPORT QString temporaryFileName();
+[[nodiscard]] LIBGLOWNOTEWIDGETS_TESTS_EXPORT bool checkExistingAutoSaveFile();
+LIBGLOWNOTEWIDGETS_TESTS_EXPORT void removeAutoSaveFile();
 } // namespace AutoSaveJobUtil

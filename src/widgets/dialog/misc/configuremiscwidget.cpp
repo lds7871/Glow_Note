@@ -6,7 +6,7 @@
 
 #include "configuremiscwidget.hpp"
 #include "dialog/misc/powermanagerwidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <QVBoxLayout>
 
 using namespace Qt::Literals::StringLiterals;
@@ -25,7 +25,7 @@ ConfigureMiscWidget::~ConfigureMiscWidget() = default;
 void ConfigureMiscWidget::save()
 {
     mPowerManagerWidget->save();
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void ConfigureMiscWidget::load()
@@ -35,9 +35,9 @@ void ConfigureMiscWidget::load()
 
 void ConfigureMiscWidget::restoreToDefaults()
 {
-    const bool bUseDefaults = DrawyGlobalConfig::self()->useDefaults(true);
+    const bool bUseDefaults = GlowNoteGlobalConfig::self()->useDefaults(true);
     mPowerManagerWidget->load();
-    DrawyGlobalConfig::self()->useDefaults(bUseDefaults);
+    GlowNoteGlobalConfig::self()->useDefaults(bUseDefaults);
 }
 
 #include "moc_configuremiscwidget.cpp"

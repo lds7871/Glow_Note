@@ -2,11 +2,11 @@
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
-add_library(libdrawygui)
+add_library(libglownotegui)
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
 target_sources(
-    libdrawygui
+    libglownotegui
     PRIVATE
         item/factory/arrowfactory.cpp
         item/factory/arrowfactory.hpp
@@ -150,25 +150,25 @@ target_sources(
         customelements/customelementsmodel.cpp
 )
 
-ecm_qt_declare_logging_category(libdrawygui HEADER drawy_gui_debug.h IDENTIFIER DRAWY_GUI_LOG
-    CATEGORY_NAME org.kde.drawy_gui DESCRIPTION "drawy (libdrawygui)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotegui HEADER glownote_gui_debug.h IDENTIFIER GLOWNOTE_GUI_LOG
+    CATEGORY_NAME org.kde.glownote_gui DESCRIPTION "glownote (libglownotegui)" EXPORT GLOWNOTE
 )
 
-ecm_qt_declare_logging_category(libdrawygui HEADER drawy_gui_intercept_item_debug.h IDENTIFIER DRAWY_GUI_INTERCEPT_ITEM_LOG
-    CATEGORY_NAME org.kde.drawy_intercept_item_gui DESCRIPTION "drawy (libdrawygui intercept item)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotegui HEADER glownote_gui_intercept_item_debug.h IDENTIFIER GLOWNOTE_GUI_INTERCEPT_ITEM_LOG
+    CATEGORY_NAME org.kde.glownote_intercept_item_gui DESCRIPTION "glownote (libglownotegui intercept item)" EXPORT GLOWNOTE
 )
 
 # precompiled headers support
 if(ENABLE_PCH)
     target_precompile_headers(
-        libdrawygui
+        libglownotegui
         PRIVATE
             <QObject>
             <QDebug>
     )
 endif()
 
-generate_export_header(libdrawygui BASE_NAME libdrawygui)
+generate_export_header(libglownotegui BASE_NAME libglownotegui)
 
 install(
     FILES
@@ -197,14 +197,14 @@ install(
         serializer/itemdeserializer.hpp
         serializer/diamonddeserializer.hpp
         serializer/diamondserializer.hpp
-        ${CMAKE_CURRENT_BINARY_DIR}/libdrawygui_export.h
-    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/DrawyCore/
+        ${CMAKE_CURRENT_BINARY_DIR}/libglownotegui_export.h
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/GlowNoteCore/
     COMPONENT Devel
 )
 
 if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
     set_target_properties(
-        libdrawygui
+        libglownotegui
         PROPERTIES
             UNITY_BUILD
                 ON
@@ -212,29 +212,29 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
 endif()
 
 target_link_libraries(
-    libdrawygui
+    libglownotegui
     PUBLIC
         Qt::Gui
         KF6::I18n
         KF6::CoreAddons
-        drawyconfig
+        glownoteconfig
         ${ZSTD_LINK_LIBRARIES}
 )
 
 set_target_properties(
-    libdrawygui
+    libglownotegui
     PROPERTIES
         OUTPUT_NAME
-            drawygui
+            glownotegui
         VERSION
-            ${DRAWY_LIB_VERSION}
+            ${GLOWNOTE_LIB_VERSION}
         SOVERSION
-            ${DRAWY_LIB_SOVERSION}
+            ${GLOWNOTE_LIB_SOVERSION}
 )
 
 install(
     TARGETS
-        libdrawygui
+        libglownotegui
         ${KDE_INSTALL_TARGETS_DEFAULT_ARGS}
 )
 

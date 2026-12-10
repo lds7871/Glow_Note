@@ -2,15 +2,15 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-id: org.kde.drawy
+id: org.kde.glownote
 runtime: org.kde.Platform
 runtime-version: '6.10'
 sdk: org.kde.Sdk
-command: drawy
-rename-icon: drawy
-rename-mime-file: application-x-drawy.xml
+command: glownote
+rename-icon: glownote
+rename-mime-file: application-x-glownote.xml
 rename-mime-icons:
-  - "application-x-drawy"
+  - "application-x-glownote"
 finish-args:
     # 3D acceleration
   - --device=dri
@@ -30,7 +30,7 @@ cleanup:
   - '*.la'
 
 modules:
-  - name: drawy
+  - name: glownote
     config-opts:
       - -DCMAKE_BUILD_TYPE=RelWithDebInfo
       - -DBUILD_TESTING=OFF

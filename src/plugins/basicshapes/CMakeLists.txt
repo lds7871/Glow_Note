@@ -26,11 +26,11 @@ target_sources(
         basicshapespluginutils.cpp
 )
 generate_export_header(libbasicshapesformplugin BASE_NAME libbasicshapesformplugin)
-ecm_qt_declare_logging_category(libbasicshapesformplugin HEADER basicshapesformplugin_debug.h IDENTIFIER BASICSHAPES_FORM_LOG CATEGORY_NAME org.kde.drawy.basicshapesformplugin
-    DESCRIPTION "Drawy basic shapes form plugin" EXPORT DRAWY
+ecm_qt_declare_logging_category(libbasicshapesformplugin HEADER basicshapesformplugin_debug.h IDENTIFIER BASICSHAPES_FORM_LOG CATEGORY_NAME org.kde.glownote.basicshapesformplugin
+    DESCRIPTION "GlowNote basic shapes form plugin" EXPORT GLOWNOTE
 )
 
-target_link_libraries(libbasicshapesformplugin libdrawygui)
+target_link_libraries(libbasicshapesformplugin libglownotegui)
 
 set_target_properties(
     libbasicshapesformplugin
@@ -38,9 +38,9 @@ set_target_properties(
         OUTPUT_NAME
             standardformplugin
         VERSION
-            ${DRAWY_LIB_VERSION}
+            ${GLOWNOTE_LIB_VERSION}
         SOVERSION
-            ${DRAWY_LIB_SOVERSION}
+            ${GLOWNOTE_LIB_SOVERSION}
 )
 
 install(
@@ -53,7 +53,7 @@ install(
 
 ###
 
-kcoreaddons_add_plugin(basicshapesform_plugin INSTALL_NAMESPACE drawypluginforms)
+kcoreaddons_add_plugin(basicshapesform_plugin INSTALL_NAMESPACE glownotepluginforms)
 
 # 本地二次开发修改：KPluginMetaData::findPlugins() 只搜 applicationDirPath 与 Qt libraryPaths，
 # 不含 KDE 惯例的 lib/plugins；故在可执行文件同目录再装一份，保证安装版（如 ~/.local）能发现插件
@@ -63,7 +63,7 @@ install(
     LIBRARY
         NAMELINK_SKIP
         DESTINATION
-            ${CMAKE_INSTALL_BINDIR}/drawypluginforms
+            ${CMAKE_INSTALL_BINDIR}/glownotepluginforms
 )
 
 target_sources(

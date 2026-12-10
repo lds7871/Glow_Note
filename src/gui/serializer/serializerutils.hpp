@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QByteArray>
 #include <QString>
 class QJsonObject;
@@ -17,9 +17,9 @@ enum class Version : int8_t {
     Page = 3,
 };
 
-[[nodiscard]] LIBDRAWYGUI_EXPORT int version();
-[[nodiscard]] LIBDRAWYGUI_EXPORT int pageVersion();
-[[nodiscard]] LIBDRAWYGUI_EXPORT QJsonObject toJson(const QPointF &point);
-[[nodiscard]] LIBDRAWYGUI_EXPORT QByteArray compressData(const QJsonObject &obj);
-LIBDRAWYGUI_EXPORT void saveInFile(const QJsonObject &obj, const QString &filename);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT int version();
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT int pageVersion();
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT QJsonObject toJson(const QPointF &point);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT QByteArray compressData(const QJsonObject &obj);
+LIBGLOWNOTEGUI_EXPORT void saveInFile(const QJsonObject &obj, const QString &filename);
 } // namespace SerializerUtils

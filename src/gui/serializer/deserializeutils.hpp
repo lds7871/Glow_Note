@@ -5,13 +5,13 @@
  */
 #pragma once
 #include "item/item.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QList>
 #include <memory>
 class QJsonArray;
 
 namespace DeserializeUtils
 {
-[[nodiscard]] LIBDRAWYGUI_EXPORT QList<std::shared_ptr<Item>> deserializeItems(const QJsonArray &items);
-[[nodiscard]] LIBDRAWYGUI_EXPORT std::shared_ptr<Item> deserializeItem(const QJsonObject &itemObj);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT QList<std::shared_ptr<Item>> deserializeItems(const QJsonArray &items);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT std::shared_ptr<Item> deserializeItem(const QJsonObject &itemObj);
 }

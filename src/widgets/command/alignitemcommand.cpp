@@ -11,7 +11,7 @@
 #include "context/spatialcontext.hpp"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_command_debug.h"
+#include "glownote_command_debug.h"
 #include "item/item.hpp"
 #include <KLocalizedString>
 
@@ -19,7 +19,7 @@ AlignItemCommand::AlignItemCommand(QList<std::shared_ptr<Item>> items, ItemUtils
     : ItemCommand{std::move(items)}
     , m_alignment(alignment)
 {
-    qCDebug(DRAWY_COMMAND_LOG) << "AlignItemCommand" << m_items.count();
+    qCDebug(GLOWNOTE_COMMAND_LOG) << "AlignItemCommand" << m_items.count();
     calculateMoveItems();
 }
 

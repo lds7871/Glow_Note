@@ -5,10 +5,10 @@
 #pragma once
 
 #include "drawingtool.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 class LineItem;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT LineDrawingTool : public DrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT LineDrawingTool : public DrawingTool
 {
 protected:
     std::shared_ptr<LineItem> curItem;

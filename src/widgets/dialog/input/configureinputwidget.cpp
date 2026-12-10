@@ -5,7 +5,7 @@
  */
 
 #include "configureinputwidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include "freehandsettingswidget.hpp"
 #include "selectionsettingswidget.hpp"
 #include <QVBoxLayout>
@@ -29,7 +29,7 @@ void ConfigureInputWidget::save()
 {
     m_freehandSettingsWidget->save();
     m_selectionSettingsWidget->save();
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void ConfigureInputWidget::load()
@@ -40,10 +40,10 @@ void ConfigureInputWidget::load()
 
 void ConfigureInputWidget::restoreToDefaults()
 {
-    const bool bUseDefaults = DrawyGlobalConfig::self()->useDefaults(true);
+    const bool bUseDefaults = GlowNoteGlobalConfig::self()->useDefaults(true);
     m_freehandSettingsWidget->load();
     m_selectionSettingsWidget->load();
-    DrawyGlobalConfig::self()->useDefaults(bUseDefaults);
+    GlowNoteGlobalConfig::self()->useDefaults(bUseDefaults);
 }
 
 #include "moc_configureinputwidget.cpp"

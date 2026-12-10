@@ -10,7 +10,7 @@
 #include "context/renderingcontext.hpp"
 #include "context/spatialcontext.hpp"
 #include "data-structures/cachegrid.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "item/item.hpp"
 
 ItemCache::ItemCache(ApplicationContext *context)
@@ -31,7 +31,7 @@ void ItemCache::drawCached(QPainter &painter, const std::shared_ptr<Item> &item,
     bool invertible = false;
     const QTransform inverseTransform{transform.inverted(&invertible)};
     if (!invertible) {
-        qCWarning(DRAWY_LOG) << "The transform applied is not invertible. This is "
+        qCWarning(GLOWNOTE_LOG) << "The transform applied is not invertible. This is "
                                 "most likely a bug. Please report it.";
         return;
     }
@@ -118,7 +118,7 @@ void ItemCache::drawCached(QPainter &painter, const std::shared_ptr<Item> &item,
 void ItemCache::clearItemCache(const std::shared_ptr<Item> &item)
 {
     if (m_cacheGrids.erase(item) > 0) {
-        qCDebug(DRAWY_LOG) << "DELETING CACHE";
+        qCDebug(GLOWNOTE_LOG) << "DELETING CACHE";
     }
 }
 

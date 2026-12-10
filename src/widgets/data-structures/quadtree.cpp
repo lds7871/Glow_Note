@@ -4,7 +4,7 @@
 
 #include "quadtree.hpp"
 
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include <cstdlib>
 #include <utility>
 
@@ -28,7 +28,7 @@ QuadTree::QuadTree(QRectF region, int capacity, std::shared_ptr<OrderedList> ord
 
 QuadTree::~QuadTree()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: QuadTree";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: QuadTree";
 }
 
 void QuadTree::subdivide()

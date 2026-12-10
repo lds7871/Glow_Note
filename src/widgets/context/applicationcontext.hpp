@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 class RenderingContext;
 class SpatialContext;
@@ -18,7 +18,7 @@ class PageManager;
  * @note: This class was made a Singleton recently, so in many places it is
  * still accessed by passing its pointer instead of using the `instance` method.
  */
-class LIBDRAWYWIDGETS_TESTS_EXPORT ApplicationContext : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ApplicationContext : public QObject
 {
     Q_OBJECT
 public:

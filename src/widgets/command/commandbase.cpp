@@ -5,7 +5,7 @@
  */
 
 #include "commandbase.hpp"
-#include "drawy_command_debug.h"
+#include "glownote_command_debug.h"
 
 CommandBase::CommandBase()
 {
@@ -13,5 +13,5 @@ CommandBase::CommandBase()
 
 CommandBase::~CommandBase()
 {
-    qCDebug(DRAWY_COMMAND_LOG) << "Object deleted: CommandBase";
+    qCDebug(GLOWNOTE_COMMAND_LOG) << "Object deleted: CommandBase";
 }

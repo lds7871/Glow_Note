@@ -7,7 +7,7 @@
 #include <cmath>
 
 #include "applicationcontext.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "renderingcontext.hpp"
 #include "spatialcontext.hpp"
 
@@ -18,7 +18,7 @@ CoordinateTransformer::CoordinateTransformer(ApplicationContext *context)
 
 CoordinateTransformer::~CoordinateTransformer()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: CoordinateTransformer";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: CoordinateTransformer";
 }
 
 void CoordinateTransformer::setCoordinateTransformer()

@@ -4,7 +4,7 @@
 -->
 <!DOCTYPE RCC>
 <RCC version="1.0">
-    <qresource prefix="/drawy">
-        <file alias="drawy.svg">../icons/sc-apps-drawy.svg</file>
+    <qresource prefix="/glownote">
+        <file alias="glownote.svg">../icons/sc-apps-glownote.svg</file>
     </qresource>
 </RCC>

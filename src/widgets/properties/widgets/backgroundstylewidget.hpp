@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "propertywidget.hpp"
 class QButtonGroup;
-class LIBDRAWYWIDGETS_TESTS_EXPORT BackgroundStyleWidget : public PropertyWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT BackgroundStyleWidget : public PropertyWidget
 {
     Q_OBJECT
 public:

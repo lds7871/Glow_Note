@@ -5,7 +5,7 @@
  */
 
 #include "itemdeserializer.hpp"
-#include "drawy_gui_debug.h"
+#include "glownote_gui_debug.h"
 #include "item/item.hpp"
 #include <QJsonArray>
 #include <QJsonObject>
@@ -37,7 +37,7 @@ void ItemDeserializer::deserialize(const QJsonObject &obj)
 QJsonArray ItemDeserializer::array(const QJsonValue &value)
 {
     if (value.isUndefined() || !value.isArray()) {
-        qCWarning(DRAWY_GUI_LOG) << "Value is not an array";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Value is not an array";
         return {};
     }
 
@@ -47,7 +47,7 @@ QJsonArray ItemDeserializer::array(const QJsonValue &value)
 QJsonValue ItemDeserializer::value(const QJsonObject &obj, const QString &key)
 {
     if (!obj.contains(key)) {
-        qCWarning(DRAWY_GUI_LOG) << "Object does not contain key: " << key;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Object does not contain key: " << key;
         return {};
     }
 
@@ -57,7 +57,7 @@ QJsonValue ItemDeserializer::value(const QJsonObject &obj, const QString &key)
 QJsonObject ItemDeserializer::object(const QJsonValue &value)
 {
     if (value.isUndefined() || !value.isObject()) {
-        qCWarning(DRAWY_GUI_LOG) << "Value is not an object";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Value is not an object";
         return {};
     }
 
@@ -87,7 +87,7 @@ QPointF ItemDeserializer::toPointF(const QJsonValue &val)
         return QPointF{obj[u"x"].toDouble(), obj[u"y"].toDouble()};
     }
 
-    qCWarning(DRAWY_GUI_LOG) << "Given point does not contain x and y properties";
+    qCWarning(GLOWNOTE_GUI_LOG) << "Given point does not contain x and y properties";
     return {};
 }
 
@@ -116,6 +116,6 @@ QRectF ItemDeserializer::toRectF(const QJsonValue &val)
         return QRectF{obj[u"x"].toDouble(), obj[u"y"].toDouble(), obj[u"width"].toDouble(), obj[u"height"].toDouble()};
     }
 
-    qCWarning(DRAWY_GUI_LOG) << "Given rect does not contain x, y, width and height properties";
+    qCWarning(GLOWNOTE_GUI_LOG) << "Given rect does not contain x, y, width and height properties";
     return {};
 }

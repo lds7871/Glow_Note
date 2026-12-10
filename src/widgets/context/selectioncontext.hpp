@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "transformhandler/transformhandler.hpp"
 #include "transformhandlerutils.hpp"
 #include <QObject>
@@ -15,7 +15,7 @@ class Property;
 class Item;
 class ApplicationContext;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT SelectionContext : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT SelectionContext : public QObject
 {
     Q_OBJECT
 public:

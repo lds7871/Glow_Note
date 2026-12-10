@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "tools/tool.hpp"
 #include "transformhandler/transformhandler.hpp"
 class Item;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT SelectionTool : public Tool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT SelectionTool : public Tool
 {
 public:
     explicit SelectionTool(ApplicationContext *context);
@@ -32,7 +32,7 @@ public:
     [[nodiscard]] QList<std::shared_ptr<Item>> getItemsUnderCursor(ApplicationContext *context) const;
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void updateCurrentHandler(ApplicationContext *context);
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void updateCurrentHandler(ApplicationContext *context);
 
     TransformHandler *m_curHandler{};
     TransformHandler::State m_curHandlerState;

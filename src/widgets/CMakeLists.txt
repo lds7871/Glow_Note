@@ -2,12 +2,12 @@
 #
 # SPDX-License-Identifier: BSD-2-Clause
 
-add_library(libdrawywidgets)
+add_library(libglownotewidgets)
 
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
 target_sources(
-    libdrawywidgets
+    libglownotewidgets
     PRIVATE
         item/itemcache/itemcache.cpp
         item/itemcache/itemcache.hpp
@@ -196,8 +196,8 @@ target_sources(
         window/window.cpp
         window/window.hpp
         resources/res.qrc
-        drawycommandlineparser.hpp
-        drawycommandlineparser.cpp
+        glownotecommandlineparser.hpp
+        glownotecommandlineparser.cpp
         jobs/serializejob.hpp
         jobs/serializejob.cpp
         jobs/saveasjob.cpp
@@ -242,8 +242,8 @@ target_sources(
         dialog/input/selectionsettingswidget.cpp
         iconmanager/iconmanager.hpp
         iconmanager/iconmanager.cpp
-        mime/drawymimehandler.cpp
-        mime/drawymimehandler.hpp
+        mime/glownotemimehandler.cpp
+        mime/glownotemimehandler.hpp
         mime/textmimehandler.cpp
         mime/textmimehandler.hpp
         mime/svgmimehandler.cpp
@@ -258,7 +258,7 @@ target_sources(
         mime/mimemanager.hpp
         debug/debugdialog.hpp
         debug/debugdialog.cpp
-        libdrawywidgets_private_export.h
+        libglownotewidgets_private_export.h
         common/renderitems.cpp
         common/renderitems.hpp
         customelementswidget/customelementswidget.hpp
@@ -281,7 +281,7 @@ target_sources(
 
 if(USE_DBUS)
     target_sources(
-        libdrawywidgets
+        libglownotewidgets
         PRIVATE
             dbus/managepowermanagement.hpp
             dbus/managepowermanagement.cpp
@@ -289,24 +289,24 @@ if(USE_DBUS)
 endif()
 
 if(TARGET KF6::TextAddonsWidgets)
-    target_link_libraries(libdrawywidgets PUBLIC KF6::TextAddonsWidgets)
+    target_link_libraries(libglownotewidgets PUBLIC KF6::TextAddonsWidgets)
 endif()
 
 # precompiled headers support
 if(ENABLE_PCH)
     target_precompile_headers(
-        libdrawywidgets
+        libglownotewidgets
         PRIVATE
             <QObject>
             <QDebug>
     )
 endif()
 
-generate_export_header(libdrawywidgets BASE_NAME libdrawywidgets)
+generate_export_header(libglownotewidgets BASE_NAME libglownotewidgets)
 
 if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
     set_target_properties(
-        libdrawywidgets
+        libglownotewidgets
         PROPERTIES
             UNITY_BUILD
                 ON
@@ -314,9 +314,9 @@ if(COMPILE_WITH_UNITY_CMAKE_SUPPORT)
 endif()
 
 target_link_libraries(
-    libdrawywidgets
+    libglownotewidgets
     PUBLIC
-        libdrawygui
+        libglownotegui
     PRIVATE
         Qt::Widgets
         KF6::WidgetsAddons
@@ -324,55 +324,55 @@ target_link_libraries(
         KF6::XmlGui
         KF6::I18n
         KF6::SyntaxHighlighting
-        drawyconfig
+        glownoteconfig
 )
 
 if(USE_DBUS)
-    target_link_libraries(libdrawywidgets PRIVATE Qt::DBus)
+    target_link_libraries(libglownotewidgets PRIVATE Qt::DBus)
 endif()
 
-# kconfig_add_kcfg_files(libdrawywidgets settings/drawyglobalconfig.kcfgc)
+# kconfig_add_kcfg_files(libglownotewidgets settings/glownoteglobalconfig.kcfgc)
 
-ecm_qt_declare_logging_category(libdrawywidgets HEADER drawy_debug.h IDENTIFIER DRAWY_LOG
-    CATEGORY_NAME org.kde.drawy DESCRIPTION "drawy" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_debug.h IDENTIFIER GLOWNOTE_LOG
+    CATEGORY_NAME org.kde.glownote DESCRIPTION "glownote" EXPORT GLOWNOTE
 )
 
-ecm_qt_declare_logging_category(libdrawywidgets HEADER drawy_command_debug.h IDENTIFIER DRAWY_COMMAND_LOG
-    CATEGORY_NAME org.kde.drawy_command DESCRIPTION "drawy (command)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_command_debug.h IDENTIFIER GLOWNOTE_COMMAND_LOG
+    CATEGORY_NAME org.kde.glownote_command DESCRIPTION "glownote (command)" EXPORT GLOWNOTE
 )
 
-ecm_qt_declare_logging_category(libdrawywidgets HEADER drawy_autosave_debug.h IDENTIFIER DRAWY_AUTOSAVE_LOG
-    CATEGORY_NAME org.kde.drawy_autosave DESCRIPTION "drawy (autosave job)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_autosave_debug.h IDENTIFIER GLOWNOTE_AUTOSAVE_LOG
+    CATEGORY_NAME org.kde.glownote_autosave DESCRIPTION "glownote (autosave job)" EXPORT GLOWNOTE
 )
 
-ecm_qt_declare_logging_category(libdrawywidgets HEADER drawy_powermanager_debug.h IDENTIFIER DRAWY_POWERMANAGER_LOG
-    CATEGORY_NAME org.kde.drawy_powermanager DESCRIPTION "drawy (powermanager)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_powermanager_debug.h IDENTIFIER GLOWNOTE_POWERMANAGER_LOG
+    CATEGORY_NAME org.kde.glownote_powermanager DESCRIPTION "glownote (powermanager)" EXPORT GLOWNOTE
 )
 
-ecm_qt_declare_logging_category(libdrawywidgets HEADER drawy_resize_debug.h IDENTIFIER DRAWY_RESIZE_LOG
-    CATEGORY_NAME org.kde.drawy_resize DESCRIPTION "drawy (resize)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_resize_debug.h IDENTIFIER GLOWNOTE_RESIZE_LOG
+    CATEGORY_NAME org.kde.glownote_resize DESCRIPTION "glownote (resize)" EXPORT GLOWNOTE
 )
 
-ecm_qt_declare_logging_category(libdrawywidgets HEADER drawy_page_debug.h IDENTIFIER DRAWY_PAGE_LOG
-    CATEGORY_NAME org.kde.drawy_page DESCRIPTION "drawy (page)" EXPORT DRAWY
+ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_page_debug.h IDENTIFIER GLOWNOTE_PAGE_LOG
+    CATEGORY_NAME org.kde.glownote_page DESCRIPTION "glownote (page)" EXPORT GLOWNOTE
 )
 
-# install(FILES settings/drawyglobalconfig.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+# install(FILES settings/glownoteglobalconfig.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 
 set_target_properties(
-    libdrawywidgets
+    libglownotewidgets
     PROPERTIES
         OUTPUT_NAME
-            drawywidgets
+            glownotewidgets
         VERSION
-            ${DRAWY_LIB_VERSION}
+            ${GLOWNOTE_LIB_VERSION}
         SOVERSION
-            ${DRAWY_LIB_SOVERSION}
+            ${GLOWNOTE_LIB_SOVERSION}
 )
 
 install(
     TARGETS
-        libdrawywidgets
+        libglownotewidgets
         ${KDE_INSTALL_TARGETS_DEFAULT_ARGS}
     LIBRARY
         NAMELINK_SKIP

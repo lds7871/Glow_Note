@@ -6,15 +6,15 @@
 
 #pragma once
 #include "item/factory/itemfactory.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "properties/property.hpp"
 #include <QObject>
 
-class LIBDRAWYGUI_EXPORT PluginForm : public QObject
+class LIBGLOWNOTEGUI_EXPORT PluginForm : public QObject
 {
     Q_OBJECT
 public:
-    struct LIBDRAWYGUI_EXPORT PluginFormInfo {
+    struct LIBGLOWNOTEGUI_EXPORT PluginFormInfo {
         bool useCustomIcon = false;
         QString pluginName;
         QString toolTip;

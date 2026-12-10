@@ -5,7 +5,7 @@
 #include "mime/mimemanager.hpp"
 #include "context/applicationcontext.hpp"
 #include "item/item.hpp"
-#include "mime/drawymimehandler.hpp"
+#include "mime/glownotemimehandler.hpp"
 #include "mime/imagemimehandler.hpp"
 #include "mime/rendermimehandler.hpp"
 #include "mime/svgmimehandler.hpp"
@@ -15,7 +15,7 @@
 MimeManager::MimeManager(ApplicationContext *parent)
     : QObject(parent)
 {
-    registerHandler(std::make_unique<DrawyMimeHandler>());
+    registerHandler(std::make_unique<GlowNoteMimeHandler>());
     registerHandler(std::make_unique<ImageMimeHandler>(parent));
     registerHandler(std::make_unique<TextMimeHandler>());
     registerHandler(std::make_unique<SvgMimeHandler>());

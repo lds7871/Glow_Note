@@ -7,9 +7,9 @@
 
 #include "item/image.hpp"
 #include "itemdeserializer.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
-class LIBDRAWYGUI_EXPORT ImageDeserializer : public ItemDeserializer
+class LIBGLOWNOTEGUI_EXPORT ImageDeserializer : public ItemDeserializer
 {
 public:
     explicit ImageDeserializer(ImageItem *item);

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 #include "item.hpp"
 
@@ -11,7 +11,7 @@
 
 class QPixmap;
 
-class LIBDRAWYGUI_EXPORT ImageItem : public Item
+class LIBGLOWNOTEGUI_EXPORT ImageItem : public Item
 {
 public:
     ImageItem();

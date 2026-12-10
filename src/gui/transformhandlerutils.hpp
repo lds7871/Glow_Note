@@ -5,10 +5,10 @@
  */
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 namespace TransformHandlerUtils
 {
-enum class LIBDRAWYGUI_EXPORT Type {
+enum class LIBGLOWNOTEGUI_EXPORT Type {
     MoveTransformHandler,
     ResizeTransformHandler,
     RotateTransformHandler,

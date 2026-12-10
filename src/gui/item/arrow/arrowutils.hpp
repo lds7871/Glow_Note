@@ -6,11 +6,11 @@
 
 #pragma once
 #include "arrowhead.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QString>
 
 namespace ArrowUtils
 {
-[[nodiscard]] LIBDRAWYGUI_EXPORT QString toString(ArrowHead::Type arrowType);
-[[nodiscard]] LIBDRAWYGUI_EXPORT ArrowHead::Type fromString(const QString &arrowType);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT QString toString(ArrowHead::Type arrowType);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT ArrowHead::Type fromString(const QString &arrowType);
 } // namespace ArrowUtils

@@ -6,7 +6,7 @@
 #include "saveasjob.hpp"
 #include "common/constants.hpp"
 #include "context/applicationcontext.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "serializejob.hpp"
 #include <KConfig>
 #include <KConfigGroup>
@@ -30,7 +30,7 @@ bool SaveAsJob::canStart() const
 void SaveAsJob::start()
 {
     if (!canStart()) {
-        qCWarning(DRAWY_LOG) << "File path is not defined";
+        qCWarning(GLOWNOTE_LOG) << "File path is not defined";
         Q_EMIT saveFileDone({});
         deleteLater();
         return;

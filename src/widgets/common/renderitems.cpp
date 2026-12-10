@@ -19,7 +19,7 @@
 #include "context/selectioncontext.hpp"
 #include "context/spatialcontext.hpp"
 #include "context/uicontext.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
 #include "item/itemcache/itemcache.hpp"
@@ -39,17 +39,17 @@ void Common::renderCanvas(ApplicationContext *context)
     // on top of the canvas background but below all user content, so content
     // is never covered.
     {
-        const qreal spacing{static_cast<qreal>(DrawyGlobalConfig::ruledLineSpacing())};
-        const qreal thickness{static_cast<qreal>(DrawyGlobalConfig::ruledLineWidth())};
-        const int opacity{DrawyGlobalConfig::ruledLineOpacity()};
+        const qreal spacing{static_cast<qreal>(GlowNoteGlobalConfig::ruledLineSpacing())};
+        const qreal thickness{static_cast<qreal>(GlowNoteGlobalConfig::ruledLineWidth())};
+        const int opacity{GlowNoteGlobalConfig::ruledLineOpacity()};
 
-        if (DrawyGlobalConfig::ruledLinesEnabled() && spacing > 0 && thickness > 0 && opacity > 0) {
+        if (GlowNoteGlobalConfig::ruledLinesEnabled() && spacing > 0 && thickness > 0 && opacity > 0) {
             const qreal zoom{rendering.zoomFactor()};
             const QSize viewSize{canvas->dimensions()};
             const qreal viewWidth{static_cast<qreal>(viewSize.width())};
             const qreal viewHeight{static_cast<qreal>(viewSize.height())};
 
-            QColor lineColor{DrawyGlobalConfig::ruledLineColor()};
+            QColor lineColor{GlowNoteGlobalConfig::ruledLineColor()};
             lineColor.setAlphaF(opacity / 100.0);
 
             // the canvas starts at world y = 0, so only rows at y >= 0 exist
@@ -132,9 +132,9 @@ void Common::renderCanvas(ApplicationContext *context)
         const QSize viewSize{canvas->dimensions()};
         const qreal viewWidth{static_cast<qreal>(viewSize.width())};
         const qreal viewHeight{static_cast<qreal>(viewSize.height())};
-        const qreal edgeOffset{static_cast<qreal>(DrawyGlobalConfig::baselineEdgeOffset())};
-        const QColor baselineColor{UIContext::isDarkTheme() ? DrawyGlobalConfig::baselineColorDark()
-                                                            : DrawyGlobalConfig::baselineColorLight()};
+        const qreal edgeOffset{static_cast<qreal>(GlowNoteGlobalConfig::baselineEdgeOffset())};
+        const QColor baselineColor{UIContext::isDarkTheme() ? GlowNoteGlobalConfig::baselineColorDark()
+                                                            : GlowNoteGlobalConfig::baselineColorLight()};
 
         canvas->paintCanvas([&](QPainter &painter) {
             painter.setPen(QPen{baselineColor, Common::referenceBaselineWidth});

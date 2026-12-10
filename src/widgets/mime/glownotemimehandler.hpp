@@ -6,7 +6,7 @@
 
 #include "mime/mimehandler.hpp"
 
-class DrawyMimeHandler : public MimeHandler
+class GlowNoteMimeHandler : public MimeHandler
 {
 public:
     [[nodiscard]] QList<std::shared_ptr<Item>> tryReadData(const QMimeData &mimeData) override;

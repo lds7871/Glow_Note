@@ -6,11 +6,11 @@
 
 #pragma once
 #include "item/item.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 class QXmlStreamWriter;
 namespace SvgSerializer
 {
 
-LIBDRAWYGUI_EXPORT void writeSvg(QXmlStreamWriter &writer, QList<std::shared_ptr<Item>> items, const QColor &backgroundColor);
+LIBGLOWNOTEGUI_EXPORT void writeSvg(QXmlStreamWriter &writer, QList<std::shared_ptr<Item>> items, const QColor &backgroundColor);
 
 } // namespace SvgSerializer

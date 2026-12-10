@@ -5,7 +5,7 @@
  */
 #include "serializerutils.hpp"
 #include "common/utils/compression.hpp"
-#include "drawy_gui_debug.h"
+#include "glownote_gui_debug.h"
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -42,7 +42,7 @@ void SerializerUtils::saveInFile(const QJsonObject &obj, const QString &fileName
 {
     QFile file{fileName};
     if (!file.open(QIODevice::WriteOnly)) {
-        qCWarning(DRAWY_GUI_LOG) << "Error: There was an error opening the save file.";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Error: There was an error opening the save file.";
         return;
     }
     const QByteArray compressedData = SerializerUtils::compressData(obj);
@@ -50,8 +50,8 @@ void SerializerUtils::saveInFile(const QJsonObject &obj, const QString &fileName
     file.close();
 
     if (written != compressedData.size()) {
-        qCWarning(DRAWY_GUI_LOG) << "Warning: not all bytes were written";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Warning: not all bytes were written";
     }
 
-    qCDebug(DRAWY_GUI_LOG) << "Saved to file: " << fileName;
+    qCDebug(GLOWNOTE_GUI_LOG) << "Saved to file: " << fileName;
 }

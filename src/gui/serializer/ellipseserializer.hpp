@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "polygonserializer.hpp"
 class EllipseItem;
-class LIBDRAWYGUI_EXPORT EllipseSerializer : public PolygonSerializer
+class LIBGLOWNOTEGUI_EXPORT EllipseSerializer : public PolygonSerializer
 {
 public:
     explicit EllipseSerializer(const EllipseItem *item);

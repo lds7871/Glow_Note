@@ -4,7 +4,7 @@
 
 #include "cachegrid.hpp"
 
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include <QPainter>
 
 CacheCell::CacheCell(const QPoint &point, const QSize &size)
@@ -77,7 +77,7 @@ CacheGrid::CacheGrid(int maxSize, const QSize &cellSize)
 
 CacheGrid::~CacheGrid()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: CacheGrid";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: CacheGrid";
 }
 
 QList<std::shared_ptr<CacheCell>> CacheGrid::queryCells(const QRect &rect)

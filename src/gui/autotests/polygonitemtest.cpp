@@ -5,7 +5,7 @@
  */
 
 #include "polygonitemtest.hpp"
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include "item/polygon.hpp"
 #include <QTest>
 

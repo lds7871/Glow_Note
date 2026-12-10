@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <memory>
 class Item;
 
-class LIBDRAWYGUI_EXPORT ItemFactory
+class LIBGLOWNOTEGUI_EXPORT ItemFactory
 {
 public:
     ItemFactory();

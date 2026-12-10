@@ -3,23 +3,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "defaultcolorswidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KColorButton>
 #include <KLocalizedString>
 #include <QFormLayout>
 
 DefaultColorsWidget::DefaultColorsWidget(QWidget *parent)
     : ConfigGroupInterface{parent, i18n("Color Palette")}
-    , m_lightForegroundColor{new KColorButton{DrawyGlobalConfig::foregroundColorLight(), this}}
-    , m_darkForegroundColor{new KColorButton{DrawyGlobalConfig::foregroundColorDark(), this}}
-    , m_lightFirstColor{new KColorButton{DrawyGlobalConfig::firstColorLight(), this}}
-    , m_lightSecondColor{new KColorButton{DrawyGlobalConfig::secondColorLight(), this}}
-    , m_lightThirdColor{new KColorButton{DrawyGlobalConfig::thirdColorLight(), this}}
-    , m_lightFourthColor{new KColorButton{DrawyGlobalConfig::fourthColorLight(), this}}
-    , m_darkFirstColor{new KColorButton{DrawyGlobalConfig::firstColorDark(), this}}
-    , m_darkSecondColor{new KColorButton{DrawyGlobalConfig::secondColorDark(), this}}
-    , m_darkThirdColor{new KColorButton{DrawyGlobalConfig::thirdColorDark(), this}}
-    , m_darkFourthColor{new KColorButton{DrawyGlobalConfig::fourthColorDark(), this}}
+    , m_lightForegroundColor{new KColorButton{GlowNoteGlobalConfig::foregroundColorLight(), this}}
+    , m_darkForegroundColor{new KColorButton{GlowNoteGlobalConfig::foregroundColorDark(), this}}
+    , m_lightFirstColor{new KColorButton{GlowNoteGlobalConfig::firstColorLight(), this}}
+    , m_lightSecondColor{new KColorButton{GlowNoteGlobalConfig::secondColorLight(), this}}
+    , m_lightThirdColor{new KColorButton{GlowNoteGlobalConfig::thirdColorLight(), this}}
+    , m_lightFourthColor{new KColorButton{GlowNoteGlobalConfig::fourthColorLight(), this}}
+    , m_darkFirstColor{new KColorButton{GlowNoteGlobalConfig::firstColorDark(), this}}
+    , m_darkSecondColor{new KColorButton{GlowNoteGlobalConfig::secondColorDark(), this}}
+    , m_darkThirdColor{new KColorButton{GlowNoteGlobalConfig::thirdColorDark(), this}}
+    , m_darkFourthColor{new KColorButton{GlowNoteGlobalConfig::fourthColorDark(), this}}
 {
     const auto widget = new QWidget{this};
     const auto layout = new QFormLayout{widget};
@@ -49,36 +49,36 @@ DefaultColorsWidget::DefaultColorsWidget(QWidget *parent)
 
 void DefaultColorsWidget::save()
 {
-    DrawyGlobalConfig::setForegroundColorLight(m_lightForegroundColor->color());
-    DrawyGlobalConfig::setForegroundColorDark(m_darkForegroundColor->color());
+    GlowNoteGlobalConfig::setForegroundColorLight(m_lightForegroundColor->color());
+    GlowNoteGlobalConfig::setForegroundColorDark(m_darkForegroundColor->color());
 
-    DrawyGlobalConfig::setFirstColorLight(m_lightFirstColor->color());
-    DrawyGlobalConfig::setSecondColorLight(m_lightSecondColor->color());
-    DrawyGlobalConfig::setThirdColorLight(m_lightThirdColor->color());
-    DrawyGlobalConfig::setFourthColorLight(m_lightFourthColor->color());
+    GlowNoteGlobalConfig::setFirstColorLight(m_lightFirstColor->color());
+    GlowNoteGlobalConfig::setSecondColorLight(m_lightSecondColor->color());
+    GlowNoteGlobalConfig::setThirdColorLight(m_lightThirdColor->color());
+    GlowNoteGlobalConfig::setFourthColorLight(m_lightFourthColor->color());
 
-    DrawyGlobalConfig::setFirstColorDark(m_darkFirstColor->color());
-    DrawyGlobalConfig::setSecondColorDark(m_darkSecondColor->color());
-    DrawyGlobalConfig::setThirdColorDark(m_darkThirdColor->color());
-    DrawyGlobalConfig::setFourthColorDark(m_darkFourthColor->color());
+    GlowNoteGlobalConfig::setFirstColorDark(m_darkFirstColor->color());
+    GlowNoteGlobalConfig::setSecondColorDark(m_darkSecondColor->color());
+    GlowNoteGlobalConfig::setThirdColorDark(m_darkThirdColor->color());
+    GlowNoteGlobalConfig::setFourthColorDark(m_darkFourthColor->color());
 
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void DefaultColorsWidget::load()
 {
-    m_lightForegroundColor->setColor(DrawyGlobalConfig::foregroundColorLight());
-    m_darkForegroundColor->setColor(DrawyGlobalConfig::foregroundColorDark());
+    m_lightForegroundColor->setColor(GlowNoteGlobalConfig::foregroundColorLight());
+    m_darkForegroundColor->setColor(GlowNoteGlobalConfig::foregroundColorDark());
 
-    m_lightFirstColor->setColor(DrawyGlobalConfig::firstColorLight());
-    m_lightSecondColor->setColor(DrawyGlobalConfig::secondColorLight());
-    m_lightThirdColor->setColor(DrawyGlobalConfig::thirdColorLight());
-    m_lightFourthColor->setColor(DrawyGlobalConfig::fourthColorLight());
+    m_lightFirstColor->setColor(GlowNoteGlobalConfig::firstColorLight());
+    m_lightSecondColor->setColor(GlowNoteGlobalConfig::secondColorLight());
+    m_lightThirdColor->setColor(GlowNoteGlobalConfig::thirdColorLight());
+    m_lightFourthColor->setColor(GlowNoteGlobalConfig::fourthColorLight());
 
-    m_darkFirstColor->setColor(DrawyGlobalConfig::firstColorDark());
-    m_darkSecondColor->setColor(DrawyGlobalConfig::secondColorDark());
-    m_darkThirdColor->setColor(DrawyGlobalConfig::thirdColorDark());
-    m_darkFourthColor->setColor(DrawyGlobalConfig::fourthColorDark());
+    m_darkFirstColor->setColor(GlowNoteGlobalConfig::firstColorDark());
+    m_darkSecondColor->setColor(GlowNoteGlobalConfig::secondColorDark());
+    m_darkThirdColor->setColor(GlowNoteGlobalConfig::thirdColorDark());
+    m_darkFourthColor->setColor(GlowNoteGlobalConfig::fourthColorDark());
 }
 
 #include "moc_defaultcolorswidget.cpp"

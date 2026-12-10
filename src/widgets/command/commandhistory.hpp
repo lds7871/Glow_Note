@@ -10,10 +10,10 @@
 
 #include "itemcommand.hpp"
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 
 class ApplicationContext;
-class LIBDRAWYWIDGETS_TESTS_EXPORT CommandHistory : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT CommandHistory : public QObject
 {
     Q_OBJECT
 public:

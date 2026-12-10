@@ -6,9 +6,9 @@
 
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "tools/drawingtool.hpp"
-class LIBDRAWYWIDGETS_TESTS_EXPORT ImageTool : public DrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ImageTool : public DrawingTool
 {
 public:
     explicit ImageTool(ApplicationContext *context);

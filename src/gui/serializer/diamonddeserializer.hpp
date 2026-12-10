@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "polygondeserializer.hpp"
 class DiamondItem;
-class LIBDRAWYGUI_EXPORT DiamondDeserializer : public PolygonDeserializer
+class LIBGLOWNOTEGUI_EXPORT DiamondDeserializer : public PolygonDeserializer
 {
 public:
     explicit DiamondDeserializer(DiamondItem *item);

@@ -4,10 +4,10 @@
   SPDX-License-Identifier: GPL-2.0-or-later
 */
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "pluginform/pluginform.hpp"
 #include "tools/polygondrawingtool.hpp"
-class LIBDRAWYWIDGETS_TESTS_EXPORT CustomTool : public PolygonDrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT CustomTool : public PolygonDrawingTool
 {
 public:
     explicit CustomTool(ApplicationContext *context);

@@ -5,11 +5,11 @@
  */
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "properties/property.hpp"
 class Item;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT ItemDeserializer
+class LIBGLOWNOTEGUI_EXPORT ItemDeserializer
 {
 public:
     explicit ItemDeserializer(Item *item);

@@ -29,7 +29,7 @@ PluginFormManager *PluginFormManager::self()
 
 void PluginFormManager::initializePluginList()
 {
-    const QList<KPluginMetaData> plugins = KPluginMetaData::findPlugins(u"drawypluginforms"_s);
+    const QList<KPluginMetaData> plugins = KPluginMetaData::findPlugins(u"glownotepluginforms"_s);
 
     // qDebug() << "plugins  " << plugins;
     QListIterator<KPluginMetaData> i(plugins);

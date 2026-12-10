@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "itemutils.hpp"
-#include "drawy_gui_debug.h"
+#include "glownote_gui_debug.h"
 #include "item/arrow/arrow.hpp"
 #include "item/diamond.hpp"
 #include "item/ellipse.hpp"
@@ -40,7 +40,7 @@ Item::FormType ItemUtils::convertItemTypeStringToEnum(const QString &str)
     } else if (str == u"CUSTOM") {
         return Item::FormType::Custom;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Item::Type is not defined for: " << str;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::Type is not defined for: " << str;
     }
     return Item::FormType::Invalid;
 }
@@ -69,7 +69,7 @@ QString ItemUtils::convertItemTypeEnumToString(Item::FormType type)
     case Item::FormType::Custom:
         return u"CUSTOM"_s;
     case Item::FormType::Invalid:
-        qCWarning(DRAWY_GUI_LOG) << "Don't invalid type";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Don't invalid type";
         break;
     }
     return {};
@@ -84,7 +84,7 @@ Item::StrokeType ItemUtils::convertStrokeTypeStringToEnum(const QString &str)
     } else if (str == u"DotLine") {
         return Item::StrokeType::DotLine;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Item::StrokeType is not defined for: " << str;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::StrokeType is not defined for: " << str;
     }
     return Item::StrokeType::Invalid;
 }
@@ -99,7 +99,7 @@ QString ItemUtils::convertItemStrokeTypeEnumToString(Item::StrokeType type)
     case Item::StrokeType::DotLine:
         return u"DotLine"_s;
     case Item::StrokeType::Invalid:
-        qCWarning(DRAWY_GUI_LOG) << "Don't invalid StrokeType";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Don't invalid StrokeType";
         break;
     }
     return {};
@@ -114,7 +114,7 @@ Qt::PenStyle ItemUtils::convertItemStrokeTypeStringToPenStyle(const QString &pen
     } else if (penStyle == u"DotLine") {
         return Qt::PenStyle::DotLine;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Item::StrokeType is not defined for: " << penStyle;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::StrokeType is not defined for: " << penStyle;
     }
     return Qt::PenStyle::SolidLine;
 }
@@ -130,7 +130,7 @@ Item::BackgroundType ItemUtils::convertBackgroundTypeStringToEnum(const QString 
     } else if (str == u"None") {
         return Item::BackgroundType::None;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Item::BackgroundType is not defined for: " << str;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::BackgroundType is not defined for: " << str;
     }
     return Item::BackgroundType::Invalid;
 }
@@ -147,7 +147,7 @@ QString ItemUtils::convertItemBackgroundTypeEnumToString(Item::BackgroundType ty
     case Item::BackgroundType::None:
         return u"None"_s;
     case Item::BackgroundType::Invalid:
-        qCWarning(DRAWY_GUI_LOG) << "Don't invalid BackgroundType";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Don't invalid BackgroundType";
         break;
     }
     return {};
@@ -164,7 +164,7 @@ Qt::BrushStyle ItemUtils::convertItemBackgroundTypeStringToBrushStyle(const QStr
     } else if (brushStyle == u"None") {
         return Qt::BrushStyle::NoBrush;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Item::BackgroundType is not defined for: " << brushStyle;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::BackgroundType is not defined for: " << brushStyle;
     }
     return Qt::BrushStyle::SolidPattern;
 }
@@ -180,7 +180,7 @@ QString ItemUtils::convertTextAlignmentToString(const int alignment)
     } else if (alignment & Qt::AlignJustify) {
         return u"AlignJustify"_s;
     }
-    qCWarning(DRAWY_GUI_LOG) << "Item::TextAlignment is not defined for: " << alignment;
+    qCWarning(GLOWNOTE_GUI_LOG) << "Item::TextAlignment is not defined for: " << alignment;
     return {};
 }
 
@@ -195,7 +195,7 @@ int ItemUtils::convertStringToTextAlignment(const QString &str)
     } else if (str == u"AlignJustify"_s) {
         return Qt::AlignJustify;
     }
-    qCWarning(DRAWY_GUI_LOG) << "Item::TextAlignment is not defined for: " << str;
+    qCWarning(GLOWNOTE_GUI_LOG) << "Item::TextAlignment is not defined for: " << str;
     return Qt::AlignLeft;
 }
 
@@ -207,7 +207,7 @@ QString ItemUtils::convertItemCornerRectangleTypeEnumToString(Item::CornerRectan
     case Item::CornerRectangleType::Rounded:
         return u"Rounded"_s;
     }
-    qCWarning(DRAWY_GUI_LOG) << "CornerRectangleType not defined in switch. It's a bug" << static_cast<int>(type);
+    qCWarning(GLOWNOTE_GUI_LOG) << "CornerRectangleType not defined in switch. It's a bug" << static_cast<int>(type);
     return {};
 }
 
@@ -218,7 +218,7 @@ Item::CornerRectangleType ItemUtils::convertItemCornerRectangleTypeStringToEnum(
     } else if (str == u"Rounded") {
         return Item::CornerRectangleType::Rounded;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Item::CornerRectangleType is not defined for: " << str;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::CornerRectangleType is not defined for: " << str;
     }
     return Item::CornerRectangleType::Pointed;
 }
@@ -267,7 +267,7 @@ std::shared_ptr<Item> ItemUtils::createItemFromType(Item::FormType type)
         break;
     }
     case Item::FormType::Invalid:
-        qCWarning(DRAWY_GUI_LOG) << "Item::FormType::Invalid it's a bug";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Item::FormType::Invalid it's a bug";
         break;
     }
     return item;
@@ -310,7 +310,7 @@ int ItemUtils::convertStringToFontStyle(const QString &str)
         } else if (s == u"StrikeOut"_s) {
             style |= Property::StrikeOut;
         } else {
-            qCWarning(DRAWY_GUI_LOG) << "Item::FontStyle is not defined for: " << s;
+            qCWarning(GLOWNOTE_GUI_LOG) << "Item::FontStyle is not defined for: " << s;
         }
     }
     return style;

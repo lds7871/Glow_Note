@@ -6,7 +6,7 @@
 #include <QUuid>
 
 #include "common/constants.hpp"
-#include "drawy_gui_debug.h"
+#include "glownote_gui_debug.h"
 #include "item/itemutils.hpp"
 #include <utility>
 
@@ -18,7 +18,7 @@ Item::Item()
 
 Item::~Item()
 {
-    qCDebug(DRAWY_GUI_LOG) << "Item deleted: " << m_boundingBox;
+    qCDebug(GLOWNOTE_GUI_LOG) << "Item deleted: " << m_boundingBox;
 }
 
 QRectF Item::boundingBox() const

@@ -1,15 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-2-Clause
 set(icons
-    16-apps-drawy.png
-    32-apps-drawy.png
-    # 48-apps-drawy.png remove temporarily as it causes the icon to look blurry in apps.kde.org/drawy
-    64-apps-drawy.png
-    128-apps-drawy.png
-    256-apps-drawy.png
-    sc-apps-drawy.svg
-    32-mimetypes-application-x-drawy.png
-    64-mimetypes-application-x-drawy.png
+    16-apps-glownote.png
+    32-apps-glownote.png
+    # 48-apps-glownote.png remove temporarily as it causes the icon to look blurry in apps.kde.org/glownote
+    64-apps-glownote.png
+    128-apps-glownote.png
+    256-apps-glownote.png
+    sc-apps-glownote.svg
+    32-mimetypes-application-x-glownote.png
+    64-mimetypes-application-x-glownote.png
 )
 
 set(all_icons ${icons})

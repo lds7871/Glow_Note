@@ -15,7 +15,7 @@
 #include "context/uicontext.hpp"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_resize_debug.h"
+#include "glownote_resize_debug.h"
 #include "event/event.hpp"
 #include "item/line.hpp"
 #include <QPainter>
@@ -90,7 +90,7 @@ TransformHandler::State LineResizeTransformHandler::mousePressed(ApplicationCont
         }();
 
         m_lastPos = m_initialPos;
-        qCDebug(DRAWY_RESIZE_LOG) << "LineResizeTransformHandler::mousePressed m_initialPos " << m_initialPos;
+        qCDebug(GLOWNOTE_RESIZE_LOG) << "LineResizeTransformHandler::mousePressed m_initialPos " << m_initialPos;
         m_isActive = true;
     }
 
@@ -183,7 +183,7 @@ TransformHandler::State LineResizeTransformHandler::mouseReleased(ApplicationCon
     auto item{getSelectedLineItem(context)};
 
     auto commandHistory{context->spatialContext()->commandHistory()};
-    qCDebug(DRAWY_RESIZE_LOG) << " m_initialPos " << m_initialPos << " m_lastPos " << m_lastPos;
+    qCDebug(GLOWNOTE_RESIZE_LOG) << " m_initialPos " << m_initialPos << " m_lastPos " << m_lastPos;
     commandHistory->push(std::make_shared<LineResizeItemCommand>(QList<std::shared_ptr<Item>>{item}, m_initialPos, m_lastPos, handleType));
 
     return TransformHandler::State::Unlocked;

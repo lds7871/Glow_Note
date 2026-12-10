@@ -20,7 +20,7 @@
 #include "context/spatialcontext.hpp"
 #include "context/uicontext.hpp"
 #include "data-structures/cachegrid.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "event/event.hpp"
 #include "item/item.hpp"
 #include "item/itemcache/itemcache.hpp"
@@ -38,7 +38,7 @@ Controller::Controller(ApplicationContext *context, QObject *parent)
 
 Controller::~Controller()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: Controller";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: Controller";
 }
 
 void Controller::mousePressed(QMouseEvent *event)

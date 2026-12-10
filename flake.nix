@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 {
-  description = "x86_64 dev environment for Drawy, the whiteboard app.";
+  description = "x86_64 dev environment for GlowNote, the whiteboard app.";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

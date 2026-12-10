@@ -5,9 +5,9 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QListView>
-class LIBDRAWYWIDGETS_TESTS_EXPORT CustomElementsListView : public QListView
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT CustomElementsListView : public QListView
 {
     Q_OBJECT
 public:

@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <list>
 #include <memory>
 #include <unordered_map>
@@ -17,7 +17,7 @@ struct ItemOrderPosition {
 };
 
 // Keeps track of the z-index of every item
-class LIBDRAWYWIDGETS_TESTS_EXPORT OrderedList
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT OrderedList
 {
 public:
     using ItemPtr = std::shared_ptr<Item>;

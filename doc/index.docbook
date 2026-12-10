@@ -2,7 +2,7 @@
 <!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN"
 "dtd/kdedbx45.dtd" [
   <!-- 如果你的应用不属于 KDE CVS，请为你的应用定义一个实体 -->
-  <!ENTITY i18n-kapplication "<application>Drawy</application>">
+  <!ENTITY i18n-kapplication "<application>GlowNote</application>">
   <!ENTITY kappname "&i18n-kapplication;">
   <!ENTITY % addindex "IGNORE">
   <!ENTITY % English "INCLUDE">
@@ -13,9 +13,9 @@
 	SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-<book id="drawy" lang="&language;">
+<book id="glownote" lang="&language;">
 
-<bookinfo id="drawyinfo">
+<bookinfo id="glownoteinfo">
 
 <title>&i18n-kapplication; 手册</title>
 

@@ -32,7 +32,7 @@ inline constexpr qreal selectionHandleSize{10.0};
 // edges of the canvas, which is anchored at the world origin and extends only
 // towards the right and downwards. When a line sits on a viewport edge it is
 // drawn the configured margin inside it (see the ReferenceBaseline group of
-// drawyglobalconfig.kcfg for color and edge offset).
+// glownoteglobalconfig.kcfg for color and edge offset).
 inline constexpr int referenceBaselineWidth{2}; // in px
 
 inline constexpr QSize fontStyleIconSize{25, 25};
@@ -71,9 +71,9 @@ inline constexpr int viewportCacheMultiplier{2}; // For viewport cache; increasi
 
 inline constexpr int pastedImageBoxSize{250}; // the size of the box that a dropped image will be scaled to fit in
 
-inline const QString drawyFileExt{u"drawy"_s};
+inline const QString glownoteFileExt{u"glownote"_s};
 
-inline const QString drawyClipboardMime{u"application/x-drawy-clipboard"_s};
+inline const QString glownoteClipboardMime{u"application/x-glownote-clipboard"_s};
 
 inline constexpr int translationDelta{1}; // in px
 inline constexpr int shiftTranslationDelta{10}; // in px

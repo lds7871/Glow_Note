@@ -1,32 +1,32 @@
 ---
-name: drawy-project
-description: Drawy 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-master）架构知识库：项目简介、目录结构与快速定位表。在本项目中开发、修改代码或排查问题前应先加载；项目结构改动后必须同步更新本 skill，有必要时更新 README。
+name: glownote-project
+description: GlowNote 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-master）架构知识库：项目简介、目录结构与快速定位表。在本项目中开发、修改代码或排查问题前应先加载；项目结构改动后必须同步更新本 skill，有必要时更新 README。
 ---
 
-# Drawy 项目知识库
+# GlowNote 项目知识库
 
 ## 项目简介
 
-- **Drawy** 是 KDE 官方轻量级无限白板/头脑风暴工具（GPL-3.0-or-later），版本 1.0.43。
+- **GlowNote** 是 KDE 官方轻量级无限白板/头脑风暴工具（GPL-3.0-or-later），版本 1.0.43。
 - **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KCrash/KConfig/KXmlGui/KI18n/IconThemes 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。本地二次开发已移除：UserFeedback 遥测、Sonnet 拼写检查。
 - **本地副本**：`/home/lds7871/CodeSave/drawy-master`（上游源码压缩包副本，无 `.git`；已清理云端 CI 配置与上游 pre-commit 配置；文档已中文化，法律文本 LICENSES/ 保留英文）。
 - **核心功能**：压感手绘（Bezier 平滑）、无限画布、图片/文本/基础形状（矩形/椭圆/直线/箭头/菱形）、PNG/SVG 导出、多页面、撤销/重做、自动保存、插件系统、拖放与剪贴板。
-- **三层库结构**：`libdrawygui`（src/gui，纯数据模型）→ `libdrawywidgets`（src/widgets，运行时+UI）→ `drawy` 可执行（src/apps）。依赖单向，模型层可独立测试。
-- **文件格式**：`.drawy` = JSON + ZSTD 压缩。
+- **三层库结构**：`libglownotegui`（src/gui，纯数据模型）→ `libglownotewidgets`（src/widgets，运行时+UI）→ `glownote` 可执行（src/apps）。依赖单向，模型层可独立测试。
+- **文件格式**：`.glownote` = JSON + ZSTD 压缩。
 - **关键机制**：QuadTree 空间索引（命中检测+按需重绘）、命令模式（撤销/重做）、ItemCache/CacheGrid 渲染缓存、Canvas 内容层+覆盖层双缓冲、每 Page 独立撤销栈。
 - **构建**：`cmake --preset release && cmake --build build-release`。本机依赖已全部就绪（Qt6/KF6/ECM/kdoctools/ktextaddons/libzstd）。
-- **插件扩展点**：`KPluginMetaData::findPlugins("drawypluginforms")`，参考 `src/plugins/basicshapes/`（Triangle/XBox 示例，每种形状含 item + factory + serializer/deserializer 四件套）。
+- **插件扩展点**：`KPluginMetaData::findPlugins("glownotepluginforms")`，参考 `src/plugins/basicshapes/`（Triangle/XBox 示例，每种形状含 item + factory + serializer/deserializer 四件套）。
 
 ## 目录结构
 
 ```text
-drawy/
+glownote/
 ├── CMakeLists.txt               顶层构建脚本：版本、依赖检查、编译选项
 ├── CMakePresets.json            CMake 构建预设
-├── config-drawy.h.in            版本宏头文件模板
+├── config-glownote.h.in            版本宏头文件模板
 ├── sanitizers.supp              ASAN/LSAN 泄漏抑制文件
 ├── Doxyfile                     Doxygen 文档配置
-├── .dsh/skills/drawy-project/   本 skill（项目级架构知识库）
+├── .dsh/skills/glownote-project/   本 skill（项目级架构知识库）
 ├── assets/
 │   ├── screenshot.png           应用截图
 │   └── uml/                     UML 类图（puml 源 + png）
@@ -38,10 +38,10 @@ drawy/
     │   ├── main.cpp             ★ 程序入口：KCrash/图标主题/命令行解析/MainWindow
     │   └── autotests/
     ├── config/
-    │   └── drawyglobalconfig.kcfg   全局配置定义（kcfg）
-    ├── data/                    desktop 入口、AppStream 元数据、application-x-drawy MIME 定义
+    │   └── glownoteglobalconfig.kcfg   全局配置定义（kcfg）
+    ├── data/                    desktop 入口、AppStream 元数据、application-x-glownote MIME 定义
     ├── icons/                   应用图标资源
-    ├── gui/                     ★ 库 libdrawygui：数据模型层
+    ├── gui/                     ★ 库 libglownotegui：数据模型层
     │   ├── item/                图元模型
     │   │   ├── item.hpp         ★ Item 抽象基类：绘制/命中检测/属性/变换/序列化接口
     │   │   ├── freeform.*       自由曲线（Bezier 平滑、压感）
@@ -56,7 +56,7 @@ drawy/
     │   ├── pluginform/          ★ 插件接口 PluginForm + KPluginMetaData 发现与管理
     │   ├── customelements/      用户自定义元素（保存复用）
     │   └── common/utils/        ZSTD 压缩、数学、手绘工具函数
-    ├── widgets/                 ★ 库 libdrawywidgets：运行时与 UI 层
+    ├── widgets/                 ★ 库 libglownotewidgets：运行时与 UI 层
     │   ├── window/              ★ MainWindow 主窗口 + BoardLayout 布局
     │   ├── context/             ★ ApplicationContext（准单例）聚合层
     │   │   ├── renderingcontext.*    画布渲染/缩放/FPS
@@ -73,7 +73,7 @@ drawy/
     │   ├── data-structures/     QuadTree 空间索引 / CacheGrid 瓦片缓存 / OrderedList z 序
     │   ├── page/                ★ 多页面：Page（独立 QuadTree + 撤销栈）/ PageManager
     │   ├── jobs/                SaveAs/Load/Serialize/Deserialize/AutoSave 作业
-    │   ├── mime/                拖放与剪贴板（drawy/图片/SVG/文本 MIME 处理）
+    │   ├── mime/                拖放与剪贴板（glownote/图片/SVG/文本 MIME 处理）
     │   ├── transformhandler/    移动/缩放/旋转/线段专用变换句柄
     │   ├── keybindings/         ActionManager（动作+快捷键）/ KeybindManager
     │   ├── components/          ToolBar / PropertyBar / TopWidgets 等 UI 组件
@@ -101,7 +101,7 @@ drawy/
 | 画布渲染、缩放逻辑 | `src/widgets/context/renderingcontext.cpp`、`src/widgets/canvas/` |
 | 渲染性能/缓存 | `src/widgets/item/itemcache/`、`src/widgets/data-structures/cachegrid.cpp` |
 | 撤销/重做 | `src/widgets/command/`（每种操作一个 Command 类） |
-| .drawy 文件格式（保存） | `src/gui/serializer/` + `src/widgets/jobs/serializejob.cpp` |
+| .glownote 文件格式（保存） | `src/gui/serializer/` + `src/widgets/jobs/serializejob.cpp` |
 | 文件加载/自动保存 | `src/widgets/jobs/loadjob.cpp`、`src/widgets/jobs/autosavejob.cpp` |
 | 命中检测、空间查询 | `src/widgets/data-structures/quadtree.cpp` |
 | 坐标变换（世界 ↔ 屏幕） | `src/widgets/context/coordinatetransformer.cpp` |
@@ -112,12 +112,12 @@ drawy/
 | 拖放导入/复制粘贴 | `src/widgets/mime/` |
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
 | 开发形状插件 | 参考 `src/gui/pluginform/` 与示例 `src/plugins/basicshapes/` |
-| 设置项 | `src/config/drawyglobalconfig.kcfg` + `src/widgets/dialog/` |
+| 设置项 | `src/config/glownoteglobalconfig.kcfg` + `src/widgets/dialog/` |
 | 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄 |
 | 文本拖框排版交互 | `src/widgets/tools/texttool.cpp`（overlay 拖框预览 + `setWrapWidth`） |
 | 滚轮平滑滚动缓动 | `src/widgets/context/spatialcontext.cpp` `smoothScrollBy`（目标累加 + 指数缓动，直接 setOffsetPos 即取消） |
 | 图标/光标资源 | `src/widgets/resources/`、`src/icons/` |
-| 中文翻译 | `po/zh_CN/drawy.po` |
+| 中文翻译 | `po/zh_CN/glownote.po` |
 | 单元测试 | `src/gui/autotests/`、`src/widgets/autotests/` |
 | UML 类图 | `assets/uml/uml-diagram.png`（源：`assets/uml/uml-plan.puml`） |
 
@@ -130,4 +130,4 @@ drawy/
 3. **变动记录**：由操作者主动提及时记录。按 agent-daily-log 规范将本次改动记入当天日志（`/home/lds7871/桌面/Agent日志/年_月_日_日志.md`）。
 4. **git**：非操作者主动要求，不主动更新git状态，git由操作者手动维护。
 
-本 skill 位于 `<项目根>/.dsh/skills/drawy-project/SKILL.md`（项目级 skill，Agent 在本项目工作时自动发现）。
+本 skill 位于 `<项目根>/.dsh/skills/glownote-project/SKILL.md`（项目级 skill，Agent 在本项目工作时自动发现）。

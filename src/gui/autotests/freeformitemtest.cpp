@@ -5,7 +5,7 @@
  */
 
 #include "freeformitemtest.hpp"
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include "item/freeform.hpp"
 
 #include <QJsonObject>

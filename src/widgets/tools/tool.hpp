@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QCursor>
 
 #include "properties/property.hpp"
 class ApplicationContext;
 
 // INTERFACE
-class LIBDRAWYWIDGETS_TESTS_EXPORT Tool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT Tool
 {
 public:
     explicit Tool(ApplicationContext *m_context);

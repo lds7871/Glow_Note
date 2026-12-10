@@ -7,12 +7,12 @@
 
 #include <QObject>
 
-class DrawyCommandLineParserTest : public QObject
+class GlowNoteCommandLineParserTest : public QObject
 {
     Q_OBJECT
 public:
-    explicit DrawyCommandLineParserTest(QObject *parent = nullptr);
-    ~DrawyCommandLineParserTest() override = default;
+    explicit GlowNoteCommandLineParserTest(QObject *parent = nullptr);
+    ~GlowNoteCommandLineParserTest() override = default;
 
 private Q_SLOTS:
     void shouldHaveDefaultValues();

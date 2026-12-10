@@ -6,10 +6,10 @@
 #pragma once
 
 #include "dialog/configgroupinterface.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 class QCheckBox;
-class LIBDRAWYWIDGETS_TESTS_EXPORT PowerManagerWidget : public ConfigGroupInterface
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PowerManagerWidget : public ConfigGroupInterface
 {
     Q_OBJECT
 public:

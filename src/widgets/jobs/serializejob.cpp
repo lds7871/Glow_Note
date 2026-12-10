@@ -5,7 +5,7 @@
  */
 #include "serializejob.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "page/page.hpp"
 #include "serializer/serializerutils.hpp"
 #include <QDebug>
@@ -30,7 +30,7 @@ bool SerializeJob::canStart() const
 void SerializeJob::start()
 {
     if (!canStart()) {
-        qCWarning(DRAWY_LOG) << "It's not valid";
+        qCWarning(GLOWNOTE_LOG) << "It's not valid";
         Q_EMIT serializeDone({});
         deleteLater();
         return;

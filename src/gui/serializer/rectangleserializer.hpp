@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "polygonserializer.hpp"
 class RectangleItem;
-class LIBDRAWYGUI_EXPORT RectangleSerializer : public PolygonSerializer
+class LIBGLOWNOTEGUI_EXPORT RectangleSerializer : public PolygonSerializer
 {
 public:
     explicit RectangleSerializer(const RectangleItem *item);

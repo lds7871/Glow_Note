@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "property.hpp"
-#include "drawy_gui_debug.h"
+#include "glownote_gui_debug.h"
 #include <KLocalizedString>
 using namespace Qt::Literals::StringLiterals;
 Property::Property()
@@ -59,7 +59,7 @@ Property::Type Property::convertStringToEnum(const QString &str)
     } else if (str == u"ListStyle") {
         return Property::Type::ListStyle;
     } else {
-        qCWarning(DRAWY_GUI_LOG) << "Property::Type is not defined for: " << str;
+        qCWarning(GLOWNOTE_GUI_LOG) << "Property::Type is not defined for: " << str;
     }
     return Property::Type::Null;
 }
@@ -105,7 +105,7 @@ QString Property::convertEnumToString(Property::Type type)
     case Property::Type::ListStyle:
         return u"ListStyle"_s;
     case Property::Type::Null:
-        qCWarning(DRAWY_GUI_LOG) << "Don't save null property ";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Don't save null property ";
     }
     return {};
 }
@@ -151,7 +151,7 @@ QString Property::information(Type type)
     case Property::Type::ListStyle:
         return i18n("Change List Style");
     case Property::Type::Null:
-        qCWarning(DRAWY_GUI_LOG) << "Don't save null property ";
+        qCWarning(GLOWNOTE_GUI_LOG) << "Don't save null property ";
     }
     return {};
 }

@@ -5,7 +5,7 @@
  */
 
 #include "managepowermanagement.hpp"
-#include "drawy_powermanager_debug.h"
+#include "glownote_powermanager_debug.h"
 #include <KLocalizedString>
 #include <QCoreApplication>
 #include <QDBusConnection>
@@ -44,9 +44,9 @@ void ManagePowerManagement::inhibitPowerManagement()
         reply.waitForFinished();
         if (reply.isValid()) {
             mScreenInhibitCookie = reply.value();
-            qCDebug(DRAWY_POWERMANAGER_LOG) << "Screen inhibition cookie" << mScreenInhibitCookie;
+            qCDebug(GLOWNOTE_POWERMANAGER_LOG) << "Screen inhibition cookie" << mScreenInhibitCookie;
         } else {
-            qCWarning(DRAWY_POWERMANAGER_LOG) << "Unable to inhibit screensaver" << reply.error();
+            qCWarning(GLOWNOTE_POWERMANAGER_LOG) << "Unable to inhibit screensaver" << reply.error();
         }
     }
 
@@ -65,7 +65,7 @@ void ManagePowerManagement::inhibitPowerManagement()
         if (reply.isValid()) {
             mSleepInhibitFd = dup(reply.value().fileDescriptor());
         } else {
-            qCWarning(DRAWY_POWERMANAGER_LOG) << "Unable to inhibit sleep" << reply.error();
+            qCWarning(GLOWNOTE_POWERMANAGER_LOG) << "Unable to inhibit sleep" << reply.error();
         }
     }
 }

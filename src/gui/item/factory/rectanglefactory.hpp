@@ -4,11 +4,11 @@
 
 #pragma once
 #include "itemfactory.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 class Item;
 
-class LIBDRAWYGUI_EXPORT RectangleFactory : public ItemFactory
+class LIBGLOWNOTEGUI_EXPORT RectangleFactory : public ItemFactory
 {
 public:
     RectangleFactory();

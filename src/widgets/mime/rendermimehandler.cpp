@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "mime/rendermimehandler.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include "item/item.hpp"
 #include <QGuiApplication>
 #include <QImage>
@@ -25,7 +25,7 @@ void RenderMimeHandler::contributeData(QMimeData &mimeData, const QList<std::sha
     QImage image(boundingBox.size().toSize(), QImage::Format_ARGB32);
 
     const bool isDark = QGuiApplication::palette().color(QPalette::Window).lightnessF() < 0.5;
-    const QColor backgroundColor = isDark ? DrawyGlobalConfig::backgroundColorDark() : DrawyGlobalConfig::backgroundColorLight();
+    const QColor backgroundColor = isDark ? GlowNoteGlobalConfig::backgroundColorDark() : GlowNoteGlobalConfig::backgroundColorLight();
     image.fill(backgroundColor);
 
     QPainter painter(&image);

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "freehand.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include "math.hpp"
 #include <QtMath>
 #include <algorithm>
@@ -14,8 +14,8 @@ namespace Common::Utils::Freehand
 {
 void updateSettings()
 {
-    streamline = DrawyGlobalConfig::self()->streamline();
-    thinning = DrawyGlobalConfig::self()->thinning();
+    streamline = GlowNoteGlobalConfig::self()->streamline();
+    thinning = GlowNoteGlobalConfig::self()->thinning();
 }
 
 QPainterPath getStroke(const QList<QPointF> &points, const QList<qreal> &pressures, const bool simulatePressure, const qreal thickness)

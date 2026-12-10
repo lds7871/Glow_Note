@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "commandhistory.hpp"
-#include "drawy_command_debug.h"
+#include "glownote_command_debug.h"
 #include <KLocalizedString>
 
 CommandHistory::CommandHistory(ApplicationContext *context, QObject *parent)
@@ -17,7 +17,7 @@ CommandHistory::CommandHistory(ApplicationContext *context, QObject *parent)
 
 CommandHistory::~CommandHistory()
 {
-    qCDebug(DRAWY_COMMAND_LOG) << "Object deleted: CommandHistory";
+    qCDebug(GLOWNOTE_COMMAND_LOG) << "Object deleted: CommandHistory";
 }
 
 void CommandHistory::setUndoLimit(int limit)
@@ -75,7 +75,7 @@ void CommandHistory::updateUndoRedoActions()
 
 void CommandHistory::push(const std::shared_ptr<ItemCommand> &command)
 {
-    qCDebug(DRAWY_COMMAND_LOG) << "Insert command:" << command->text();
+    qCDebug(GLOWNOTE_COMMAND_LOG) << "Insert command:" << command->text();
     while (!m_redoStack->empty()) {
         m_redoStack->pop_front();
     }

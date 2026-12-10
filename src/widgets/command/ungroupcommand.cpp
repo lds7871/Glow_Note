@@ -13,14 +13,14 @@
 #include "context/spatialcontext.hpp"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_command_debug.h"
+#include "glownote_command_debug.h"
 #include "item/group.hpp"
 #include <KLocalizedString>
 
 UngroupCommand::UngroupCommand(QList<std::shared_ptr<Item>> items)
     : ItemCommand{std::move(items)}
 {
-    qCDebug(DRAWY_COMMAND_LOG) << "UngroupCommand" << m_items.count();
+    qCDebug(GLOWNOTE_COMMAND_LOG) << "UngroupCommand" << m_items.count();
     for (const auto &item : std::as_const(m_items)) {
         if (item->formType() == Item::FormType::Group) {
             m_groups.push_back(std::dynamic_pointer_cast<GroupItem>(item));

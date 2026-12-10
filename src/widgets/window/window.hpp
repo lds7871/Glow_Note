@@ -4,8 +4,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "config-drawy.hpp"
-#include "libdrawywidgets_export.h"
+#include "config-glownote.hpp"
+#include "libglownotewidgets_export.h"
 #include <QWidget>
 #if HAVE_WHATSNEWSNGSUPPORT
 #include <KAboutData>
@@ -13,7 +13,7 @@
 class AutoSaveJob;
 class ApplicationContext;
 class ManagePowerManagement;
-class LIBDRAWYWIDGETS_EXPORT MainWindow : public QWidget
+class LIBGLOWNOTEWIDGETS_EXPORT MainWindow : public QWidget
 {
     Q_OBJECT
 public:
@@ -36,11 +36,11 @@ Q_SIGNALS:
     void paletteChanged();
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void contextMenuRequested(const QPoint &pos);
-    LIBDRAWYWIDGETS_NO_EXPORT void loadCustomFonts();
-    LIBDRAWYWIDGETS_NO_EXPORT void readConfig();
-    LIBDRAWYWIDGETS_NO_EXPORT void writeConfig() const;
-    LIBDRAWYWIDGETS_NO_EXPORT void updateWindowTitle();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void contextMenuRequested(const QPoint &pos);
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void loadCustomFonts();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void readConfig();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void writeConfig() const;
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void updateWindowTitle();
     bool m_forceClose = false;
     AutoSaveJob *m_autoSaveJob{nullptr};
     ApplicationContext *const mApplicationContext;

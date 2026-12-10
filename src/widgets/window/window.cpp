@@ -30,8 +30,8 @@
 #include "context/spatialcontext.hpp"
 #include "context/uicontext.hpp"
 #include "controller/controller.hpp"
-#include "drawy_debug.h"
-#include "drawyglobalconfig.h"
+#include "glownote_debug.h"
+#include "glownoteglobalconfig.h"
 #include "jobs/autosavejob.hpp"
 #include "jobs/autosavejobutil.hpp"
 #include "jobs/restoreautosavejob.hpp"
@@ -122,23 +122,23 @@ void MainWindow::loadCustomFonts()
 {
     int fontID = QFontDatabase::addApplicationFont(u":/fonts/FuzzyBubbles.ttf"_s);
     if (fontID == -1) {
-        qCWarning(DRAWY_LOG) << "Failed to load font: FuzzyBubbles";
+        qCWarning(GLOWNOTE_LOG) << "Failed to load font: FuzzyBubbles";
     }
 
     fontID = QFontDatabase::addApplicationFont(u":/fonts/FuzzyBubbles-Bold.ttf"_s);
     if (fontID == -1) {
-        qCWarning(DRAWY_LOG) << "Failed to load font: FuzzyBubbles-Bold";
+        qCWarning(GLOWNOTE_LOG) << "Failed to load font: FuzzyBubbles-Bold";
     }
 
     fontID = QFontDatabase::addApplicationFont(u":/fonts/Inter.ttf"_s);
     if (fontID == -1) {
-        qCWarning(DRAWY_LOG) << "Failed to load font: Inter";
+        qCWarning(GLOWNOTE_LOG) << "Failed to load font: Inter";
     }
 }
 
 void MainWindow::closeEvent(QCloseEvent *e)
 {
-    if (DrawyGlobalConfig::self()->autoSaveEnabled()) {
+    if (GlowNoteGlobalConfig::self()->autoSaveEnabled()) {
         m_autoSaveJob->saveFile();
         writeConfig();
         e->accept();
@@ -167,7 +167,7 @@ void MainWindow::activeDebug()
 void MainWindow::viewFullScreen(bool fullScreen)
 {
 #if WITH_DBUS
-    if (DrawyGlobalConfig::self()->enabledInFullScreen()) {
+    if (GlowNoteGlobalConfig::self()->enabledInFullScreen()) {
         if (fullScreen) {
             mManagePowerManagement->inhibitPowerManagement();
         } else {
@@ -193,7 +193,7 @@ void MainWindow::updateWindowTitle()
         fileName.append(u" *"_s);
     }
 
-    setWindowTitle(i18nc("@title:window %1 is a filename", "%1 — Drawy", fileName));
+    setWindowTitle(i18nc("@title:window %1 is a filename", "%1 — GlowNote", fileName));
 }
 
 void MainWindow::changeEvent(QEvent *event)

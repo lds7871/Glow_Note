@@ -5,11 +5,11 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QList>
 #include <QObject>
 class Page;
-class LIBDRAWYWIDGETS_TESTS_EXPORT PageManager : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PageManager : public QObject
 {
     Q_OBJECT
 public:
@@ -44,8 +44,8 @@ Q_SIGNALS:
     void pagesReset();
 
 private:
-    [[nodiscard]] LIBDRAWYWIDGETS_NO_EXPORT bool isIndexValid(int index) const;
-    LIBDRAWYWIDGETS_NO_EXPORT void updateCurrentPage(int index);
+    [[nodiscard]] LIBGLOWNOTEWIDGETS_NO_EXPORT bool isIndexValid(int index) const;
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void updateCurrentPage(int index);
     int mCurrentPage = -1;
     QList<Page *> mPages;
 };

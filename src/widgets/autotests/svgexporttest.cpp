@@ -6,7 +6,7 @@
 
 #include "svgexporttest.hpp"
 #include "common/constants.hpp"
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include "jobs/loadjob.hpp"
 #include "serializer/svgserializer.hpp"
 #include <QFontDatabase>
@@ -30,7 +30,7 @@ void SvgExportTest::shouldNotChangeOutput_data()
 {
     QTest::addColumn<QString>("input");
     QTest::addColumn<QString>("output");
-    QTest::newRow("export-test.drawy") << u"export-test.drawy"_s << u"export-test.svg"_s;
+    QTest::newRow("export-test.glownote") << u"export-test.glownote"_s << u"export-test.svg"_s;
 }
 
 void SvgExportTest::shouldNotChangeOutput()
@@ -43,7 +43,7 @@ void SvgExportTest::shouldNotChangeOutput()
     QFETCH(const QString, input);
     QFETCH(const QString, output);
     LoadJob loadJob(nullptr);
-    loadJob.setFileName(QLatin1StringView(DRAWY_DATA_DIR) + u"/svg/"_s + input);
+    loadJob.setFileName(QLatin1StringView(GLOWNOTE_DATA_DIR) + u"/svg/"_s + input);
     bool loaded = false;
     connect(&loadJob, &LoadJob::loadDone, this, [output, &loaded](const LoadJobUtil::DeserializeInfo &info) {
         loaded = true;

@@ -5,11 +5,11 @@
 #pragma once
 
 #include "commandbase.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QList>
 #include <memory>
 class Item;
-class LIBDRAWYWIDGETS_TESTS_EXPORT ItemCommand : public CommandBase
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ItemCommand : public CommandBase
 {
 public:
     explicit ItemCommand(QList<std::shared_ptr<Item>> items);

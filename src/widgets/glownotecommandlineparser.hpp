@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawywidgets_export.h"
+#include "libglownotewidgets_export.h"
 #include <QString>
 class QCommandLineParser;
-class LIBDRAWYWIDGETS_EXPORT DrawyCommandLineParser
+class LIBGLOWNOTEWIDGETS_EXPORT GlowNoteCommandLineParser
 {
 public:
     enum class OptionParser : uint8_t {
@@ -16,8 +16,8 @@ public:
         Debug,
         SelfTest,
     };
-    explicit DrawyCommandLineParser(QCommandLineParser *parser);
-    ~DrawyCommandLineParser() = default;
+    explicit GlowNoteCommandLineParser(QCommandLineParser *parser);
+    ~GlowNoteCommandLineParser() = default;
 
     [[nodiscard]] static QString optionParserFromEnum(OptionParser e);
 

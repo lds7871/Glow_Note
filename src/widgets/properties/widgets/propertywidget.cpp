@@ -21,7 +21,7 @@ QWidget *PropertyWidget::widget() const
 void PropertyWidget::updateWidget()
 {
     // implement this to automatically update your widget
-    // upon changes to the theme, drawy config, etc.
+    // upon changes to the theme, glownote config, etc.
 }
 
 #include "moc_propertywidget.cpp"

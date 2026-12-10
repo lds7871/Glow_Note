@@ -6,10 +6,10 @@
 #pragma once
 
 #include "itemserializer.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 class PolygonItem;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT PolygonSerializer : public ItemSerializer
+class LIBGLOWNOTEGUI_EXPORT PolygonSerializer : public ItemSerializer
 {
 public:
     explicit PolygonSerializer(const PolygonItem *item);

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "properties/property.hpp"
 #include "properties/widgets/propertywidget.hpp"
 #include <QMap>
@@ -11,7 +11,7 @@
 
 class ActionManager;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT PropertyManager : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PropertyManager : public QObject
 {
     Q_OBJECT
 public:

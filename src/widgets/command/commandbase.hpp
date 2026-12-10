@@ -6,10 +6,10 @@
 
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QString>
 class ApplicationContext;
-class LIBDRAWYWIDGETS_TESTS_EXPORT CommandBase
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT CommandBase
 {
 public:
     CommandBase();

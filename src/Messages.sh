@@ -5,4 +5,4 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-$XGETTEXT `find -name \*.cpp -o -name \*.hpp` -o $podir/drawy.pot
+$XGETTEXT `find -name \*.cpp -o -name \*.hpp` -o $podir/glownote.pot

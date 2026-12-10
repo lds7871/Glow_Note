@@ -4,6 +4,6 @@
   SPDX-License-Identifier: GPL-3.0-or-later
 */
 
-#define DRAWY_VERSION "${DRAWY_VERSION}"
+#define GLOWNOTE_VERSION "${GLOWNOTE_VERSION}"
 #cmakedefine01 WITH_DBUS
 #cmakedefine01 HAVE_WHATSNEWSNGSUPPORT

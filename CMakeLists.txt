@@ -4,10 +4,10 @@
 
 cmake_minimum_required(VERSION 3.27)
 
-set(DRAWY_VERSION "1.0.43")
-project(drawy VERSION ${DRAWY_VERSION})
+set(GLOWNOTE_VERSION "1.0.43")
+project(glownote VERSION ${GLOWNOTE_VERSION})
 
-set(DRAWY_LIB_VERSION "${DRAWY_VERSION}")
+set(GLOWNOTE_LIB_VERSION "${GLOWNOTE_VERSION}")
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -196,7 +196,7 @@ if(BUILD_TESTING)
     add_definitions(-DBUILD_TESTING)
 endif()
 
-configure_file(config-drawy.h.in ${CMAKE_CURRENT_BINARY_DIR}/config-drawy.hpp)
+configure_file(config-glownote.h.in ${CMAKE_CURRENT_BINARY_DIR}/config-glownote.hpp)
 
 option(WARNINGS_AS_ERRORS "Warnings are errors -Werror" OFF)
 if(WARNINGS_AS_ERRORS)
@@ -221,8 +221,8 @@ set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib;$ORIGIN/../lib64")
 add_subdirectory(src)
 
 ecm_qt_install_logging_categories(
-    EXPORT DRAWY
-    FILE drawy.categories
+    EXPORT GLOWNOTE
+    FILE glownote.categories
     DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
 )
 
@@ -236,5 +236,5 @@ feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
 ecm_setup_version(${PROJECT_VERSION}
     VARIABLE_PREFIX ${PROJECT_NAME}
     SOVERSION ${PROJECT_VERSION_MAJOR}
-    VERSION_HEADER config-drawy.h.in
+    VERSION_HEADER config-glownote.h.in
 )

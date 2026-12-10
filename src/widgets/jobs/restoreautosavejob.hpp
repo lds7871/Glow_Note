@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QObject>
 class ApplicationContext;
-class LIBDRAWYWIDGETS_TESTS_EXPORT RestoreAutoSaveJob : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT RestoreAutoSaveJob : public QObject
 {
     Q_OBJECT
 public:
@@ -24,8 +24,8 @@ Q_SIGNALS:
     void restoreDone();
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void removeAutoSaveFile();
-    LIBDRAWYWIDGETS_NO_EXPORT void restoreFile();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void removeAutoSaveFile();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void restoreFile();
     QWidget *mParentWidget = nullptr;
     ApplicationContext *const m_context;
 };

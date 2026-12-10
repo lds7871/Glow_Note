@@ -5,10 +5,10 @@
 #pragma once
 
 #include "dialog/configgroupinterface.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 class KColorButton;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT DefaultColorsWidget : public ConfigGroupInterface
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT DefaultColorsWidget : public ConfigGroupInterface
 {
     Q_OBJECT
 public:

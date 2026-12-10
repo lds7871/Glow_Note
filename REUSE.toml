@@ -11,7 +11,7 @@ SPDX-FileCopyrightText = "none"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = ["src/data/org.kde.drawy.desktop", "src/data/org.kde.drawy.metainfo.xml", "src/data/application-x-drawy.xml", ".gersemirc", "src/widgets/resources/res.qrc"]
+path = ["src/data/org.kde.glownote.desktop", "src/data/org.kde.glownote.metainfo.xml", "src/data/application-x-glownote.xml", ".gersemirc", "src/widgets/resources/res.qrc"]
 SPDX-FileCopyrightText = "Prayag Jain <prayagjain2@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 

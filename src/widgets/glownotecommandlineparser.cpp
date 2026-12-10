@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "drawycommandlineparser.hpp"
-#include "config-drawy.hpp"
+#include "glownotecommandlineparser.hpp"
+#include "config-glownote.hpp"
 #include <KLocalizedString>
 #include <QCommandLineParser>
 using namespace Qt::Literals::StringLiterals;
-DrawyCommandLineParser::DrawyCommandLineParser(QCommandLineParser *parser)
+GlowNoteCommandLineParser::GlowNoteCommandLineParser(QCommandLineParser *parser)
 {
     initializeCommandLine(parser);
 }
 
-void DrawyCommandLineParser::initializeCommandLine(QCommandLineParser *parser)
+void GlowNoteCommandLineParser::initializeCommandLine(QCommandLineParser *parser)
 {
     parser->addOption(QCommandLineOption(QStringList() << optionParserFromEnum(OptionParser::FullScreen), i18nc("@info:shell", "Fullscreen")));
     parser->addOption(QCommandLineOption(QStringList() << optionParserFromEnum(OptionParser::Debug), i18nc("@info:shell", "Activate Debug Mode")));
@@ -23,7 +23,7 @@ void DrawyCommandLineParser::initializeCommandLine(QCommandLineParser *parser)
     parser->addOption(selfTestOption);
 }
 
-QString DrawyCommandLineParser::optionParserFromEnum(OptionParser e)
+QString GlowNoteCommandLineParser::optionParserFromEnum(OptionParser e)
 {
     switch (e) {
     case OptionParser::FullScreen:

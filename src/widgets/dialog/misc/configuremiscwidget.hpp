@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 class PowerManagerWidget;
-class LIBDRAWYWIDGETS_TESTS_EXPORT ConfigureMiscWidget : public QWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ConfigureMiscWidget : public QWidget
 {
     Q_OBJECT
 public:

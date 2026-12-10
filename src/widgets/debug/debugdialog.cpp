@@ -5,7 +5,7 @@
  */
 
 #include "debugdialog.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
@@ -32,7 +32,7 @@ DebugDialog::DebugDialog(QWidget *parent)
 
     const KSyntaxHighlighting::Definition def = mRepo.definitionForName(u"Json"_s);
     if (!def.isValid()) {
-        qCWarning(DRAWY_LOG) << "Invalid definition name";
+        qCWarning(GLOWNOTE_LOG) << "Invalid definition name";
     }
 
     auto hl = new KSyntaxHighlighting::SyntaxHighlighter(mPlainTextEdit->document());

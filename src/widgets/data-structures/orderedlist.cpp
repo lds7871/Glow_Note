@@ -4,7 +4,7 @@
 
 #include "orderedlist.hpp"
 
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 
 namespace
 {
@@ -13,7 +13,7 @@ constexpr int normalizeZIndexStep = 1024;
 
 OrderedList::~OrderedList()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: OrderedList";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: OrderedList";
 }
 
 void OrderedList::clear()
@@ -46,7 +46,7 @@ void OrderedList::insert(const ItemPtr &item)
         zItemIndex = m_zIndex[m_itemList.back()] + 1;
     }
 
-    qCDebug(DRAWY_LOG) << "Inserting item with index: " << zItemIndex;
+    qCDebug(GLOWNOTE_LOG) << "Inserting item with index: " << zItemIndex;
     m_zIndex[item] = zItemIndex;
     m_itemList.push_back(item);
     m_itemIterMap[item] = std::prev(m_itemList.end());
@@ -59,7 +59,7 @@ void OrderedList::remove(const ItemPtr &item)
         return;
     }
 
-    qCDebug(DRAWY_LOG) << "Erasing item from list";
+    qCDebug(GLOWNOTE_LOG) << "Erasing item from list";
     m_itemList.erase(m_itemIterMap[item]);
     m_itemIterMap.erase(item);
     m_zIndex.erase(item);
@@ -68,7 +68,7 @@ void OrderedList::remove(const ItemPtr &item)
 void OrderedList::bringForward(const ItemPtr &item)
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return;
     }
 
@@ -91,7 +91,7 @@ void OrderedList::bringForward(const ItemPtr &item)
 void OrderedList::sendBackward(const ItemPtr &item)
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return;
     }
 
@@ -114,7 +114,7 @@ void OrderedList::sendBackward(const ItemPtr &item)
 void OrderedList::sendToBack(const ItemPtr &item)
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return;
     }
 
@@ -131,7 +131,7 @@ void OrderedList::sendToBack(const ItemPtr &item)
 void OrderedList::bringToFront(const ItemPtr &item)
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return;
     }
 
@@ -148,7 +148,7 @@ void OrderedList::bringToFront(const ItemPtr &item)
 int OrderedList::zIndex(const ItemPtr &item) const
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return -1;
     }
     return m_zIndex.at(item);
@@ -157,7 +157,7 @@ int OrderedList::zIndex(const ItemPtr &item) const
 OrderedList::Position OrderedList::position(const ItemPtr &item) const
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return {};
     }
 
@@ -179,7 +179,7 @@ OrderedList::Position OrderedList::position(const ItemPtr &item) const
 void OrderedList::restorePosition(const ItemPtr &item, const Position &position)
 {
     if (!hasItem(item)) {
-        qCWarning(DRAWY_LOG) << "Item was not found in the iterator map";
+        qCWarning(GLOWNOTE_LOG) << "Item was not found in the iterator map";
         return;
     }
 
@@ -193,7 +193,7 @@ void OrderedList::restorePosition(const ItemPtr &item, const Position &position)
     } else if (!position.previousItem) {
         targetIterator = m_itemList.begin();
     } else {
-        qCWarning(DRAWY_LOG) << "Unable to restore item position using "
+        qCWarning(GLOWNOTE_LOG) << "Unable to restore item position using "
                                 "previous/next anchors, falling back to list end";
         targetIterator = m_itemList.end();
     }

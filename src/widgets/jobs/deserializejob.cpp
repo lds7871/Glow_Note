@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "deserializejob.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "serializer/deserializeutils.hpp"
 #include "serializer/itemdeserializer.hpp"
 #include "serializer/serializerutils.hpp"
@@ -26,7 +26,7 @@ bool DeserializeJob::canStart() const
 void DeserializeJob::start()
 {
     if (!canStart()) {
-        qCWarning(DRAWY_LOG) << "JsonObject is not valid";
+        qCWarning(GLOWNOTE_LOG) << "JsonObject is not valid";
         Q_EMIT deserializeFailed();
         deleteLater();
         return;
@@ -37,7 +37,7 @@ void DeserializeJob::start()
     } else if (version >= static_cast<int>(SerializerUtils::Version::Initial) && version <= SerializerUtils::version()) {
         deserializeItems();
     } else {
-        qCWarning(DRAWY_LOG) << "Invalid file version:" << version;
+        qCWarning(GLOWNOTE_LOG) << "Invalid file version:" << version;
         Q_EMIT deserializeFailed();
         deleteLater();
     }

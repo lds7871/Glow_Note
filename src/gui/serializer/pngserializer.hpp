@@ -6,9 +6,9 @@
 
 #pragma once
 #include "item/item.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QFile>
 namespace PngSerializer
 {
-LIBDRAWYGUI_EXPORT void writePng(QFile &file, QList<std::shared_ptr<Item>> items, const QColor &backgroundColor);
+LIBGLOWNOTEGUI_EXPORT void writePng(QFile &file, QList<std::shared_ptr<Item>> items, const QColor &backgroundColor);
 }

@@ -6,11 +6,11 @@
 
 #pragma once
 #include "customelement.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QAbstractListModel>
 #include <QList>
 
-class LIBDRAWYGUI_EXPORT CustomElementsModel : public QAbstractListModel
+class LIBGLOWNOTEGUI_EXPORT CustomElementsModel : public QAbstractListModel
 {
     Q_OBJECT
 public:

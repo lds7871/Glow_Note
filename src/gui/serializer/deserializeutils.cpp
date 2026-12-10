@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "deserializeutils.hpp"
-#include "drawy_gui_debug.h"
+#include "glownote_gui_debug.h"
 #include "item/itemutils.hpp"
 #include "pluginform/pluginformmanager.hpp"
 #include "pluginform/pluginformutils.hpp"
@@ -26,7 +26,7 @@ QList<std::shared_ptr<Item>> DeserializeUtils::deserializeItems(const QJsonArray
         if (item) {
             itemsToAdd.append(std::move(item));
         } else {
-            qCWarning(DRAWY_GUI_LOG) << "Impossible to deserialize item";
+            qCWarning(GLOWNOTE_GUI_LOG) << "Impossible to deserialize item";
         }
     }
     return itemsToAdd;
@@ -45,14 +45,14 @@ std::shared_ptr<Item> DeserializeUtils::deserializeItem(const QJsonObject &itemO
         if (item) {
             item->deserialize(itemObj);
         } else {
-            qCWarning(DRAWY_GUI_LOG) << "Impossible to custom deserialize item: customObjectName" << customObjectName;
+            qCWarning(GLOWNOTE_GUI_LOG) << "Impossible to custom deserialize item: customObjectName" << customObjectName;
         }
     } else {
         item = ItemUtils::createItemFromType(type);
         if (item) {
             item->deserialize(itemObj);
         } else {
-            qCWarning(DRAWY_GUI_LOG) << "Impossible to deserialize item";
+            qCWarning(GLOWNOTE_GUI_LOG) << "Impossible to deserialize item";
         }
     }
     return item;

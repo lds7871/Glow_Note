@@ -5,8 +5,8 @@
  */
 #include "autosavejob.hpp"
 #include "context/applicationcontext.hpp"
-#include "drawy_autosave_debug.h"
-#include "drawyglobalconfig.h"
+#include "glownote_autosave_debug.h"
+#include "glownoteglobalconfig.h"
 #include "jobs/saveasjob.hpp"
 #include "page/pagemanager.hpp"
 #include "serializer/serializerutils.hpp"
@@ -23,12 +23,12 @@ AutoSaveJob::~AutoSaveJob() = default;
 void AutoSaveJob::start() const
 {
     constexpr int mseconds = 60 * 1000;
-    QTimer::singleShot(DrawyGlobalConfig::self()->delay() * mseconds, this, &AutoSaveJob::saveFile);
+    QTimer::singleShot(GlowNoteGlobalConfig::self()->delay() * mseconds, this, &AutoSaveJob::saveFile);
 }
 
 void AutoSaveJob::saveFile()
 {
-    const QString fileName = DrawyGlobalConfig::self()->path();
+    const QString fileName = GlowNoteGlobalConfig::self()->path();
     auto saveAsJob = new SaveAsJob(mApplicationContext, this);
 
     const SaveAsJob::SaveAsInfo info{
@@ -41,7 +41,7 @@ void AutoSaveJob::saveFile()
     saveAsJob->setSaveAsInfo(info);
     connect(saveAsJob, &SaveAsJob::saveFileDone, this, [fileName, this](const QJsonObject &obj) {
         SerializerUtils::saveInFile(obj, fileName);
-        qCDebug(DRAWY_AUTOSAVE_LOG) << "Autosave file done: " << fileName;
+        qCDebug(GLOWNOTE_AUTOSAVE_LOG) << "Autosave file done: " << fileName;
 
         // Restart timer
         start();

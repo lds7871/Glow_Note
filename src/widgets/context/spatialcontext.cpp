@@ -12,7 +12,7 @@
 #include "coordinatetransformer.hpp"
 #include "context/renderingcontext.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "page/page.hpp"
 #include "page/pagemanager.hpp"
 
@@ -29,7 +29,7 @@ SpatialContext::SpatialContext(ApplicationContext *context)
 
 SpatialContext::~SpatialContext()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: SpatialContext";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: SpatialContext";
 }
 
 Page *SpatialContext::currentPage() const

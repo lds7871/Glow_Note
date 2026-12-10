@@ -5,7 +5,7 @@
 #include "autosavewidget.hpp"
 #include "dialog/general/configuregeneralwidget.hpp"
 
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KLocalization>
 #include <KLocalizedString>
 #include <QCheckBox>
@@ -47,7 +47,7 @@ AutoSaveWidget::AutoSaveWidget(QWidget *parent)
             return;
         }
 
-        const auto finalPath{QDir::cleanPath(directory + QDir::separator() + u"drawy.autosave"_s)};
+        const auto finalPath{QDir::cleanPath(directory + QDir::separator() + u"glownote.autosave"_s)};
         m_path->setText(finalPath);
     });
 
@@ -69,17 +69,17 @@ AutoSaveWidget::AutoSaveWidget(QWidget *parent)
 
 void AutoSaveWidget::save()
 {
-    DrawyGlobalConfig::self()->setDelay(m_delay->value());
-    DrawyGlobalConfig::self()->setPath(m_path->text());
-    DrawyGlobalConfig::self()->setAutoSaveEnabled(m_enabled->isChecked());
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->setDelay(m_delay->value());
+    GlowNoteGlobalConfig::self()->setPath(m_path->text());
+    GlowNoteGlobalConfig::self()->setAutoSaveEnabled(m_enabled->isChecked());
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void AutoSaveWidget::load()
 {
-    m_delay->setValue(DrawyGlobalConfig::self()->delay());
-    m_path->setText(DrawyGlobalConfig::self()->path());
-    m_enabled->setChecked(DrawyGlobalConfig::self()->autoSaveEnabled());
+    m_delay->setValue(GlowNoteGlobalConfig::self()->delay());
+    m_path->setText(GlowNoteGlobalConfig::self()->path());
+    m_enabled->setChecked(GlowNoteGlobalConfig::self()->autoSaveEnabled());
     slotEnableChanged(m_enabled->checkState());
 }
 

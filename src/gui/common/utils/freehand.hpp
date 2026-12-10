@@ -4,8 +4,8 @@
 
 #pragma once
 
-#include "drawyglobalconfig.h"
-#include "libdrawygui_export.h"
+#include "glownoteglobalconfig.h"
+#include "libglownotegui_export.h"
 #include <QList>
 #include <QPainterPath>
 #include <QPoint>
@@ -25,7 +25,7 @@ inline qreal streamline = 0.7;
 inline qreal thinning = 0.5;
 inline constexpr qreal smoothing = 0.5;
 
-LIBDRAWYGUI_EXPORT void updateSettings();
+LIBGLOWNOTEGUI_EXPORT void updateSettings();
 
 /**
  * @brief converts a list of points into a polygon of strokes

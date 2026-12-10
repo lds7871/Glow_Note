@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "config-drawy.hpp"
+#include "config-glownote.hpp"
 #include "item/itemutils.hpp"
 #include "jobs/loadjob.hpp"
 #include "tools/tool.hpp"

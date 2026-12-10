@@ -17,8 +17,8 @@
 #include "customelements/customelementsmanager.hpp"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_debug.h"
-#include "drawyglobalconfig.h"
+#include "glownote_debug.h"
+#include "glownoteglobalconfig.h"
 #include "event/event.hpp"
 #include "iconmanager/iconmanager.hpp"
 #include "keybindings/actionmanager.hpp"
@@ -56,7 +56,7 @@ UIContext::UIContext(ApplicationContext *context)
 UIContext::~UIContext()
 {
     delete m_event;
-    qCDebug(DRAWY_LOG) << "Object deleted: UIContext";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: UIContext";
 }
 
 void UIContext::initializeUIContext()
@@ -108,7 +108,7 @@ void UIContext::initializeUIContext()
         IconManager::instance().slotUpdateIcons(isDarkTheme());
     });
 
-    connect(DrawyGlobalConfig::self(), &DrawyGlobalConfig::configChanged, this, &UIContext::slotThemeChanged);
+    connect(GlowNoteGlobalConfig::self(), &GlowNoteGlobalConfig::configChanged, this, &UIContext::slotThemeChanged);
     slotThemeChanged();
 
     m_propertyBar->updateProperties(m_toolBar->curTool());
@@ -123,7 +123,7 @@ bool UIContext::isDarkTheme()
 void UIContext::slotThemeChanged()
 {
     const bool isDark = isDarkTheme();
-    const auto bgColor = isDark ? DrawyGlobalConfig::backgroundColorDark() : DrawyGlobalConfig::backgroundColorLight();
+    const auto bgColor = isDark ? GlowNoteGlobalConfig::backgroundColorDark() : GlowNoteGlobalConfig::backgroundColorLight();
     m_applicationContext->renderingContext()->setCanvasBackground(bgColor);
     Q_EMIT themeChanged(isDark);
 }

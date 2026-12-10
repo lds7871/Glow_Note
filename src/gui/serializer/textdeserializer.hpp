@@ -6,10 +6,10 @@
 #pragma once
 
 #include "itemdeserializer.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 class TextItem;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT TextDeserializer : public ItemDeserializer
+class LIBGLOWNOTEGUI_EXPORT TextDeserializer : public ItemDeserializer
 {
 public:
     explicit TextDeserializer(TextItem *item);

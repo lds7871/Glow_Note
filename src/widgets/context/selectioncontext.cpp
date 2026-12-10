@@ -12,7 +12,7 @@
 #include "command/commandhistory.hpp"
 #include "command/updatepropertycommand.hpp"
 #include "common/utils/math.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "item/item.hpp"
 #include "properties/property.hpp"
 #include "renderingcontext.hpp"
@@ -26,7 +26,7 @@ SelectionContext::SelectionContext(ApplicationContext *context)
 
 SelectionContext::~SelectionContext()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: SelectionContext";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: SelectionContext";
 }
 
 const std::unordered_set<std::shared_ptr<Item>> &SelectionContext::selectedItems() const

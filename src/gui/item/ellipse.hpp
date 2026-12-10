@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 #include "polygon.hpp"
 
-class LIBDRAWYGUI_EXPORT EllipseItem : public PolygonItem
+class LIBGLOWNOTEGUI_EXPORT EllipseItem : public PolygonItem
 {
 public:
     EllipseItem();

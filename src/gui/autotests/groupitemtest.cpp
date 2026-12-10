@@ -5,7 +5,7 @@
  */
 
 #include "groupitemtest.hpp"
-#include "drawy_autotest_helper.hpp"
+#include "glownote_autotest_helper.hpp"
 #include "item/group.hpp"
 #include "item/rectangle.hpp"
 #include <QJsonObject>

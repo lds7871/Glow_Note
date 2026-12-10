@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QToolButton>
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT ButtonActionsWidget : public QToolButton
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ButtonActionsWidget : public QToolButton
 {
     Q_OBJECT
 public:

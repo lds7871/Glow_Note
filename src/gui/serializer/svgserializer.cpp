@@ -16,7 +16,7 @@ void SvgSerializer::writeSvg(QXmlStreamWriter &stream, QList<std::shared_ptr<Ite
 {
     stream.writeStartDocument();
 
-    stream.writeComment("Exported from Drawy");
+    stream.writeComment("Exported from GlowNote");
 
     stream.writeStartElement("svg");
     stream.writeDefaultNamespace("http://www.w3.org/2000/svg");

@@ -1,16 +1,16 @@
-// SPDX-FileCopyrightText: 2026 The Drawy Project contributors
+// SPDX-FileCopyrightText: 2026 The GlowNote Project contributors
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
 
 #include "dialog/configgroupinterface.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 class KColorButton;
 class QCheckBox;
 class QSpinBox;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT RuledLinesWidget : public ConfigGroupInterface
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT RuledLinesWidget : public ConfigGroupInterface
 {
     Q_OBJECT
 public:

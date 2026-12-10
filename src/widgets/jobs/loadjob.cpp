@@ -6,7 +6,7 @@
 #include "loadjob.hpp"
 #include "common/utils/compression.hpp"
 #include "context/applicationcontext.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "jobs/deserializejob.hpp"
 #include <QFile>
 #include <QJsonDocument>
@@ -27,7 +27,7 @@ bool LoadJob::canStart() const
 void LoadJob::start()
 {
     if (!canStart()) {
-        qCWarning(DRAWY_LOG) << "File path is not defined";
+        qCWarning(GLOWNOTE_LOG) << "File path is not defined";
         Q_EMIT loadFailed();
         deleteLater();
         return;
@@ -35,7 +35,7 @@ void LoadJob::start()
 
     QFile file(mFileName);
     if (!file.open(QIODevice::ReadOnly)) {
-        qCWarning(DRAWY_LOG) << "Failed to open file:" << file.errorString();
+        qCWarning(GLOWNOTE_LOG) << "Failed to open file:" << file.errorString();
         Q_EMIT loadFailed();
         deleteLater();
         return;
@@ -48,7 +48,7 @@ void LoadJob::start()
     QJsonParseError parseError;
     const QJsonDocument doc = QJsonDocument::fromJson(byteArray, &parseError);
     if (doc.isNull() || !doc.isObject()) {
-        qCWarning(DRAWY_LOG) << "JSON parse failed:" << parseError.errorString() << "offset:" << parseError.offset;
+        qCWarning(GLOWNOTE_LOG) << "JSON parse failed:" << parseError.errorString() << "offset:" << parseError.offset;
         Q_EMIT loadFailed();
         deleteLater();
         return;

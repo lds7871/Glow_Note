@@ -7,7 +7,7 @@
 #include "common/constants.hpp"
 #include "common/utils/freehand.hpp"
 #include "coordinatetransformer.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "mime/mimemanager.hpp"
 #include "page/page.hpp"
 #include "page/pagemanager.hpp"
@@ -46,7 +46,7 @@ ApplicationContext::ApplicationContext(QWidget *parent)
 
 ApplicationContext::~ApplicationContext()
 {
-    qCDebug(DRAWY_LOG) << "Object deleted: ApplicationContext";
+    qCDebug(GLOWNOTE_LOG) << "Object deleted: ApplicationContext";
 }
 
 QString ApplicationContext::unsavedFileName() const

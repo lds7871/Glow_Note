@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "mime/drawymimehandler.hpp"
+#include "mime/glownotemimehandler.hpp"
 #include "common/constants.hpp"
 #include "item/item.hpp"
 #include "serializer/deserializeutils.hpp"
@@ -13,13 +13,13 @@
 #include <QMimeData>
 #include <memory>
 
-QList<std::shared_ptr<Item>> DrawyMimeHandler::tryReadData(const QMimeData &mimeData)
+QList<std::shared_ptr<Item>> GlowNoteMimeHandler::tryReadData(const QMimeData &mimeData)
 {
-    if (!mimeData.hasFormat(Common::drawyClipboardMime)) {
+    if (!mimeData.hasFormat(Common::glownoteClipboardMime)) {
         return {};
     }
 
-    const QJsonDocument data{QJsonDocument::fromJson(mimeData.data(Common::drawyClipboardMime))};
+    const QJsonDocument data{QJsonDocument::fromJson(mimeData.data(Common::glownoteClipboardMime))};
 
     if (!data.isArray()) {
         return {};
@@ -29,7 +29,7 @@ QList<std::shared_ptr<Item>> DrawyMimeHandler::tryReadData(const QMimeData &mime
     return items;
 }
 
-void DrawyMimeHandler::contributeData(QMimeData &mimeData, const QList<std::shared_ptr<Item>> &selectedItems)
+void GlowNoteMimeHandler::contributeData(QMimeData &mimeData, const QList<std::shared_ptr<Item>> &selectedItems)
 {
     QJsonArray array;
 
@@ -42,5 +42,5 @@ void DrawyMimeHandler::contributeData(QMimeData &mimeData, const QList<std::shar
     const QJsonDocument doc{array};
     const auto data{doc.toJson(QJsonDocument::Compact)};
 
-    mimeData.setData(Common::drawyClipboardMime, data);
+    mimeData.setData(Common::glownoteClipboardMime, data);
 }

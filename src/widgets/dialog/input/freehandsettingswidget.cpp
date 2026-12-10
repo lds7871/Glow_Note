@@ -6,7 +6,7 @@
 
 #include "freehandsettingswidget.hpp"
 #include "common/utils/freehand.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KLocalizedString>
 #include <QFormLayout>
 #include <QHBoxLayout>
@@ -54,17 +54,17 @@ FreehandSettingsWidget::~FreehandSettingsWidget() = default;
 
 void FreehandSettingsWidget::save()
 {
-    DrawyGlobalConfig::self()->setStreamline(m_streamlineSlider->value() / 10.0);
-    DrawyGlobalConfig::self()->setThinning(m_thinningSlider->value() / 10.0);
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->setStreamline(m_streamlineSlider->value() / 10.0);
+    GlowNoteGlobalConfig::self()->setThinning(m_thinningSlider->value() / 10.0);
+    GlowNoteGlobalConfig::self()->save();
 
     Common::Utils::Freehand::updateSettings();
 }
 
 void FreehandSettingsWidget::load()
 {
-    m_streamlineSlider->setValue(DrawyGlobalConfig::self()->streamline() * 10);
-    m_thinningSlider->setValue(DrawyGlobalConfig::self()->thinning() * 10);
+    m_streamlineSlider->setValue(GlowNoteGlobalConfig::self()->streamline() * 10);
+    m_thinningSlider->setValue(GlowNoteGlobalConfig::self()->thinning() * 10);
 }
 
 #include "moc_freehandsettingswidget.cpp"

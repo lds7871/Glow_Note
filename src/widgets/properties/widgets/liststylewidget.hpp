@@ -5,12 +5,12 @@
  */
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "propertywidget.hpp"
 
 class QComboBox;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT ListStyleWidget : public PropertyWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ListStyleWidget : public PropertyWidget
 {
     Q_OBJECT
 public:

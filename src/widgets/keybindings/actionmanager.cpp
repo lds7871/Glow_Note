@@ -50,7 +50,7 @@
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
 #include "debug/debugdialog.hpp"
-#include "drawy_debug.h"
+#include "glownote_debug.h"
 #include "item/itemcache/itemcache.hpp"
 #include "jobs/loadjobutil.hpp"
 #include "jobs/saveasjob.hpp"
@@ -568,9 +568,9 @@ void ActionManager::newFile()
 void ActionManager::saveAsNewFile()
 {
     const QDir homeDir{QDir::home()};
-    QString text{i18n("Untitled.%1", Common::drawyFileExt)};
+    QString text{i18n("Untitled.%1", Common::glownoteFileExt)};
     const QString defaultFilePath = homeDir.filePath(text);
-    text = i18n("Drawy (*.%1)", Common::drawyFileExt);
+    text = i18n("GlowNote (*.%1)", Common::glownoteFileExt);
     const QString fileName{QFileDialog::getSaveFileName(m_context->parentWidget(), i18nc("@title:window", "Save File"), defaultFilePath, text)};
     if (fileName.isEmpty()) {
         return;
@@ -639,7 +639,7 @@ void ActionManager::openFile()
         return;
     }
 
-    const QString filter = i18n("Drawy (*.%1)", Common::drawyFileExt);
+    const QString filter = i18n("GlowNote (*.%1)", Common::glownoteFileExt);
 
     const QDir homeDir{QDir::home()};
     const QString fileName = QFileDialog::getOpenFileName(m_context->parentWidget(), i18nc("@title:window", "Open File"), homeDir.path(), filter);
@@ -674,7 +674,7 @@ void ActionManager::exportToImageElements(const QList<std::shared_ptr<Item>> &it
 
     QFile file{fileName};
     if (!file.open(QIODevice::WriteOnly)) {
-        qCWarning(DRAWY_LOG) << "Error: There was an error opening the export file.";
+        qCWarning(GLOWNOTE_LOG) << "Error: There was an error opening the export file.";
         return;
     }
 

@@ -6,9 +6,9 @@
 
 #pragma once
 
-#include "libdrawywidgets_export.h"
+#include "libglownotewidgets_export.h"
 #include <KAboutData>
-class LIBDRAWYWIDGETS_EXPORT AboutData : public KAboutData
+class LIBGLOWNOTEWIDGETS_EXPORT AboutData : public KAboutData
 {
 public:
     AboutData();

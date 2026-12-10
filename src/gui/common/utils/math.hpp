@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QLineF>
 #include <QRectF>
 #include <QTransform>
 
 namespace Common::Utils::Math
 {
-[[nodiscard]] LIBDRAWYGUI_EXPORT int orientation(QPointF a, QPointF b, QPointF c);
-[[nodiscard]] LIBDRAWYGUI_EXPORT bool intersects(const QRectF &rectA, const QRectF &rectB);
-[[nodiscard]] LIBDRAWYGUI_EXPORT bool intersects(const QLineF &a, const QLineF &b);
-[[nodiscard]] LIBDRAWYGUI_EXPORT bool intersects(const QRectF &rect, const QLineF &line);
-[[nodiscard]] LIBDRAWYGUI_EXPORT bool intersects(const QRectF &rect, const QPointF &point);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT int orientation(QPointF a, QPointF b, QPointF c);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT bool intersects(const QRectF &rectA, const QRectF &rectB);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT bool intersects(const QLineF &a, const QLineF &b);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT bool intersects(const QRectF &rect, const QLineF &line);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT bool intersects(const QRectF &rect, const QPointF &point);
 
 /**
  * @brief get length of a vector represented as a QPointF
@@ -49,7 +49,7 @@ namespace Common::Utils::Math
  * @param vectorB second vector
  * @returns the angle between the vectors in radians
  */
-[[nodiscard]] LIBDRAWYGUI_EXPORT qreal angle(const QPointF &vectorA, const QPointF &vectorB);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT qreal angle(const QPointF &vectorA, const QPointF &vectorB);
 
 /**
  * @brief get dot product of two vectors
@@ -79,7 +79,7 @@ namespace Common::Utils::Math
 /**
  * @brief get angle in degree from a QTransform
  */
-[[nodiscard]] LIBDRAWYGUI_EXPORT qreal angle(QTransform transform);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT qreal angle(QTransform transform);
 
 /**
  * @brief extracs and removes scale information from the given QTransform

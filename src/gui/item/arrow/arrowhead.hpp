@@ -4,12 +4,12 @@
 
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QObject>
 #include <QPainter>
 #include <QPainterPath>
 
-class LIBDRAWYGUI_EXPORT ArrowHead
+class LIBGLOWNOTEGUI_EXPORT ArrowHead
 {
     Q_GADGET
 public:

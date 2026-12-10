@@ -4,10 +4,10 @@
 
 #pragma once
 #include "drawingtool.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 class FreeformItem;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT FreeformTool : public DrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT FreeformTool : public DrawingTool
 {
 public:
     explicit FreeformTool(ApplicationContext *context);

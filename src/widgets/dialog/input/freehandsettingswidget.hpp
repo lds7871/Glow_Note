@@ -7,11 +7,11 @@
 #pragma once
 
 #include "dialog/configgroupinterface.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 
 class QSlider;
-class LIBDRAWYWIDGETS_TESTS_EXPORT FreehandSettingsWidget : public ConfigGroupInterface
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT FreehandSettingsWidget : public ConfigGroupInterface
 {
     Q_OBJECT
 public:

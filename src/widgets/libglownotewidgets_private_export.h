@@ -6,13 +6,13 @@
 
 #pragma once
 
-#include "libdrawywidgets_export.h"
+#include "libglownotewidgets_export.h"
 
 /* Classes which are exported only for unit tests */
 #ifdef BUILD_TESTING
-#ifndef LIBDRAWYWIDGETS_TESTS_EXPORT
-#define LIBDRAWYWIDGETS_TESTS_EXPORT LIBDRAWYWIDGETS_EXPORT
+#ifndef LIBGLOWNOTEWIDGETS_TESTS_EXPORT
+#define LIBGLOWNOTEWIDGETS_TESTS_EXPORT LIBGLOWNOTEWIDGETS_EXPORT
 #endif
 #else /* not compiling tests */
-#define LIBDRAWYWIDGETS_TESTS_EXPORT
+#define LIBGLOWNOTEWIDGETS_TESTS_EXPORT
 #endif

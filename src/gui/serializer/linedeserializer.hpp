@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "polygondeserializer.hpp"
 class LineItem;
-class LIBDRAWYGUI_EXPORT LineDeserializer : public ItemDeserializer
+class LIBGLOWNOTEGUI_EXPORT LineDeserializer : public ItemDeserializer
 {
 public:
     explicit LineDeserializer(LineItem *item);

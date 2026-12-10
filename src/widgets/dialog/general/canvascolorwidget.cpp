@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "canvascolorwidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 
 #include <KColorButton>
 #include <KLocalizedString>
@@ -11,8 +11,8 @@
 
 CanvasColorWidget::CanvasColorWidget(QWidget *parent)
     : ConfigGroupInterface{parent, i18n("Canvas")}
-    , m_lightThemeColor{new KColorButton{DrawyGlobalConfig::backgroundColorLight(), this}}
-    , m_darkThemeColor{new KColorButton{DrawyGlobalConfig::backgroundColorDark(), this}}
+    , m_lightThemeColor{new KColorButton{GlowNoteGlobalConfig::backgroundColorLight(), this}}
+    , m_darkThemeColor{new KColorButton{GlowNoteGlobalConfig::backgroundColorDark(), this}}
 {
     const auto widget{new QWidget{this}};
     const auto layout{new QFormLayout{widget}};
@@ -26,15 +26,15 @@ CanvasColorWidget::CanvasColorWidget(QWidget *parent)
 
 void CanvasColorWidget::save()
 {
-    DrawyGlobalConfig::setBackgroundColorLight(m_lightThemeColor->color());
-    DrawyGlobalConfig::setBackgroundColorDark(m_darkThemeColor->color());
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::setBackgroundColorLight(m_lightThemeColor->color());
+    GlowNoteGlobalConfig::setBackgroundColorDark(m_darkThemeColor->color());
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void CanvasColorWidget::load()
 {
-    m_lightThemeColor->setColor(DrawyGlobalConfig::backgroundColorLight());
-    m_darkThemeColor->setColor(DrawyGlobalConfig::backgroundColorDark());
+    m_lightThemeColor->setColor(GlowNoteGlobalConfig::backgroundColorLight());
+    m_darkThemeColor->setColor(GlowNoteGlobalConfig::backgroundColorDark());
 }
 
 #include "moc_canvascolorwidget.cpp"

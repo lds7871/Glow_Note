@@ -4,7 +4,7 @@
 
 #include "colorwidgetbase.hpp"
 #include "context/uicontext.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <KLocalizedString>
 #include <KSeparator>
 #include <QButtonGroup>
@@ -19,7 +19,7 @@ namespace
 QList<QColor> paletteColors()
 {
     const bool isDark{UIContext::isDarkTheme()};
-    const auto cfg{DrawyGlobalConfig::self()};
+    const auto cfg{GlowNoteGlobalConfig::self()};
 
     return {isDark ? cfg->foregroundColorDark() : cfg->foregroundColorLight(),
             isDark ? cfg->firstColorDark() : cfg->firstColorLight(),

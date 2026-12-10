@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 class AutoSaveWidget;
 class CanvasColorWidget;
@@ -12,7 +12,7 @@ class DefaultColorsWidget;
 class ReferenceBaselineWidget;
 class RuledLinesWidget;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT ConfigureGeneralWidget : public QWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ConfigureGeneralWidget : public QWidget
 {
     Q_OBJECT
 public:

@@ -4,10 +4,10 @@
 
 #pragma once
 #include "item/factory/itemfactory.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "tool.hpp"
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT DrawingTool : public Tool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT DrawingTool : public Tool
 {
 public:
     explicit DrawingTool(ApplicationContext *context);

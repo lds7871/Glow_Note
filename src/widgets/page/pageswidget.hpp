@@ -5,13 +5,13 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QWidget>
 class ActionManager;
 class PagesListView;
 class QAbstractItemModel;
 class QToolButton;
-class LIBDRAWYWIDGETS_TESTS_EXPORT PagesWidget : public QWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PagesWidget : public QWidget
 {
     Q_OBJECT
 public:

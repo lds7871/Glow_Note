@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-glownote">
+    <comment>GlowNote document</comment>
+    <comment xml:lang="ar">مستند السبورة</comment>
+    <comment xml:lang="ca">Document del GlowNote</comment>
+    <comment xml:lang="ca@valencia">Document de GlowNote</comment>
+    <comment xml:lang="cs">Dokument GlowNote</comment>
+    <comment xml:lang="de">GlowNote-Dokument</comment>
+    <comment xml:lang="es">Documento de GlowNote</comment>
+    <comment xml:lang="eu">GlowNote dokumentua</comment>
+    <comment xml:lang="fi">GlowNote-tiedosto</comment>
+    <comment xml:lang="fr">Document de GlowNote</comment>
+    <comment xml:lang="he">מסמך GlowNote</comment>
+    <comment xml:lang="hr">GlowNote dokument</comment>
+    <comment xml:lang="ia">Documento de GlowNote</comment>
+    <comment xml:lang="is">GlowNote teikniskjal</comment>
+    <comment xml:lang="it">Documento di GlowNote</comment>
+    <comment xml:lang="ka">GlowNote-ის დოკუმენტი</comment>
+    <comment xml:lang="ko">GlowNote 문서</comment>
+    <comment xml:lang="lt">GlowNote dokumentas</comment>
+    <comment xml:lang="nb">GlowNote-dokument</comment>
+    <comment xml:lang="nl">GlowNote-document</comment>
+    <comment xml:lang="pt_BR">Documento GlowNote</comment>
+    <comment xml:lang="ru">Документ GlowNote</comment>
+    <comment xml:lang="sk">Dokument GlowNote</comment>
+    <comment xml:lang="sl">Dokument GlowNote</comment>
+    <comment xml:lang="tr">GlowNote belgesi</comment>
+    <comment xml:lang="ug">GlowNote پۈتۈك</comment>
+    <comment xml:lang="uk">документ GlowNote</comment>
+    <comment xml:lang="zh_CN">GlowNote document</comment>
+    <comment xml:lang="zh_TW">GlowNote 文件</comment>
+    <glob pattern="*.glownote"/>
+    <icon name="application-x-glownote"/>
+  </mime-type>
+</mime-info>

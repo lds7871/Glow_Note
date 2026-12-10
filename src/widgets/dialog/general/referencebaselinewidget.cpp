@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: 2026 The Drawy Project contributors
+// SPDX-FileCopyrightText: 2026 The GlowNote Project contributors
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "referencebaselinewidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 
 #include <KColorButton>
 #include <KLocalizedString>
@@ -12,8 +12,8 @@
 
 ReferenceBaselineWidget::ReferenceBaselineWidget(QWidget *parent)
     : ConfigGroupInterface{parent, i18n("Reference baseline")}
-    , m_lightThemeColor{new KColorButton{DrawyGlobalConfig::baselineColorLight(), this}}
-    , m_darkThemeColor{new KColorButton{DrawyGlobalConfig::baselineColorDark(), this}}
+    , m_lightThemeColor{new KColorButton{GlowNoteGlobalConfig::baselineColorLight(), this}}
+    , m_darkThemeColor{new KColorButton{GlowNoteGlobalConfig::baselineColorDark(), this}}
     , m_edgeOffset{new QSpinBox{this}}
 {
     const auto widget{new QWidget{this}};
@@ -21,7 +21,7 @@ ReferenceBaselineWidget::ReferenceBaselineWidget(QWidget *parent)
     layout->setContentsMargins(0, 0, 0, 0);
 
     m_edgeOffset->setRange(0, 50);
-    m_edgeOffset->setValue(DrawyGlobalConfig::baselineEdgeOffset());
+    m_edgeOffset->setValue(GlowNoteGlobalConfig::baselineEdgeOffset());
 
     layout->addRow(i18n("Light baseline color"), m_lightThemeColor);
     layout->addRow(i18n("Dark baseline color"), m_darkThemeColor);
@@ -32,17 +32,17 @@ ReferenceBaselineWidget::ReferenceBaselineWidget(QWidget *parent)
 
 void ReferenceBaselineWidget::save()
 {
-    DrawyGlobalConfig::setBaselineColorLight(m_lightThemeColor->color());
-    DrawyGlobalConfig::setBaselineColorDark(m_darkThemeColor->color());
-    DrawyGlobalConfig::setBaselineEdgeOffset(m_edgeOffset->value());
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::setBaselineColorLight(m_lightThemeColor->color());
+    GlowNoteGlobalConfig::setBaselineColorDark(m_darkThemeColor->color());
+    GlowNoteGlobalConfig::setBaselineEdgeOffset(m_edgeOffset->value());
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void ReferenceBaselineWidget::load()
 {
-    m_lightThemeColor->setColor(DrawyGlobalConfig::baselineColorLight());
-    m_darkThemeColor->setColor(DrawyGlobalConfig::baselineColorDark());
-    m_edgeOffset->setValue(DrawyGlobalConfig::baselineEdgeOffset());
+    m_lightThemeColor->setColor(GlowNoteGlobalConfig::baselineColorLight());
+    m_darkThemeColor->setColor(GlowNoteGlobalConfig::baselineColorDark());
+    m_edgeOffset->setValue(GlowNoteGlobalConfig::baselineEdgeOffset());
 }
 
 #include "moc_referencebaselinewidget.cpp"

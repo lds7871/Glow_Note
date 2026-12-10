@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "linedrawingtool.hpp"
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT LineTool : public LineDrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT LineTool : public LineDrawingTool
 {
 public:
     explicit LineTool(ApplicationContext *context);

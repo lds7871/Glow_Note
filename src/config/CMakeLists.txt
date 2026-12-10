@@ -4,26 +4,26 @@
 
 include(GenerateExportHeader)
 
-add_library(drawyconfig SHARED)
+add_library(glownoteconfig SHARED)
 
 target_link_libraries(
-    drawyconfig
+    glownoteconfig
     PUBLIC
         Qt6::Core
         KF6::ConfigCore
         KF6::ConfigWidgets
 )
 
-kconfig_add_kcfg_files(drawyconfig drawyglobalconfig.kcfgc)
+kconfig_add_kcfg_files(glownoteconfig glownoteglobalconfig.kcfgc)
 
-generate_export_header(drawyconfig BASE_NAME DRAWYCONFIG)
+generate_export_header(glownoteconfig BASE_NAME GLOWNOTECONFIG)
 
-target_include_directories(drawyconfig PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>")
+target_include_directories(glownoteconfig PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>")
 
-install(FILES drawyglobalconfig.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
+install(FILES glownoteglobalconfig.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 
 install(
     TARGETS
-        drawyconfig
+        glownoteconfig
         ${KDE_INSTALL_TARGETS_DEFAULT_ARGS}
 )

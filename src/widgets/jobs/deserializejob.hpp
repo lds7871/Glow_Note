@@ -6,11 +6,11 @@
 #pragma once
 
 #include "jobs/loadjobutil.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include <QJsonObject>
 #include <QObject>
 #include <QPointF>
-class LIBDRAWYWIDGETS_TESTS_EXPORT DeserializeJob : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT DeserializeJob : public QObject
 {
     Q_OBJECT
 public:
@@ -28,7 +28,7 @@ Q_SIGNALS:
     void deserializeFailed();
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void deserializeItems();
-    LIBDRAWYWIDGETS_NO_EXPORT void deserializePages();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void deserializeItems();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void deserializePages();
     QJsonObject mJsonObject;
 };

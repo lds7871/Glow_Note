@@ -4,11 +4,11 @@
 
 #pragma once
 #include "item.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 class QDebug;
 
-class LIBDRAWYGUI_EXPORT PolygonItem : public Item
+class LIBGLOWNOTEGUI_EXPORT PolygonItem : public Item
 {
 public:
     PolygonItem();
@@ -37,9 +37,9 @@ protected:
     void prepareBackground(QPainter &painter) const;
 
 private:
-    LIBDRAWYGUI_NO_EXPORT void updateBoundingBox();
+    LIBGLOWNOTEGUI_NO_EXPORT void updateBoundingBox();
     QPointF m_start{};
     QPointF m_end{};
 };
 
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const PolygonItem &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const PolygonItem &t);

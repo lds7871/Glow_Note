@@ -5,10 +5,10 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "propertywidget.hpp"
 class QButtonGroup;
-class LIBDRAWYWIDGETS_TESTS_EXPORT StokeStyleWidget : public PropertyWidget
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT StokeStyleWidget : public PropertyWidget
 {
     Q_OBJECT
 public:

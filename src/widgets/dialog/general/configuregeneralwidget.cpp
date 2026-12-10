@@ -10,7 +10,7 @@
 #include "defaultcolorswidget.hpp"
 #include "referencebaselinewidget.hpp"
 #include "ruledlineswidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 #include <QVBoxLayout>
 
 using namespace Qt::Literals::StringLiterals;
@@ -48,7 +48,7 @@ void ConfigureGeneralWidget::save()
     m_referenceBaselineWidget->save();
     m_ruledLinesWidget->save();
     m_defaultColorsWidget->save();
-    DrawyGlobalConfig::self()->save();
+    GlowNoteGlobalConfig::self()->save();
 }
 
 void ConfigureGeneralWidget::load()
@@ -62,13 +62,13 @@ void ConfigureGeneralWidget::load()
 
 void ConfigureGeneralWidget::restoreToDefaults()
 {
-    const bool bUseDefaults = DrawyGlobalConfig::self()->useDefaults(true);
+    const bool bUseDefaults = GlowNoteGlobalConfig::self()->useDefaults(true);
     m_autoSaveWidget->load();
     m_canvasColorWidget->load();
     m_referenceBaselineWidget->load();
     m_ruledLinesWidget->load();
     m_defaultColorsWidget->load();
-    DrawyGlobalConfig::self()->useDefaults(bUseDefaults);
+    GlowNoteGlobalConfig::self()->useDefaults(bUseDefaults);
 }
 
 #include "moc_configuregeneralwidget.cpp"

@@ -15,14 +15,14 @@
 #include "context/uicontext.hpp"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
-#include "drawy_command_debug.h"
+#include "glownote_command_debug.h"
 #include "tools/selectiontool/selectiontool.hpp"
 #include <KLocalizedString>
 
 InsertItemCommand::InsertItemCommand(QList<std::shared_ptr<Item>> items)
     : ItemCommand{std::move(items)}
 {
-    qCDebug(DRAWY_COMMAND_LOG) << "InsertItemCommand" << m_items.count();
+    qCDebug(GLOWNOTE_COMMAND_LOG) << "InsertItemCommand" << m_items.count();
 }
 
 void InsertItemCommand::redo(ApplicationContext *context)

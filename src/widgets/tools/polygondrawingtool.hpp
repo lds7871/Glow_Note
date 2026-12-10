@@ -5,10 +5,10 @@
 #pragma once
 
 #include "drawingtool.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 class PolygonItem;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT PolygonDrawingTool : public DrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT PolygonDrawingTool : public DrawingTool
 {
 protected:
     std::shared_ptr<PolygonItem> curItem;

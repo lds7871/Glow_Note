@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "properties/property.hpp"
 #include <QJsonArray>
 #include <QList>
 class QJsonObject;
 class Item;
-class LIBDRAWYGUI_EXPORT ItemSerializer
+class LIBGLOWNOTEGUI_EXPORT ItemSerializer
 {
 public:
     explicit ItemSerializer(const Item *item);

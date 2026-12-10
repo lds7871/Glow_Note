@@ -5,11 +5,11 @@
  */
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "loadjobutil.hpp"
 #include <QObject>
 class ApplicationContext;
-class LIBDRAWYWIDGETS_TESTS_EXPORT LoadJob : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT LoadJob : public QObject
 {
     Q_OBJECT
 public:
@@ -29,8 +29,8 @@ Q_SIGNALS:
     void loadFailed();
 
 private:
-    LIBDRAWYWIDGETS_NO_EXPORT void slotDeserializeDone(const LoadJobUtil::DeserializeInfo &info);
-    LIBDRAWYWIDGETS_NO_EXPORT void slotDeserializeFailed();
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotDeserializeDone(const LoadJobUtil::DeserializeInfo &info);
+    LIBGLOWNOTEWIDGETS_NO_EXPORT void slotDeserializeFailed();
     QString mFileName;
     bool mIsAutoSave{false};
     ApplicationContext *const mApplicationContext;

@@ -36,7 +36,7 @@ public:
     bool isEnabled = true;
 };
 
-class LIBDRAWYGUI_EXPORT PluginFormManager final : public QObject
+class LIBGLOWNOTEGUI_EXPORT PluginFormManager final : public QObject
 {
     Q_OBJECT
 public:
@@ -56,9 +56,9 @@ public:
 
 private:
     explicit PluginFormManager(QObject *parent = nullptr);
-    LIBDRAWYGUI_NO_EXPORT void initializePluginList();
-    LIBDRAWYGUI_NO_EXPORT void loadPlugin(PluginFormManagerInfo *item);
-    [[nodiscard]] LIBDRAWYGUI_NO_EXPORT PluginUtilData createPluginMetaData(const KPluginMetaData &metaData);
+    LIBGLOWNOTEGUI_NO_EXPORT void initializePluginList();
+    LIBGLOWNOTEGUI_NO_EXPORT void loadPlugin(PluginFormManagerInfo *item);
+    [[nodiscard]] LIBGLOWNOTEGUI_NO_EXPORT PluginUtilData createPluginMetaData(const KPluginMetaData &metaData);
     QList<PluginFormManagerInfo> mPluginList;
     QList<PluginUtilData> mPluginDataList;
 };

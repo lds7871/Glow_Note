@@ -7,9 +7,9 @@
 
 #include "item/image.hpp"
 #include "itemserializer.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
-class LIBDRAWYGUI_EXPORT ImageSerializer : public ItemSerializer
+class LIBGLOWNOTEGUI_EXPORT ImageSerializer : public ItemSerializer
 {
 public:
     explicit ImageSerializer(const ImageItem *item);

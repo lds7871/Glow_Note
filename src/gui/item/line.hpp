@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 #include "polygon.hpp"
 
-class LIBDRAWYGUI_EXPORT LineItem : public Item
+class LIBGLOWNOTEGUI_EXPORT LineItem : public Item
 {
 public:
     LineItem();
@@ -41,7 +41,7 @@ protected:
     void drawItem(QPainter &painter, const QPointF &offset) const override;
 
 private:
-    LIBDRAWYGUI_NO_EXPORT void updateBoundingBox();
+    LIBGLOWNOTEGUI_NO_EXPORT void updateBoundingBox();
     QPointF m_start{};
     QPointF m_end{};
 };

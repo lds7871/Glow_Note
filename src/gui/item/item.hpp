@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QPainter>
 #include <QRect>
 
@@ -12,7 +12,7 @@
 
 class QDebug;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT Item
+class LIBGLOWNOTEGUI_EXPORT Item
 {
     Q_GADGET
 public:
@@ -118,4 +118,4 @@ protected:
 
     virtual void drawItem(QPainter &painter, const QPointF &offset) const = 0;
 };
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const Item &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const Item &t);

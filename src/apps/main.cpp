@@ -13,9 +13,9 @@
 
 #include <memory>
 
-#include "config-drawy.hpp"
+#include "config-glownote.hpp"
 #include "context/aboutdata.hpp"
-#include "drawycommandlineparser.hpp"
+#include "glownotecommandlineparser.hpp"
 #include "window/window.hpp"
 
 // signal handler for SIGINT & SIGTERM
@@ -30,17 +30,17 @@ int main(int argc, char *argv[])
 {
     KIconTheme::initTheme();
     QApplication a{argc, argv};
-    a.setDesktopFileName(u"org.kde.drawy"_s);
-    a.setWindowIcon(QIcon(u":/drawy/drawy.svg"_s));
+    a.setDesktopFileName(u"org.kde.glownote"_s);
+    a.setWindowIcon(QIcon(u":/glownote/glownote.svg"_s));
 
     KStyleManager::initStyle();
-    KLocalizedString::setApplicationDomain("drawy"_ba);
+    KLocalizedString::setApplicationDomain("glownote"_ba);
 
 #if HAVE_WHATSNEWSNGSUPPORT
     KAboutData aboutData = KAboutData::fromAppStreamForApplication();
-    aboutData.setCopyrightStatement(i18nc("Copyright text, keep the © symbol and the en dash for the year range", "© 2025–%1 Drawy authors", u"2026"_s));
-    aboutData.setVersion(DRAWY_VERSION);
-    aboutData.setComponentName(u"drawy"_s);
+    aboutData.setCopyrightStatement(i18nc("Copyright text, keep the © symbol and the en dash for the year range", "© 2025–%1 GlowNote authors", u"2026"_s));
+    aboutData.setVersion(GLOWNOTE_VERSION);
+    aboutData.setComponentName(u"glownote"_s);
 #else
     KAboutData aboutData = AboutData();
 #endif
@@ -51,11 +51,11 @@ int main(int argc, char *argv[])
 
     KCrash::initialize();
 
-    QCoreApplication::setApplicationVersion(QString::fromUtf8(DRAWY_VERSION));
+    QCoreApplication::setApplicationVersion(QString::fromUtf8(GLOWNOTE_VERSION));
 
     QCommandLineParser parser;
     aboutData.setupCommandLine(&parser);
-    const DrawyCommandLineParser commandLineParser(&parser);
+    const GlowNoteCommandLineParser commandLineParser(&parser);
 
     parser.addPositionalArgument(QStringLiteral("file"), i18nc("@info:shell", "An optional argument 'file' "), QStringLiteral("[file]"));
     parser.setApplicationDescription(i18n("Your handy, infinite brainstorming tool!"));
@@ -70,10 +70,10 @@ int main(int argc, char *argv[])
         aboutData.releases()
 #endif
     );
-    if (parser.isSet(commandLineParser.optionParserFromEnum(DrawyCommandLineParser::OptionParser::FullScreen))) {
+    if (parser.isSet(commandLineParser.optionParserFromEnum(GlowNoteCommandLineParser::OptionParser::FullScreen))) {
         w->viewFullScreen(true);
     }
-    if (parser.isSet(commandLineParser.optionParserFromEnum(DrawyCommandLineParser::OptionParser::Debug))) {
+    if (parser.isSet(commandLineParser.optionParserFromEnum(GlowNoteCommandLineParser::OptionParser::Debug))) {
         w->activeDebug();
     }
 
@@ -99,7 +99,7 @@ int main(int argc, char *argv[])
 
     w->show();
 
-    if (parser.isSet(DrawyCommandLineParser::optionParserFromEnum(DrawyCommandLineParser::OptionParser::SelfTest))) {
+    if (parser.isSet(GlowNoteCommandLineParser::optionParserFromEnum(GlowNoteCommandLineParser::OptionParser::SelfTest))) {
         QTimer::singleShot(std::chrono::milliseconds(250), &a, &QCoreApplication::quit);
     }
     const int ret = a.exec();

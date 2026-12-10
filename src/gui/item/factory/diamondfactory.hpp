@@ -6,11 +6,11 @@
 
 #pragma once
 #include "itemfactory.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 class Item;
 
-class LIBDRAWYGUI_EXPORT DiamondFactory : public ItemFactory
+class LIBGLOWNOTEGUI_EXPORT DiamondFactory : public ItemFactory
 {
 public:
     DiamondFactory();

@@ -4,11 +4,11 @@
 
 #pragma once
 #include "item/line.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QPainterPath>
 class ArrowHead;
 
-class LIBDRAWYGUI_EXPORT ArrowItem : public LineItem
+class LIBGLOWNOTEGUI_EXPORT ArrowItem : public LineItem
 {
 public:
     ArrowItem();
@@ -37,7 +37,7 @@ protected:
     void drawItem(QPainter &painter, const QPointF &offset) const override;
 
 private:
-    LIBDRAWYGUI_NO_EXPORT void updatePath();
+    LIBGLOWNOTEGUI_NO_EXPORT void updatePath();
     std::shared_ptr<ArrowHead> m_startArrowHead;
     std::shared_ptr<ArrowHead> m_endArrowHead;
 
@@ -46,4 +46,4 @@ private:
     QPainterPath m_path;
 };
 
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const ArrowItem &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const ArrowItem &t);

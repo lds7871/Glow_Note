@@ -5,12 +5,12 @@
  */
 #pragma once
 #include "item/item.hpp"
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QString>
 #include <memory>
 class QDebug;
 class QJsonObject;
-class LIBDRAWYGUI_EXPORT CustomElement
+class LIBGLOWNOTEGUI_EXPORT CustomElement
 {
 public:
     CustomElement();
@@ -30,4 +30,4 @@ private:
     qint64 mTimeStamp = -1;
     std::shared_ptr<Item> mItem;
 };
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const CustomElement &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const CustomElement &t);

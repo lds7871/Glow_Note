@@ -5,13 +5,13 @@
 #pragma once
 
 #include "dialog/configgroupinterface.hpp"
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 class QSpinBox;
 class QWidget;
 class QLineEdit;
 class QCheckBox;
 
-class LIBDRAWYWIDGETS_TESTS_EXPORT AutoSaveWidget : public ConfigGroupInterface
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT AutoSaveWidget : public ConfigGroupInterface
 {
     Q_OBJECT
 public:

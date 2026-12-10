@@ -5,13 +5,13 @@
  */
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include "lineserializer.hpp"
 
 class ArrowItem;
 class QJsonObject;
 
-class LIBDRAWYGUI_EXPORT ArrowSerializer : public LineSerializer
+class LIBGLOWNOTEGUI_EXPORT ArrowSerializer : public LineSerializer
 {
 public:
     explicit ArrowSerializer(const ArrowItem *item);

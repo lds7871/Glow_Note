@@ -4,11 +4,11 @@
 
 #pragma once
 
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QVariant>
 #include <utility>
 class QDebug;
-class LIBDRAWYGUI_EXPORT Property
+class LIBGLOWNOTEGUI_EXPORT Property
 {
     Q_GADGET
 public:
@@ -125,4 +125,4 @@ private:
     QVariant m_value{};
     Type m_type{};
 };
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const Property &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const Property &t);

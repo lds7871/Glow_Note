@@ -7,8 +7,8 @@
 #include "autosavejobutil.hpp"
 #include "common/constants.hpp"
 #include "context/applicationcontext.hpp"
-#include "drawy_autosave_debug.h"
-#include "drawyglobalconfig.h"
+#include "glownote_autosave_debug.h"
+#include "glownoteglobalconfig.h"
 #include "jobs/loadjob.hpp"
 #include "jobs/loadjobutil.hpp"
 #include <KConfig>
@@ -25,7 +25,7 @@ RestoreAutoSaveJob::~RestoreAutoSaveJob() = default;
 
 void RestoreAutoSaveJob::start()
 {
-    if (DrawyGlobalConfig::self()->autoSaveEnabled()) {
+    if (GlowNoteGlobalConfig::self()->autoSaveEnabled()) {
         restoreFile();
     } else {
         removeAutoSaveFile();
@@ -78,7 +78,7 @@ void RestoreAutoSaveJob::removeAutoSaveFile()
 {
     QFile file(AutoSaveJobUtil::temporaryFileName());
     if (!file.remove()) {
-        qCWarning(DRAWY_AUTOSAVE_LOG) << "Impossible to remove autosave file" << AutoSaveJobUtil::temporaryFileName();
+        qCWarning(GLOWNOTE_AUTOSAVE_LOG) << "Impossible to remove autosave file" << AutoSaveJobUtil::temporaryFileName();
     }
     Q_EMIT restoreDone();
     deleteLater();

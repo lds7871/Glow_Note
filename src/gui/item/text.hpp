@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 #include <QInputMethodEvent>
 #include <QRect>
@@ -12,7 +12,7 @@
 
 #include "item.hpp"
 
-class LIBDRAWYGUI_EXPORT TextItem : public Item
+class LIBGLOWNOTEGUI_EXPORT TextItem : public Item
 {
 public:
     TextItem();
@@ -72,13 +72,13 @@ protected:
     void drawItem(QPainter &painter, const QPointF &offset) const override;
 
 private:
-    [[nodiscard]] LIBDRAWYGUI_NO_EXPORT static qreal getFontSize(const QTextCharFormat &fmt);
-    [[nodiscard]] LIBDRAWYGUI_NO_EXPORT QFont getFont() const;
-    [[nodiscard]] LIBDRAWYGUI_NO_EXPORT QTextOption getTextOptions() const;
+    [[nodiscard]] LIBGLOWNOTEGUI_NO_EXPORT static qreal getFontSize(const QTextCharFormat &fmt);
+    [[nodiscard]] LIBGLOWNOTEGUI_NO_EXPORT QFont getFont() const;
+    [[nodiscard]] LIBGLOWNOTEGUI_NO_EXPORT QTextOption getTextOptions() const;
 
-    LIBDRAWYGUI_NO_EXPORT void scaleTextFragments(const qreal scaleY);
-    LIBDRAWYGUI_NO_EXPORT void updateBoundingBox();
-    LIBDRAWYGUI_NO_EXPORT void updateIntendWidth();
+    LIBGLOWNOTEGUI_NO_EXPORT void scaleTextFragments(const qreal scaleY);
+    LIBGLOWNOTEGUI_NO_EXPORT void updateBoundingBox();
+    LIBGLOWNOTEGUI_NO_EXPORT void updateIntendWidth();
 
     QTextDocument m_document;
     QTextCursor m_cursor;
@@ -92,4 +92,4 @@ private:
     mutable qreal m_minWrapWidth{-1};
     bool m_isHorizontalResize{false};
 };
-LIBDRAWYGUI_EXPORT QDebug operator<<(QDebug d, const TextItem &t);
+LIBGLOWNOTEGUI_EXPORT QDebug operator<<(QDebug d, const TextItem &t);

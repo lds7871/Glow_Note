@@ -3,14 +3,14 @@
 
 function get_files
 {
-    echo application-x-drawy.xml
+    echo application-x-glownote.xml
 }
 
 function po_for_file
 {
     case "$1" in
-       application-x-drawy.xml)
-           echo drawy_xml_mimetypes.po
+       application-x-glownote.xml)
+           echo glownote_xml_mimetypes.po
        ;;
     esac
 }
@@ -18,7 +18,7 @@ function po_for_file
 function tags_for_file
 {
     case "$1" in
-       application-x-drawy.xml)
+       application-x-glownote.xml)
            echo comment
        ;;
     esac

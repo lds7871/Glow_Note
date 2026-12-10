@@ -5,12 +5,12 @@
  */
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 
 #include "polygon.hpp"
 #include <QPainterPath>
 
-class LIBDRAWYGUI_EXPORT DiamondItem : public PolygonItem
+class LIBGLOWNOTEGUI_EXPORT DiamondItem : public PolygonItem
 {
 public:
     DiamondItem();

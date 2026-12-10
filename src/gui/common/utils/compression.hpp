@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QByteArray>
 
 namespace Common::Utils::Compression
@@ -11,10 +11,10 @@ namespace Common::Utils::Compression
 /**
  * @brief Compresses data with Huffman coding and LZX.
  */
-[[nodiscard]] LIBDRAWYGUI_EXPORT QByteArray compressData(const QByteArray &data);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT QByteArray compressData(const QByteArray &data);
 
 /**
  * @brief Performs the inverse operation of compressData().
  */
-[[nodiscard]] LIBDRAWYGUI_EXPORT QByteArray decompressData(const QByteArray &data);
+[[nodiscard]] LIBGLOWNOTEGUI_EXPORT QByteArray decompressData(const QByteArray &data);
 } // namespace Common::Utils::Compression

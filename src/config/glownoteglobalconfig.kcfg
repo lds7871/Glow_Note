@@ -8,14 +8,14 @@
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
 	http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
 
-  <kcfgfile name="drawyrc" />
+  <kcfgfile name="glownoterc" />
 
   <group name="Properties">
     <entry name="StrokeWidth" type="Int">
       <default>6</default>
     </entry>
     <entry name="FontSize" type="Int">
-      <default>24</default>
+      <default>40</default>
     </entry>
     <entry name="FontFamily" type="String">
       <default>Fuzzy Bubbles</default>
@@ -29,7 +29,7 @@
      <default>1</default>
     </entry>
     <entry name="Path" type="Path">
-    <default code="true">QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/drawy.autosave")</default>
+    <default code="true">QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/glownote.autosave")</default>
     </entry>
     <entry name="AutoSaveEnabled" type="Bool">
      <default>true</default>

@@ -5,13 +5,13 @@
  */
 
 #pragma once
-#include "libdrawygui_export.h"
+#include "libglownotegui_export.h"
 #include <QObject>
 #include <memory>
 
 class Item;
 class CustomElementsModel;
-class LIBDRAWYGUI_EXPORT CustomElementsManager : public QObject
+class LIBGLOWNOTEGUI_EXPORT CustomElementsManager : public QObject
 {
     Q_OBJECT
 public:

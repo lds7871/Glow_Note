@@ -5,20 +5,20 @@
  */
 
 #include "autosavejobutil.hpp"
-#include "drawy_autosave_debug.h"
-#include "drawyglobalconfig.h"
+#include "glownote_autosave_debug.h"
+#include "glownoteglobalconfig.h"
 #include <QDir>
 #include <QFile>
 
 using namespace Qt::Literals::StringLiterals;
 void AutoSaveJobUtil::createAutoSaveStandardPath()
 {
-    QDir().mkpath(QFileInfo(DrawyGlobalConfig::self()->path()).absolutePath());
+    QDir().mkpath(QFileInfo(GlowNoteGlobalConfig::self()->path()).absolutePath());
 }
 
 QString AutoSaveJobUtil::temporaryFileName()
 {
-    return DrawyGlobalConfig::self()->path();
+    return GlowNoteGlobalConfig::self()->path();
 }
 
 bool AutoSaveJobUtil::checkExistingAutoSaveFile()
@@ -29,6 +29,6 @@ bool AutoSaveJobUtil::checkExistingAutoSaveFile()
 void AutoSaveJobUtil::removeAutoSaveFile()
 {
     if (!QFile::remove(temporaryFileName())) {
-        qCWarning(DRAWY_AUTOSAVE_LOG) << "Impossible to remove autosave file" << temporaryFileName();
+        qCWarning(GLOWNOTE_AUTOSAVE_LOG) << "Impossible to remove autosave file" << temporaryFileName();
     }
 }

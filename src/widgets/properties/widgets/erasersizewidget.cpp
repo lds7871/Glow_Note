@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "erasersizewidget.hpp"
-#include "drawyglobalconfig.h"
+#include "glownoteglobalconfig.h"
 
 #include <KLocalizedString>
 #include <QSpinBox>
@@ -16,13 +16,13 @@ EraserSizeWidget::EraserSizeWidget(QWidget *parent)
 {
     mSpinBox->setRange(1, 100);
     mSpinBox->setKeyboardTracking(false);
-    mSpinBox->setValue(DrawyGlobalConfig::self()->eraserSize());
+    mSpinBox->setValue(GlowNoteGlobalConfig::self()->eraserSize());
     mSpinBox->hide();
     m_widget = mSpinBox;
 
     connect(mSpinBox, &QSpinBox::valueChanged, this, [this]() {
-        DrawyGlobalConfig::self()->setEraserSize(mSpinBox->value());
-        DrawyGlobalConfig::self()->save();
+        GlowNoteGlobalConfig::self()->setEraserSize(mSpinBox->value());
+        GlowNoteGlobalConfig::self()->save();
         Q_EMIT changed(value());
     });
 }

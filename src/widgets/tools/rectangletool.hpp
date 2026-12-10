@@ -4,9 +4,9 @@
 
 #pragma once
 
-#include "libdrawywidgets_private_export.h"
+#include "libglownotewidgets_private_export.h"
 #include "polygondrawingtool.hpp"
-class LIBDRAWYWIDGETS_TESTS_EXPORT RectangleTool : public PolygonDrawingTool
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT RectangleTool : public PolygonDrawingTool
 {
 public:
     explicit RectangleTool(ApplicationContext *context);
