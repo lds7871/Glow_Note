@@ -519,6 +519,30 @@ msgstr "深色基准线"
 msgid "Edge margin (px)"
 msgstr "离窗口边距（px）"
 
+#: widgets/dialog/general/ruledlineswidget.cpp:15
+msgid "Ruled lines"
+msgstr "横线"
+
+#: widgets/dialog/general/ruledlineswidget.cpp:37
+msgid "Enable ruled lines"
+msgstr "启用横线"
+
+#: widgets/dialog/general/ruledlineswidget.cpp:38
+msgid "Line spacing (px)"
+msgstr "横线间隔（px）"
+
+#: widgets/dialog/general/ruledlineswidget.cpp:39
+msgid "Line thickness (px)"
+msgstr "横线厚度（px）"
+
+#: widgets/dialog/general/ruledlineswidget.cpp:40
+msgid "Line color"
+msgstr "横线颜色"
+
+#: widgets/dialog/general/ruledlineswidget.cpp:41
+msgid "Line opacity (%)"
+msgstr "横线透明度（%）"
+
 #: widgets/dialog/input/freehandsettingswidget.cpp:17
 #, kde-format
 msgid "Freehand Settings"

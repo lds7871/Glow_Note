@@ -10,6 +10,7 @@ class AutoSaveWidget;
 class CanvasColorWidget;
 class DefaultColorsWidget;
 class ReferenceBaselineWidget;
+class RuledLinesWidget;
 
 class LIBDRAWYWIDGETS_TESTS_EXPORT ConfigureGeneralWidget : public QWidget
 {
@@ -26,5 +27,6 @@ private:
     AutoSaveWidget *const m_autoSaveWidget;
     CanvasColorWidget *const m_canvasColorWidget;
     ReferenceBaselineWidget *const m_referenceBaselineWidget;
+    RuledLinesWidget *const m_ruledLinesWidget;
     DefaultColorsWidget *const m_defaultColorsWidget;
 };

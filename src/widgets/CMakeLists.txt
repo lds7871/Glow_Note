@@ -226,6 +226,8 @@ target_sources(
         dialog/general/canvascolorwidget.cpp
         dialog/general/referencebaselinewidget.hpp
         dialog/general/referencebaselinewidget.cpp
+        dialog/general/ruledlineswidget.hpp
+        dialog/general/ruledlineswidget.cpp
         dialog/general/defaultcolorswidget.hpp
         dialog/general/defaultcolorswidget.cpp
         dialog/misc/configuremiscwidget.hpp

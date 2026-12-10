@@ -72,6 +72,29 @@
       <max>50</max>
     </entry>
   </group>
+  <group name="RuledLines">
+    <entry name="RuledLinesEnabled" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="RuledLineSpacing" type="Int">
+      <default>24</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+    <entry name="RuledLineWidth" type="Int">
+      <default>1</default>
+      <min>0</min>
+      <max>10</max>
+    </entry>
+    <entry name="RuledLineColor" type="Color">
+      <default>#90ee90</default>
+    </entry>
+    <entry name="RuledLineOpacity" type="Int">
+      <default>30</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+  </group>
   <group name="Palette">
     <entry name="ForegroundColorLight" type="Color">
       <default>#2B2F36</default>

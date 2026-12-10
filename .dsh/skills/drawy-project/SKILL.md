@@ -79,6 +79,7 @@ drawy/
     │   ├── components/          ToolBar / PropertyBar / TopWidgets 等 UI 组件
     │   ├── customelementswidget/ 自定义元素列表 UI
     │   ├── dialog/              设置对话框（通用/输入/其他）
+    │   │   └── general/         常规设置页部件（自动保存/画布颜色/参考基准线/横线/调色板）
     │   ├── dbus/                ManagePowerManagement（全屏时抑制锁屏）
     │   ├── debug/               调试对话框
     │   ├── resources/           光标/字体/图标 qrc 资源
@@ -112,6 +113,9 @@ drawy/
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
 | 开发形状插件 | 参考 `src/gui/pluginform/` 与示例 `src/plugins/basicshapes/` |
 | 设置项 | `src/config/drawyglobalconfig.kcfg` + `src/widgets/dialog/` |
+| 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄 |
+| 文本拖框排版交互 | `src/widgets/tools/texttool.cpp`（overlay 拖框预览 + `setWrapWidth`） |
+| 滚轮平滑滚动缓动 | `src/widgets/context/spatialcontext.cpp` `smoothScrollBy`（目标累加 + 指数缓动，直接 setOffsetPos 即取消） |
 | 图标/光标资源 | `src/widgets/resources/`、`src/icons/` |
 | 中文翻译 | `po/zh_CN/drawy.po` |
 | 单元测试 | `src/gui/autotests/`、`src/widgets/autotests/` |

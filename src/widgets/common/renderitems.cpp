@@ -8,6 +8,7 @@
 #include <QPointF>
 #include <QRectF>
 #include <QSize>
+#include <cmath>
 #include <utility>
 
 #include "canvas/canvas.hpp"
@@ -32,6 +33,38 @@ void Common::renderCanvas(ApplicationContext *context)
 
     const QPointF offsetPos{spatial.offsetPos()};
     canvas->setCanvasBg(canvas->canvasBg());
+
+    // Ruled writing lines (notebook style): horizontal lines anchored to the
+    // world origin so they scroll with the content like paper. They are drawn
+    // on top of the canvas background but below all user content, so content
+    // is never covered.
+    {
+        const qreal spacing{static_cast<qreal>(DrawyGlobalConfig::ruledLineSpacing())};
+        const qreal thickness{static_cast<qreal>(DrawyGlobalConfig::ruledLineWidth())};
+        const int opacity{DrawyGlobalConfig::ruledLineOpacity()};
+
+        if (DrawyGlobalConfig::ruledLinesEnabled() && spacing > 0 && thickness > 0 && opacity > 0) {
+            const qreal zoom{rendering.zoomFactor()};
+            const QSize viewSize{canvas->dimensions()};
+            const qreal viewWidth{static_cast<qreal>(viewSize.width())};
+            const qreal viewHeight{static_cast<qreal>(viewSize.height())};
+
+            QColor lineColor{DrawyGlobalConfig::ruledLineColor()};
+            lineColor.setAlphaF(opacity / 100.0);
+
+            // the canvas starts at world y = 0, so only rows at y >= 0 exist
+            const qreal firstRow{std::ceil(offsetPos.y() / spacing)};
+            const qreal lastRow{std::floor((offsetPos.y() + viewHeight / zoom) / spacing)};
+
+            canvas->paintCanvas([&](QPainter &painter) {
+                painter.setPen(QPen{lineColor, thickness * zoom});
+                for (qreal row = firstRow; row <= lastRow; ++row) {
+                    const qreal y{(row * spacing - offsetPos.y()) * zoom};
+                    painter.drawLine(QPointF{0, y}, QPointF{viewWidth, y});
+                }
+            });
+        }
+    }
 
     const QPointF gridOffset{transformer.worldToGrid(offsetPos)};
     const QRectF gridViewport{gridOffset, transformer.viewToGrid(canvas->dimensions())};
