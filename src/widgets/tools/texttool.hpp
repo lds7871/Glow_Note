@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2025 Prayag Jain <prayagjain2@gmail.com>
+// SPDX-FileCopyrightText: 2025 Prayag Jain <prayagjain2@gmail.com>
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -7,6 +7,7 @@
 #include "drawingtool.hpp"
 #include "event/event.hpp"
 #include "item/text.hpp"
+#include <QPointF>
 
 class TextTool : public DrawingTool
 {
@@ -39,5 +40,14 @@ private:
     bool m_doubleClicked{false};
     bool m_tripleClicked{false};
 
+    // Drag-box mode: pressing on an empty canvas starts a rubber band whose
+    // width becomes the text box wrap width; the item is materialized only
+    // on release.
+    bool m_isDraggingBox{false};
+    QPointF m_dragBoxStart;
+    QPointF m_dragBoxCurrent;
+
     void processKey(const Event *ev) const;
+    void finishDragBox(ApplicationContext *context);
+    void drawDragBoxPreview(ApplicationContext *context);
 };

@@ -28,9 +28,13 @@
 #include <QDesktopServices>
 #include <QGuiApplication>
 #include <QInputMethod>
+#include <QPainter>
+#include <QPen>
 #include <QTextBlock>
 #include <QTextCharFormat>
 #include <QToolTip>
+
+#include "common/constants.hpp"
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -67,19 +71,11 @@ void TextTool::mousePressed(ApplicationContext *context)
 
         if (intersectingItems.empty()) {
             if (m_curItem == nullptr) {
-                m_curItem = std::dynamic_pointer_cast<TextItem>(m_itemFactory->create());
-
-                m_curItem->setProperty(Property::Type::StrokeColor, uiContext->propertyManager()->value(Property::Type::StrokeColor));
-                m_curItem->setProperty(Property::Type::FontSize, uiContext->propertyManager()->value(Property::Type::FontSize));
-                m_curItem->setProperty(Property::Type::FontStyle, uiContext->propertyManager()->value(Property::Type::FontStyle));
-                m_curItem->setProperty(Property::Type::FontFamily, uiContext->propertyManager()->value(Property::Type::FontFamily));
-                m_curItem->setProperty(Property::Type::TextAlignment, uiContext->propertyManager()->value(Property::Type::TextAlignment));
-                m_curItem->setProperty(Property::Type::ListStyle, uiContext->propertyManager()->value(Property::Type::ListStyle));
-
-                m_curItem->createTextBox(transformer.viewToWorld(uiContext->appEvent()->pos()));
-
-                auto commandHistory{spatialContext->commandHistory()};
-                commandHistory->push(std::make_shared<InsertItemCommand>(QList<std::shared_ptr<Item>>{m_curItem}));
+                // Drag-box mode: the edit box is only materialized on release;
+                // while the button is held a preview of the box is shown.
+                m_isDraggingBox = true;
+                m_dragBoxStart = worldPos;
+                m_dragBoxCurrent = worldPos;
             } else {
                 cleanup();
                 return;
@@ -105,20 +101,20 @@ void TextTool::mousePressed(ApplicationContext *context)
 
             m_isSelecting = true;
             m_mouseMoved = false;
+
+            context->selectionContext()->reset();
+            context->selectionContext()->addToSelection(m_curItem);
+
+            m_curItem->setMode(TextItem::Mode::Edit);
+            uiContext->keybindManager()->setEnabled(false);
+            context->selectionContext()->setShouldRenderHandles(false);
+
+            QGuiApplication::inputMethod()->show();
+            QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
+
+            renderingContext->markForRender();
+            renderingContext->markForUpdate();
         }
-
-        context->selectionContext()->reset();
-        context->selectionContext()->addToSelection(m_curItem);
-
-        m_curItem->setMode(TextItem::Mode::Edit);
-        uiContext->keybindManager()->setEnabled(false);
-        context->selectionContext()->setShouldRenderHandles(false);
-
-        QGuiApplication::inputMethod()->show();
-        QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
-
-        renderingContext->markForRender();
-        renderingContext->markForUpdate();
     }
 
     m_isDrawing = true;
@@ -135,6 +131,13 @@ void TextTool::mouseMoved(ApplicationContext *context)
     m_mouseMoved = true;
 
     const QPointF worldPos{transformer.viewToWorld(uiContext->appEvent()->pos())};
+
+    if (m_isDraggingBox) {
+        m_dragBoxCurrent = worldPos;
+        drawDragBoxPreview(context);
+        renderingContext->markForUpdate();
+        return;
+    }
 
     if (m_isSelecting) {
         renderingContext->canvas()->setCursor(Qt::IBeamCursor);
@@ -188,12 +191,94 @@ void TextTool::mouseMoved(ApplicationContext *context)
     renderingContext->markForUpdate();
 }
 
-void TextTool::mouseReleased([[maybe_unused]] ApplicationContext *context)
+void TextTool::mouseReleased(ApplicationContext *context)
 {
+    if (m_isDraggingBox) {
+        m_isDraggingBox = false;
+        finishDragBox(context);
+        return;
+    }
+
     m_isSelecting = false;
     m_doubleClicked = false;
     m_tripleClicked = false;
     context->uiContext()->propertyBar()->updateToolProperties();
+}
+
+void TextTool::drawDragBoxPreview(ApplicationContext *context)
+{
+    auto spatialContext{context->spatialContext()};
+    auto renderingContext{context->renderingContext()};
+    const QPointF offsetPos{spatialContext->offsetPos()};
+    const qreal zoom{renderingContext->zoomFactor()};
+
+    auto *canvas{renderingContext->canvas()};
+    // wipe the previous preview frame before drawing the new one
+    canvas->setOverlayBg(canvas->overlayBg());
+
+    canvas->paintOverlay([&](QPainter &painter) {
+        painter.scale(zoom, zoom);
+        QPen pen{Common::selectionBorderColor, 1};
+        pen.setStyle(Qt::DashLine);
+        pen.setCosmetic(true);
+        painter.setPen(pen);
+        painter.drawRect(QRectF{m_dragBoxStart, m_dragBoxCurrent}.normalized().translated(-offsetPos));
+    });
+}
+
+void TextTool::finishDragBox(ApplicationContext *context)
+{
+    auto spatialContext{context->spatialContext()};
+    auto renderingContext{context->renderingContext()};
+    auto uiContext{context->uiContext()};
+    CoordinateTransformer &transformer{spatialContext->coordinateTransformer()};
+
+    // remove the drag preview from the overlay
+    auto *canvas{renderingContext->canvas()};
+    canvas->setOverlayBg(canvas->overlayBg());
+
+    const qreal zoom{renderingContext->zoomFactor()};
+    const QRectF dragRect{QRectF{m_dragBoxStart, m_dragBoxCurrent}.normalized()};
+
+    // A mere click (no meaningful drag) falls back to a default box width.
+    constexpr qreal clickThresholdPx{5};
+    constexpr qreal defaultWrapWidth{200};
+    qreal wrapWidth{dragRect.width()};
+    if (wrapWidth * zoom < clickThresholdPx) {
+        wrapWidth = defaultWrapWidth;
+    }
+
+    m_curItem = std::dynamic_pointer_cast<TextItem>(m_itemFactory->create());
+
+    m_curItem->setProperty(Property::Type::StrokeColor, uiContext->propertyManager()->value(Property::Type::StrokeColor));
+    m_curItem->setProperty(Property::Type::FontSize, uiContext->propertyManager()->value(Property::Type::FontSize));
+    m_curItem->setProperty(Property::Type::FontStyle, uiContext->propertyManager()->value(Property::Type::FontStyle));
+    m_curItem->setProperty(Property::Type::FontFamily, uiContext->propertyManager()->value(Property::Type::FontFamily));
+    m_curItem->setProperty(Property::Type::TextAlignment, uiContext->propertyManager()->value(Property::Type::TextAlignment));
+    m_curItem->setProperty(Property::Type::ListStyle, uiContext->propertyManager()->value(Property::Type::ListStyle));
+
+    // The dragged width becomes the maximum text width; the box height then
+    // grows with the content as the user types.
+    m_curItem->setWrapWidth(wrapWidth);
+    m_curItem->createTextBox(dragRect.topLeft());
+
+    auto commandHistory{spatialContext->commandHistory()};
+    commandHistory->push(std::make_shared<InsertItemCommand>(QList<std::shared_ptr<Item>>{m_curItem}));
+
+    context->selectionContext()->reset();
+    context->selectionContext()->addToSelection(m_curItem);
+
+    m_curItem->setMode(TextItem::Mode::Edit);
+    uiContext->keybindManager()->setEnabled(false);
+    context->selectionContext()->setShouldRenderHandles(false);
+
+    QGuiApplication::inputMethod()->show();
+    QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
+
+    renderingContext->cacheGrid().markDirty(transformer.worldToGrid(m_curItem->boundingBox()).toRect());
+    renderingContext->markForRender();
+    renderingContext->markForUpdate();
+    uiContext->propertyBar()->updateToolProperties();
 }
 
 void TextTool::mouseDoubleClick(ApplicationContext *context)
@@ -453,6 +538,14 @@ void TextTool::cleanup()
 {
     QGuiApplication::inputMethod()->commit();
     QGuiApplication::inputMethod()->hide();
+
+    if (m_isDraggingBox) {
+        m_isDraggingBox = false;
+        auto renderingContext{m_context->renderingContext()};
+        renderingContext->canvas()->setOverlayBg(renderingContext->canvas()->overlayBg());
+        renderingContext->markForUpdate();
+    }
+
     if (!m_curItem) {
         return;
     }
