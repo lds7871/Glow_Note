@@ -59,6 +59,19 @@
       <default>#121212</default>
     </entry>
   </group>
+  <group name="ReferenceBaseline">
+    <entry name="BaselineColorLight" type="Color">
+      <default>#000000</default>
+    </entry>
+    <entry name="BaselineColorDark" type="Color">
+      <default>#f8f9fa</default>
+    </entry>
+    <entry name="BaselineEdgeOffset" type="Int">
+      <default>2</default>
+      <min>0</min>
+      <max>50</max>
+    </entry>
+  </group>
   <group name="Palette">
     <entry name="ForegroundColorLight" type="Color">
       <default>#2B2F36</default>

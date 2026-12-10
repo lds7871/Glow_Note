@@ -499,6 +499,26 @@ msgstr "浅色模式"
 msgid "Dark Mode"
 msgstr "深色模式"
 
+#: widgets/dialog/general/referencebaselinewidget.cpp:14
+#, kde-format
+msgid "Reference baseline"
+msgstr "基准线"
+
+#: widgets/dialog/general/referencebaselinewidget.cpp:26
+#, kde-format
+msgid "Light baseline color"
+msgstr "浅色基准线"
+
+#: widgets/dialog/general/referencebaselinewidget.cpp:27
+#, kde-format
+msgid "Dark baseline color"
+msgstr "深色基准线"
+
+#: widgets/dialog/general/referencebaselinewidget.cpp:28
+#, kde-format
+msgid "Edge margin (px)"
+msgstr "离窗口边距（px）"
+
 #: widgets/dialog/input/freehandsettingswidget.cpp:17
 #, kde-format
 msgid "Freehand Settings"

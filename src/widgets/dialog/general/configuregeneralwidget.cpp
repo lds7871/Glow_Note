@@ -8,6 +8,7 @@
 #include "autosavewidget.hpp"
 #include "canvascolorwidget.hpp"
 #include "defaultcolorswidget.hpp"
+#include "referencebaselinewidget.hpp"
 #include "drawyglobalconfig.h"
 #include <QVBoxLayout>
 
@@ -16,6 +17,7 @@ ConfigureGeneralWidget::ConfigureGeneralWidget(QWidget *parent)
     : QWidget{parent}
     , m_autoSaveWidget{new AutoSaveWidget{this}}
     , m_canvasColorWidget{new CanvasColorWidget{this}}
+    , m_referenceBaselineWidget{new ReferenceBaselineWidget{this}}
     , m_defaultColorsWidget{new DefaultColorsWidget{this}}
 {
     auto mainLayout = new QVBoxLayout(this);
@@ -23,11 +25,13 @@ ConfigureGeneralWidget::ConfigureGeneralWidget(QWidget *parent)
 
     mainLayout->addWidget(m_autoSaveWidget);
     mainLayout->addWidget(m_canvasColorWidget);
+    mainLayout->addWidget(m_referenceBaselineWidget);
     mainLayout->addWidget(m_defaultColorsWidget);
     mainLayout->addStretch(0);
 
     m_autoSaveWidget->setObjectName(u"m_autoSaveWidget"_s);
     m_canvasColorWidget->setObjectName(u"m_canvasColorWidget"_s);
+    m_referenceBaselineWidget->setObjectName(u"m_referenceBaselineWidget"_s);
     m_defaultColorsWidget->setObjectName(u"m_defaultColorsWidget"_s);
 }
 
@@ -37,6 +41,7 @@ void ConfigureGeneralWidget::save()
 {
     m_autoSaveWidget->save();
     m_canvasColorWidget->save();
+    m_referenceBaselineWidget->save();
     m_defaultColorsWidget->save();
     DrawyGlobalConfig::self()->save();
 }
@@ -45,6 +50,7 @@ void ConfigureGeneralWidget::load()
 {
     m_autoSaveWidget->load();
     m_canvasColorWidget->load();
+    m_referenceBaselineWidget->load();
     m_defaultColorsWidget->load();
 }
 
@@ -53,6 +59,7 @@ void ConfigureGeneralWidget::restoreToDefaults()
     const bool bUseDefaults = DrawyGlobalConfig::self()->useDefaults(true);
     m_autoSaveWidget->load();
     m_canvasColorWidget->load();
+    m_referenceBaselineWidget->load();
     m_defaultColorsWidget->load();
     DrawyGlobalConfig::self()->useDefaults(bUseDefaults);
 }

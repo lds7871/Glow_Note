@@ -224,6 +224,8 @@ target_sources(
         dialog/general/autosavewidget.cpp
         dialog/general/canvascolorwidget.hpp
         dialog/general/canvascolorwidget.cpp
+        dialog/general/referencebaselinewidget.hpp
+        dialog/general/referencebaselinewidget.cpp
         dialog/general/defaultcolorswidget.hpp
         dialog/general/defaultcolorswidget.cpp
         dialog/misc/configuremiscwidget.hpp

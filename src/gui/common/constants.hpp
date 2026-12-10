@@ -31,10 +31,9 @@ inline constexpr qreal selectionHandleSize{10.0};
 // Reference baseline lines marking the left-most (x = 0) and top-most (y = 0)
 // edges of the canvas, which is anchored at the world origin and extends only
 // towards the right and downwards. When a line sits on a viewport edge it is
-// drawn 2 px inside it, so the two lines cross at (2, 2).
-inline constexpr QColor referenceBaselineColor{0, 0, 0};
+// drawn the configured margin inside it (see the ReferenceBaseline group of
+// drawyglobalconfig.kcfg for color and edge offset).
 inline constexpr int referenceBaselineWidth{2}; // in px
-inline constexpr int referenceBaselineEdgeOffset{2}; // in px, edge to line center
 
 inline constexpr QSize fontStyleIconSize{25, 25};
 inline constexpr int minFontSize{1};

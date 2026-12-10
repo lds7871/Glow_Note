@@ -17,6 +17,8 @@
 #include "context/renderingcontext.hpp"
 #include "context/selectioncontext.hpp"
 #include "context/spatialcontext.hpp"
+#include "context/uicontext.hpp"
+#include "drawyglobalconfig.h"
 #include "data-structures/cachegrid.hpp"
 #include "data-structures/quadtree.hpp"
 #include "item/itemcache/itemcache.hpp"
@@ -89,16 +91,20 @@ void Common::renderCanvas(ApplicationContext *context)
     // baseline lines at the left-most (x = 0) and top-most (y = 0) edges.
     // The viewport can never go beyond the origin, hence the lines are always
     // at or outside the viewport edges; when they sit exactly on an edge they
-    // are drawn 2 px inside it, so that the two lines cross at (2, 2).
+    // are drawn the configured margin inside it. Color and margin come from
+    // the settings (ReferenceBaseline group); the color follows the theme,
+    // just like the canvas background color.
     {
         const QPointF originInView{transformer.worldToView(QPointF{0, 0})};
         const QSize viewSize{canvas->dimensions()};
         const qreal viewWidth{static_cast<qreal>(viewSize.width())};
         const qreal viewHeight{static_cast<qreal>(viewSize.height())};
-        const qreal edgeOffset{static_cast<qreal>(Common::referenceBaselineEdgeOffset)};
+        const qreal edgeOffset{static_cast<qreal>(DrawyGlobalConfig::baselineEdgeOffset())};
+        const QColor baselineColor{UIContext::isDarkTheme() ? DrawyGlobalConfig::baselineColorDark()
+                                                            : DrawyGlobalConfig::baselineColorLight()};
 
         canvas->paintCanvas([&](QPainter &painter) {
-            painter.setPen(QPen{Common::referenceBaselineColor, Common::referenceBaselineWidth});
+            painter.setPen(QPen{baselineColor, Common::referenceBaselineWidth});
 
             const qreal x{originInView.x()};
             if (x >= 0 && x <= viewWidth) {
