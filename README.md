@@ -23,7 +23,7 @@ GlowNote 是一款以**简洁**与**高性能**为设计目标的轻量级无限
 | --- | --- |
 | 语言标准 | C++23 |
 | GUI 框架 | Qt 6 Widgets（≥ 6.10） |
-| KDE Frameworks | KF6（≥ 6.19）：KCrash、KConfig、KXmlGui、KI18n、IconThemes 等 |
+| KDE Frameworks | KF6（≥ 6.19）：KConfig、KXmlGui、KI18n、IconThemes 等 |
 | 构建 | CMake（≥ 3.27）+ ECM（extra-cmake-modules） |
 | 压缩库 | libzstd（.glownote 文件为 JSON + ZSTD 压缩） |
 
@@ -39,7 +39,7 @@ glownote（可执行文件，src/apps）
 
 - **libglownotegui**：纯数据模型——图元（Item）、属性系统、JSON 序列化、插件接口（PluginForm）。不依赖 UI，可独立测试。
 - **libglownotewidgets**：应用运行时——主窗口、事件控制器、绘图工具、画布渲染、撤销/重做命令、空间索引、文件作业、多页面等。
-- **glownote 可执行文件**：只负责初始化（KCrash、图标主题、样式）与命令行解析。
+- **glownote 可执行文件**：只负责初始化（图标主题、样式）与命令行解析。
 
 ### 核心数据流
 

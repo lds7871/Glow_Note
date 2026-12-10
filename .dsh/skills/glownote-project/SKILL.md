@@ -8,7 +8,7 @@ description: GlowNote 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-m
 ## 项目简介
 
 - **GlowNote** 是 KDE 官方轻量级无限白板/头脑风暴工具（GPL-3.0-or-later），版本 1.0.43。
-- **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KCrash/KConfig/KXmlGui/KI18n/IconThemes 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。本地二次开发已移除：UserFeedback 遥测、Sonnet 拼写检查。
+- **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KConfig/KXmlGui/KI18n/IconThemes 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。本地二次开发已移除：UserFeedback 遥测、Sonnet 拼写检查、KCrash 崩溃报告（完全本地化）。
 - **本地副本**：`/home/lds7871/CodeSave/drawy-master`（上游源码压缩包副本，无 `.git`；已清理云端 CI 配置与上游 pre-commit 配置；文档已中文化，法律文本 LICENSES/ 保留英文）。
 - **核心功能**：压感手绘（Bezier 平滑）、无限画布、图片/文本/基础形状（矩形/椭圆/直线/箭头/菱形）、PNG/SVG 导出、多页面、撤销/重做、自动保存、插件系统、拖放与剪贴板。
 - **三层库结构**：`libglownotegui`（src/gui，纯数据模型）→ `libglownotewidgets`（src/widgets，运行时+UI）→ `glownote` 可执行（src/apps）。依赖单向，模型层可独立测试。
@@ -35,7 +35,7 @@ glownote/
 ├── po/                          中文翻译（仅 zh_CN；英文为源语言，其余 28 种已精简删除）
 └── src/
     ├── apps/                    可执行目标
-    │   ├── main.cpp             ★ 程序入口：KCrash/图标主题/命令行解析/MainWindow
+    │   ├── main.cpp             ★ 程序入口：图标主题/命令行解析/MainWindow
     │   └── autotests/
     ├── config/
     │   └── glownoteglobalconfig.kcfg   全局配置定义（kcfg）

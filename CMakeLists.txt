@@ -49,7 +49,6 @@ find_package(
     ${KF_MIN_VERSION}
     REQUIRED
     COMPONENTS
-        Crash
         CoreAddons
         WidgetsAddons
         Config

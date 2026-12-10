@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include <KCrash>
+
 #include <QApplication>
 #include <QCommandLineParser>
 
@@ -48,8 +48,6 @@ int main(int argc, char *argv[])
     aboutData.addAuthor(i18nc("@info:credit", "Laurent Montel"), i18n("Developer"), u"montel@kde.org"_s);
     aboutData.addAuthor(i18nc("@info:credit", "Abdelhadi Wael"), i18n("GSoc 2026 developper (Improve text component)"), u"waelhadi380@gmail.com"_s);
     aboutData.addAuthor(i18nc("@info:credit", "Nikolay Kochulin"), i18n("Bug Fixing. Import/Export Files"), u"basiqueevangelist@yandex.ru"_s);
-
-    KCrash::initialize();
 
     QCoreApplication::setApplicationVersion(QString::fromUtf8(GLOWNOTE_VERSION));
 
