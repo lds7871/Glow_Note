@@ -11,6 +11,7 @@ class CoordinateTransformer;
 class ApplicationContext;
 class CommandHistory;
 class Page;
+class QTimer;
 
 class SpatialContext : public QObject
 {
@@ -27,6 +28,12 @@ public:
     [[nodiscard]] const QPointF &offsetPos() const;
     void setOffsetPos(const QPointF &pos);
 
+    // Animated (smooth) viewport scrolling; consecutive calls accumulate into
+    // the same easing run. Any direct setOffsetPos() (e.g. drag panning)
+    // cancels the animation.
+    void smoothScrollBy(const QPointF &delta);
+    void stopSmoothScroll();
+
     void reset();
 
     // Forwards the signals of the current page's command history
@@ -38,10 +45,17 @@ Q_SIGNALS:
     void undoTextChanged(const QString &undoText);
     void commandHistoryChanged();
 
+private Q_SLOTS:
+    void slotSmoothScrollStep();
+
 private:
     [[nodiscard]] Page *currentPage() const;
     std::unique_ptr<CoordinateTransformer> m_coordinateTransformer{nullptr};
 
     ApplicationContext *const m_applicationContext;
     QList<QMetaObject::Connection> m_commandHistoryConnections;
+
+    QTimer *m_scrollTimer{nullptr};
+    QPointF m_scrollTargetPos;
+    bool m_applyingSmoothScroll{false};
 };

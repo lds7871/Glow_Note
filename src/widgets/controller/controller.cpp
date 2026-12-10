@@ -553,10 +553,11 @@ void Controller::wheel(QWheelEvent *event)
         return;
     }
 
-    m_context->spatialContext()->setOffsetPos(offsetPos - event->angleDelta() / zoomFactor);
-
-    m_context->renderingContext()->markForRender();
-    m_context->renderingContext()->markForUpdate();
+    // Smooth wheel scrolling: accumulate the wheel delta into an eased run
+    // instead of jumping the viewport in a single step. The easing run marks
+    // itself for render/update on every tick.
+    const QPointF wheelDelta{static_cast<qreal>(event->angleDelta().x()), static_cast<qreal>(event->angleDelta().y())};
+    m_context->spatialContext()->smoothScrollBy(-wheelDelta / zoomFactor);
 
     QGuiApplication::inputMethod()->update(Qt::ImQueryInput);
 }

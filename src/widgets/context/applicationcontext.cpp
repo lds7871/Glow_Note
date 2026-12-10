@@ -28,6 +28,8 @@ ApplicationContext::ApplicationContext(QWidget *parent)
     , m_pageManager(new PageManager(this))
 {
     connect(m_pageManager, &PageManager::currentPageChanged, m_spatialContext, &SpatialContext::updateCommandHistoryConnections);
+    // Switching pages must not let a running wheel easing run drag the new page.
+    connect(m_pageManager, &PageManager::currentPageChanged, m_spatialContext, &SpatialContext::stopSmoothScroll);
     auto page = new Page(this);
     page->setName(Page::defaultName(0));
     m_pageManager->insertPage(0, page);
