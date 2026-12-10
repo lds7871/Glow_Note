@@ -65,7 +65,10 @@ const QPointF &Page::offsetPos() const
 
 void Page::setOffsetPos(const QPointF &pos)
 {
-    m_offsetPos = pos;
+    // The canvas is anchored at its top-left corner (the world origin) and
+    // extends only towards the right and downwards, hence the viewport can
+    // never be scrolled beyond the origin in either direction.
+    m_offsetPos = {qMax(qreal{0}, pos.x()), qMax(qreal{0}, pos.y())};
 }
 
 #include "moc_page.cpp"

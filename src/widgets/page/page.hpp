@@ -35,7 +35,9 @@ public:
 
 private:
     // Stores the position of the topleft corner of the viewport with respect to
-    // to the world center. If viewport moves down/right, the coordinates increase
+    // the world origin. If viewport moves down/right, the coordinates increase.
+    // The canvas is anchored at the origin and grows only towards the right and
+    // downwards, so these values are always non-negative.
     QPointF m_offsetPos{};
     qreal m_zoomFactor{1};
     QString mName;

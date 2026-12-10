@@ -354,6 +354,18 @@ void SelectionTool::keyPressed(ApplicationContext *context)
     }
 
     if (updated) {
+        // The canvas is anchored at the top-left corner (the world origin) and
+        // extends only towards the right and downwards, so selected items that
+        // are already inside the canvas can never be moved beyond the origin.
+        // Items coming from legacy files outside the canvas are left untouched
+        // so that they can be moved back into it freely.
+        if (worldOriginalPos.x() >= 0) {
+            worldFinalPos.setX(qMax(qreal{0}, worldFinalPos.x()));
+        }
+        if (worldOriginalPos.y() >= 0) {
+            worldFinalPos.setY(qMax(qreal{0}, worldFinalPos.y()));
+        }
+
         commandHistory->push(std::make_shared<MoveItemCommand>(std::move(items), worldOriginalPos, worldFinalPos));
         context->renderingContext()->markForRender();
         context->renderingContext()->markForUpdate();

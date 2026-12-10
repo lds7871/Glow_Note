@@ -4,11 +4,14 @@
 
 #include "renderitems.hpp"
 
+#include <QPen>
 #include <QPointF>
 #include <QRectF>
+#include <QSize>
 #include <utility>
 
 #include "canvas/canvas.hpp"
+#include "common/constants.hpp"
 #include "context/applicationcontext.hpp"
 #include "context/coordinatetransformer.hpp"
 #include "context/renderingcontext.hpp"
@@ -78,6 +81,36 @@ void Common::renderCanvas(ApplicationContext *context)
 
         canvas->paintCanvas([&](QPainter &painter) {
             painter.drawPixmap(transformer.round(transformer.gridToView(cell->rect())), cell->pixmap());
+        });
+    }
+
+    // The canvas is anchored at the world origin (its top-left corner) and
+    // extends only towards the right and downwards, so draw reference
+    // baseline lines at the left-most (x = 0) and top-most (y = 0) edges.
+    // The viewport can never go beyond the origin, hence the lines are always
+    // at or outside the viewport edges; when they sit exactly on an edge they
+    // are drawn 2 px inside it, so that the two lines cross at (2, 2).
+    {
+        const QPointF originInView{transformer.worldToView(QPointF{0, 0})};
+        const QSize viewSize{canvas->dimensions()};
+        const qreal viewWidth{static_cast<qreal>(viewSize.width())};
+        const qreal viewHeight{static_cast<qreal>(viewSize.height())};
+        const qreal edgeOffset{static_cast<qreal>(Common::referenceBaselineEdgeOffset)};
+
+        canvas->paintCanvas([&](QPainter &painter) {
+            painter.setPen(QPen{Common::referenceBaselineColor, Common::referenceBaselineWidth});
+
+            const qreal x{originInView.x()};
+            if (x >= 0 && x <= viewWidth) {
+                const qreal drawX{qMax(x, edgeOffset)};
+                painter.drawLine(QPointF{drawX, 0}, QPointF{drawX, viewHeight});
+            }
+
+            const qreal y{originInView.y()};
+            if (y >= 0 && y <= viewHeight) {
+                const qreal drawY{qMax(y, edgeOffset)};
+                painter.drawLine(QPointF{0, drawY}, QPointF{viewWidth, drawY});
+            }
         });
     }
 
