@@ -1281,3 +1281,15 @@ msgstr "按住 Ctrl 点击打开：%1"
 msgctxt "@title:window %1 is a filename"
 msgid "%1 — GlowNote"
 msgstr "%1 — GlowNote"
+
+#: widgets/components/propertybar.cpp:174
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Hide properties panel"
+msgstr "隐藏属性栏"
+
+#: widgets/components/propertybar.cpp:174
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Show properties panel"
+msgstr "显示属性栏"

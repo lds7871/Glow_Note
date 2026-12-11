@@ -4,16 +4,19 @@
 
 #pragma once
 
-#include "frame.hpp"
 #include "properties/property.hpp"
 #include <QVBoxLayout>
+#include <QWidget>
 
+class QScrollArea;
+class QToolButton;
+class PropertyBarToggleButton;
 class Tool;
 class PropertyManager;
 class PropertyWidget;
 class ApplicationContext;
 
-class PropertyBar : public Frame
+class PropertyBar : public QWidget
 {
     Q_OBJECT
 public:
@@ -25,13 +28,21 @@ public:
 
     [[nodiscard]] QSize sizeHint() const override;
 
+private Q_SLOTS:
+    void toggleCollapsed();
+
 private:
     void assignPropertyValue(Property::Type property, PropertyWidget *widget);
+    void applyCollapsedState();
 
+    QWidget *m_panel = nullptr; // panel frame which holds the property widgets
     QWidget *m_contentWidget = nullptr; // Added container widget
     QVBoxLayout *const m_layout;
+    QScrollArea *m_scrollArea = nullptr;
+    PropertyBarToggleButton *m_collapseButton = nullptr;
     PropertyManager *m_propertyManager = nullptr;
     ApplicationContext *const m_context;
 
     bool m_updateInProgress{false};
+    bool m_collapsed{false};
 };

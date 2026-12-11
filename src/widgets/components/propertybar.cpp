@@ -4,23 +4,85 @@
 
 #include "propertybar.hpp"
 
+#include <QHBoxLayout>
 #include <QLabel>
+#include <QPainter>
+#include <QPolygonF>
 #include <QScrollArea>
 #include <QStyle>
+#include <QToolButton>
+
+#include <KLocalizedString>
 
 #include "context/applicationcontext.hpp"
 #include "context/selectioncontext.hpp"
 #include "context/uicontext.hpp"
+#include "frame.hpp"
 #include "item/item.hpp"
 #include "properties/widgets/propertymanager.hpp"
 #include "properties/widgets/propertywidget.hpp"
 #include "toolbar.hpp"
 #include "tools/tool.hpp"
-using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+constexpr int buttonSpacing{6}; // gap between the panel and the toggle button
+constexpr int buttonExtent{28};
+constexpr qreal arrowPenWidth{2.4};
+constexpr qreal arrowHalfWidth{3.5};
+constexpr qreal arrowHalfHeight{6.5};
+}
+
+// Small toggle button which paints a thick chevron instead of a text glyph
+class PropertyBarToggleButton : public QToolButton
+{
+public:
+    explicit PropertyBarToggleButton(QWidget *parent = nullptr)
+        : QToolButton{parent}
+    {
+    }
+
+    void setPointsRight(bool pointsRight)
+    {
+        if (m_pointsRight == pointsRight) {
+            return;
+        }
+        m_pointsRight = pointsRight;
+        update();
+    }
+
+protected:
+    void paintEvent(QPaintEvent *event) override
+    {
+        QToolButton::paintEvent(event);
+
+        QPainter painter{this};
+        painter.setRenderHint(QPainter::Antialiasing);
+
+        QPen pen{palette().color(QPalette::ButtonText)};
+        pen.setWidthF(arrowPenWidth);
+        pen.setCapStyle(Qt::RoundCap);
+        pen.setJoinStyle(Qt::RoundJoin);
+        painter.setPen(pen);
+
+        const QPointF center{rect().center()};
+        const qreal direction{m_pointsRight ? 1.0 : -1.0};
+
+        QPolygonF arrow;
+        arrow << QPointF{center.x() - direction * arrowHalfWidth, center.y() - arrowHalfHeight}
+              << QPointF{center.x() + direction * arrowHalfWidth, center.y()}
+              << QPointF{center.x() - direction * arrowHalfWidth, center.y() + arrowHalfHeight};
+        painter.drawPolyline(arrow);
+    }
+
+private:
+    bool m_pointsRight{false};
+};
 
 PropertyBar::PropertyBar(ApplicationContext *context, QWidget *parent)
-    : Frame{parent}
-    , m_contentWidget{new QWidget(this)}
+    : QWidget{parent}
+    , m_panel{new Frame{this}}
+    , m_contentWidget{new QWidget(m_panel)}
     , m_layout{new QVBoxLayout(m_contentWidget)}
     , m_context{context}
 {
@@ -29,25 +91,52 @@ PropertyBar::PropertyBar(ApplicationContext *context, QWidget *parent)
 
     m_layout->setAlignment(Qt::AlignTop);
 
-    QScrollArea *scrollArea = new QScrollArea(this);
-    scrollArea->setWidget(m_contentWidget);
+    m_scrollArea = new QScrollArea(m_panel);
+    m_scrollArea->setWidget(m_contentWidget);
 
-    scrollArea->setWidgetResizable(true);
+    m_scrollArea->setWidgetResizable(true);
 
-    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    m_scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    scrollArea->setFrameShape(QFrame::NoFrame);
+    m_scrollArea->setFrameShape(QFrame::NoFrame);
 
-    auto mainLayout = new QVBoxLayout(this);
+    auto panelLayout{new QVBoxLayout(m_panel)};
+    panelLayout->setContentsMargins(0, 0, 0, 0);
+    panelLayout->addWidget(m_scrollArea);
+
+    // Small toggle below the panel, aligned with its left edge
+    m_collapseButton = new PropertyBarToggleButton(this);
+    m_collapseButton->setFocusPolicy(Qt::NoFocus);
+    m_collapseButton->setCursor(Qt::PointingHandCursor);
+    m_collapseButton->setFixedSize(buttonExtent, buttonExtent);
+    connect(m_collapseButton, &QToolButton::clicked, this, &PropertyBar::toggleCollapsed);
+
+    auto buttonLayout{new QHBoxLayout};
+    buttonLayout->setContentsMargins(0, 0, 0, 0);
+    buttonLayout->setSpacing(0);
+    buttonLayout->addWidget(m_collapseButton);
+    buttonLayout->addStretch(1);
+
+    auto mainLayout{new QVBoxLayout(this)};
     mainLayout->setContentsMargins(0, 0, 0, 0);
-    mainLayout->addWidget(scrollArea);
+    mainLayout->setSpacing(buttonSpacing);
+    mainLayout->addWidget(m_panel);
+    mainLayout->addLayout(buttonLayout);
+
+    applyCollapsedState();
 }
 
 QSize PropertyBar::sizeHint() const
 {
+    // Collapsed: only the toggle button is left
+    if (m_collapsed) {
+        return m_collapseButton->size();
+    }
+
     QSize size = m_contentWidget->sizeHint();
     size.setWidth(size.width() + style()->pixelMetric(QStyle::PM_ScrollBarExtent));
+    size.rheight() += buttonSpacing + m_collapseButton->height();
     return size;
 }
 
@@ -118,6 +207,26 @@ void PropertyBar::updateProperties(Tool &tool)
     update();
 
     m_updateInProgress = false;
+}
+
+void PropertyBar::toggleCollapsed()
+{
+    m_collapsed = !m_collapsed;
+    applyCollapsedState();
+}
+
+void PropertyBar::applyCollapsedState()
+{
+    m_panel->setVisible(!m_collapsed);
+
+    m_collapseButton->setPointsRight(m_collapsed);
+
+    const QString toolTip{m_collapsed ? i18nc("@info:tooltip", "Show properties panel") : i18nc("@info:tooltip", "Hide properties panel")};
+    m_collapseButton->setToolTip(toolTip);
+    m_collapseButton->setAccessibleName(toolTip);
+
+    updateGeometry();
+    update();
 }
 
 void PropertyBar::assignPropertyValue(Property::Type property, PropertyWidget *widget)
