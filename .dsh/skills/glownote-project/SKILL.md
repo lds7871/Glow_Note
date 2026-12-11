@@ -108,7 +108,7 @@ glownote/
 | 多页面管理 | `src/widgets/page/` |
 | 快捷键、菜单动作 | `src/widgets/keybindings/actionmanager.cpp` |
 | 属性栏（线宽/颜色等） | `src/widgets/components/propertybar.cpp` + `src/gui/properties/` |
-| 属性栏折叠（面板下方独立的 `<` / `>` 小按钮） | `src/widgets/components/propertybar.cpp`：`PropertyBar` 已是普通 `QWidget` 容器（内含 `Frame` 面板 `m_panel` + 下方按钮行）；`toggleCollapsed()` 只隐藏 `m_panel`，`sizeHint()` 在 `m_collapsed` 时收缩为按钮尺寸；箭头由 `PropertyBarToggleButton::paintEvent` 自绘粗折线（不用字体字形），状态跨工具切换保持 |
+| 属性栏折叠（面板下方独立的 `<` / `>` 小按钮） | `src/widgets/components/propertybar.cpp`：`PropertyBar` 是普通 `QWidget` 容器（内含 `Frame` 面板 `m_panel` + 下方按钮行）；`setCollapsed()` 用 `QVariantAnimation`（200ms / OutCubic）驱动 `m_collapseProgress`，`applyCollapseProgress()` 每帧设 `m_panel` 的 `maximumHeight` 并 `updateGeometry()`，`sizeHint()` 按进度插值（1.0 时只剩按钮尺寸）；箭头由 `PropertyBarToggleButton::paintEvent` 自绘粗折线（`QRectF{rect()}.center()` 保证精确居中），状态跨工具切换保持 |
 | 默认调色板 | `src/widgets/dialog/general/defaultcolorswidget.cpp` |
 | 拖放导入/复制粘贴 | `src/widgets/mime/` |
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |

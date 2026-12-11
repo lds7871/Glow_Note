@@ -10,6 +10,7 @@
 
 class QScrollArea;
 class QToolButton;
+class QVariantAnimation;
 class PropertyBarToggleButton;
 class Tool;
 class PropertyManager;
@@ -33,16 +34,21 @@ private Q_SLOTS:
 
 private:
     void assignPropertyValue(Property::Type property, PropertyWidget *widget);
-    void applyCollapsedState();
+    void setCollapsed(bool collapsed, bool animated = true);
+    void applyCollapseProgress();
+    [[nodiscard]] int expandedPanelHeight() const;
 
     QWidget *m_panel = nullptr; // panel frame which holds the property widgets
     QWidget *m_contentWidget = nullptr; // Added container widget
     QVBoxLayout *const m_layout;
     QScrollArea *m_scrollArea = nullptr;
     PropertyBarToggleButton *m_collapseButton = nullptr;
+    QVariantAnimation *m_animation = nullptr;
     PropertyManager *m_propertyManager = nullptr;
     ApplicationContext *const m_context;
 
     bool m_updateInProgress{false};
     bool m_collapsed{false};
+    qreal m_collapseProgress{0.0}; // 0 = expanded, 1 = collapsed
+    int m_animationPanelHeight{0}; // panel height when the running animation started
 };
