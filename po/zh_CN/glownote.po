@@ -519,6 +519,11 @@ msgstr "深色基准线"
 msgid "Edge margin (px)"
 msgstr "离窗口边距（px）"
 
+#: widgets/dialog/general/referencebaselinewidget.cpp:31
+#, kde-format
+msgid "Always show coordinate numbers"
+msgstr "刻度数字始终显示"
+
 #: widgets/dialog/general/ruledlineswidget.cpp:15
 msgid "Ruled lines"
 msgstr "横线"

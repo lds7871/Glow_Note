@@ -133,9 +133,10 @@ void Common::renderCanvas(ApplicationContext *context)
     // coordinate ticks and labels every Common::referenceCoordinateStep world
     // px (500 by default), so positions can be read off the lines directly.
     // The lines and ticks are always drawn fully opaque; only the coordinate
-    // numbers idle at 90% transparency (10% opacity) and fade to fully opaque
-    // while the mouse hovers over them (smoothed by an animation in the
-    // rendering context), so they stay unobtrusive until needed.
+    // numbers idle at 90% transparency (10% opacity) and switch instantly to
+    // fully opaque while the mouse hovers over them, so they stay
+    // unobtrusive until needed. The "always show coordinate numbers" setting
+    // (ReferenceBaseline group) keeps them opaque at all times.
     {
         const QPointF originInView{transformer.worldToView(QPointF{0, 0})};
         const QSize viewSize{canvas->dimensions()};
@@ -185,20 +186,22 @@ void Common::renderCanvas(ApplicationContext *context)
         }
 
         // Horizontal baseline at world y = 0: label world x coordinates, same
-        // stepping as above. The labels prefer to sit above the line; when the
-        // line is too close to the top edge for that, they flip below it so
-        // they are never clipped away.
+        // stepping as above. The numbers sit centered below their tick; when
+        // the line is too close to the bottom edge for that, they flip above
+        // it so they are never clipped away.
         if (horizontalVisible) {
             const qreal leftWorldX{transformer.viewToWorld(QPointF{0, 0}).x()};
-            const qreal above{drawY - tickHalf - 2 - labelBoxHeight};
-            const qreal labelY{above >= 0 ? above : drawY + tickHalf + 2};
+            const qreal below{drawY + tickHalf + 2};
+            const qreal labelY{below + labelBoxHeight <= viewHeight
+                                   ? below
+                                   : drawY - tickHalf - 2 - labelBoxHeight};
             for (int k{std::max(1, static_cast<int>(std::ceil(leftWorldX / step)))}; ; ++k) {
                 const QPointF p{transformer.worldToView(QPointF{static_cast<qreal>(k * step), 0})};
                 if (p.x() > viewWidth) {
                     break;
                 }
                 horizontalLabels.append(CoordinateLabel{
-                    QRectF{p.x() + 4, labelY, labelBoxWidth, labelBoxHeight},
+                    QRectF{p.x() - labelBoxWidth / 2, labelY, labelBoxWidth, labelBoxHeight},
                     QPointF{p.x(), drawY},
                     k * step});
             }
@@ -222,11 +225,12 @@ void Common::renderCanvas(ApplicationContext *context)
         }
         rendering.setBaselineLabelsHovered(hovered);
 
-        // The numbers idle at 90% transparent (10% opacity); hovered: fully
-        // opaque. The progress value is animated smoothly by the rendering
-        // context. Lines and ticks always use the full baseline color.
+        // The numbers idle at 90% transparent (10% opacity) and switch
+        // instantly to fully opaque while hovered; the setting keeps them
+        // opaque all the time. Lines and ticks always use the full color.
+        const bool labelsAlwaysOpaque{GlowNoteGlobalConfig::baselineLabelsAlwaysOpaque()};
         QColor labelColor{baselineColor};
-        labelColor.setAlphaF(0.1 + 0.9 * rendering.baselineLabelHoverProgress());
+        labelColor.setAlphaF(labelsAlwaysOpaque || hovered ? 1.0 : 0.1);
 
         canvas->paintCanvas([&](QPainter &painter) {
             const QPen baselinePen{baselineColor, Common::referenceBaselineWidth};
@@ -251,13 +255,16 @@ void Common::renderCanvas(ApplicationContext *context)
             }
 
             if (horizontalVisible) {
+                // Set the pen explicitly: the vertical loop above may have
+                // left the faded label pen active.
+                painter.setPen(baselinePen);
                 painter.drawLine(QPointF{0, drawY}, QPointF{viewWidth, drawY});
                 for (const auto &label : std::as_const(horizontalLabels)) {
                     painter.setPen(baselinePen);
                     painter.drawLine(QPointF{label.tick.x(), drawY - tickHalf},
                                      QPointF{label.tick.x(), drawY + tickHalf});
                     painter.setPen(labelPen);
-                    painter.drawText(label.rect, Qt::AlignLeft | Qt::AlignVCenter,
+                    painter.drawText(label.rect, Qt::AlignHCenter | Qt::AlignVCenter,
                                      QString::number(label.value));
                 }
             }

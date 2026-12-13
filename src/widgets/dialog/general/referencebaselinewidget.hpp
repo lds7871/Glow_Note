@@ -7,6 +7,7 @@
 #include "dialog/configgroupinterface.hpp"
 #include "libglownotewidgets_private_export.h"
 class KColorButton;
+class QCheckBox;
 class QSpinBox;
 
 class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ReferenceBaselineWidget : public ConfigGroupInterface
@@ -22,4 +23,5 @@ private:
     KColorButton *const m_lightThemeColor;
     KColorButton *const m_darkThemeColor;
     QSpinBox *const m_edgeOffset;
+    QCheckBox *const m_labelsAlwaysOpaque;
 };

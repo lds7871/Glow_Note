@@ -7,7 +7,6 @@
 #include <QPointF>
 #include <QRect>
 #include <QTimer>
-#include <QVariantAnimation>
 
 class Canvas;
 class ApplicationContext;
@@ -43,15 +42,14 @@ public:
     void reset();
 
     // Reference-baseline coordinate label hover effect: the mouse position in
-    // view (canvas pixmap) coordinates, plus a smoothed 0..1 progress that
-    // fades the labels between 90% transparent (idle) and fully opaque
-    // (hovered).
+    // view (canvas pixmap) coordinates, plus whether the mouse currently
+    // hovers over the coordinate numbers. The opacity switch is immediate.
     void setMouseViewPos(const QPointF &pos);
     void clearMouseViewPos();
     [[nodiscard]] QPointF mouseViewPos() const; // x < 0 when outside the canvas
 
     void setBaselineLabelsHovered(bool hovered);
-    [[nodiscard]] qreal baselineLabelHoverProgress() const;
+    [[nodiscard]] bool baselineLabelsHovered() const;
 
 Q_SIGNALS:
     void zoomFactorChanged(qreal newZoomFactor);
@@ -73,7 +71,5 @@ private:
     ApplicationContext *const m_applicationContext;
 
     QPointF m_mouseViewPos{-1, -1}; // invalid (-1, -1) while outside the canvas
-    QVariantAnimation m_baselineLabelHoverAnim;
-    qreal m_baselineLabelHoverProgress{0.0};
     bool m_baselineLabelsHovered{false};
 };

@@ -114,11 +114,12 @@ glownote/
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
 | 开发形状插件 | 参考 `src/gui/pluginform/` 与示例 `src/plugins/basicshapes/` |
 | 设置项 | `src/config/glownoteglobalconfig.kcfg` + `src/widgets/dialog/` |
-| 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄；基准线上每 `Common::referenceCoordinateStep`（500，定义于 `src/gui/common/constants.hpp`）世界像素画一个坐标刻度+数字标签（竖线标 y、横线标 x，从 500 起，原点 0 不标；横线标签空间不足时翻到线下方）；坐标轴与刻度始终完全不透明，仅数字平时 90% 透明（10% 不透明度）、鼠标悬停其上时完全不透明，由 `RenderingContext` 的 QVariantAnimation（180ms/OutCubic）平滑过渡，鼠标位置经 `Controller::mouseMoved` → `setMouseViewPos` 跟踪、`leave` 时清除 |
+| 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄；基准线上每 `Common::referenceCoordinateStep`（500，定义于 `src/gui/common/constants.hpp`）世界像素画一个坐标刻度+数字标签（竖线标 y 在刻度右侧、横线标 x 居中在刻度下方且空间不足时翻到线上方，从 500 起，原点 0 不标）；坐标轴与刻度始终完全不透明，仅数字平时 90% 透明（10% 不透明度）、鼠标悬停其上时**即时**切为完全不透明（无动画）；设置「常规-基准线-刻度数字始终显示」（kcfg `BaselineLabelsAlwaysOpaque`，默认关）打开后数字始终不透明；鼠标位置经 `Controller::mouseMoved` → `RenderingContext::setMouseViewPos` 跟踪、`leave` 时清除，悬停状态存于 `RenderingContext::setBaselineLabelsHovered` |
 | 文本拖框排版交互 | `src/widgets/tools/texttool.cpp`（overlay 拖框预览 + `setWrapWidth`） |
 | 滚轮平滑滚动缓动 | `src/widgets/context/spatialcontext.cpp` `smoothScrollBy`（目标累加 + 指数缓动，直接 setOffsetPos 即取消） |
 | 图标/光标资源 | `src/widgets/resources/`、`src/icons/` |
 | 中文翻译 | `po/zh_CN/glownote.po` |
+| 改了 po 但界面仍显示英文 | KF6 KLocalizedString 运行时加载的是**已安装**的 `~/.local/share/locale/zh_CN/LC_MESSAGES/glownote.mo`（不是 build 目录里的 mo）；改完 po 需 `msgfmt po/zh_CN/glownote.po -o ~/.local/share/locale/zh_CN/LC_MESSAGES/glownote.mo`（或重新安装）并重启应用 |
 | 单元测试 | `src/gui/autotests/`、`src/widgets/autotests/` |
 | UML 类图 | `assets/uml/uml-diagram.png`（源：`assets/uml/uml-plan.puml`） |
 
