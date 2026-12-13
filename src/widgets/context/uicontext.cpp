@@ -92,7 +92,7 @@ void UIContext::initializeUIContext()
         m_applicationContext->renderingContext()->updateZoomFactor(1);
     });
     connect(m_applicationContext->renderingContext(), &RenderingContext::zoomFactorChanged, m_bottomLeftWidgets, &BottomLeftWidgets::zoomFactorChanged);
-    m_topLeftWidgets = new TopLeftWidgets(m_actionManager, m_applicationContext->parentWidget());
+    m_topLeftWidgets = new TopLeftWidgets(m_actionManager, this, m_applicationContext->parentWidget());
 
     m_propertyManager = new PropertyManager(m_actionManager, m_propertyBar);
     m_propertyBar->setPropertyManager(m_propertyManager);
@@ -116,15 +116,58 @@ void UIContext::initializeUIContext()
     m_propertyBar->updateProperties(m_toolBar->curTool());
 }
 
+namespace
+{
+// Self-contained light/dark application palettes (Breeze-like), independent
+// of whatever Plasma color scheme happens to be installed: the app only ever
+// offers the two modes, so it must not depend on the system theme.
+QPalette themePalette(const bool dark)
+{
+    QPalette pal;
+    const QColor window{dark ? QColor{0x23, 0x26, 0x29} : QColor{0xef, 0xf0, 0xf1}};
+    const QColor base{dark ? QColor{0x1f, 0x22, 0x25} : QColor{0xfc, 0xfc, 0xfc}};
+    const QColor text{dark ? QColor{0xfc, 0xfc, 0xfc} : QColor{0x23, 0x26, 0x29}};
+    const QColor mid{dark ? QColor{0x28, 0x2b, 0x2e} : QColor{0xb6, 0xb8, 0xb9}};
+    const QColor darkRole{dark ? QColor{0x1a, 0x1d, 0x1f} : QColor{0x71, 0x73, 0x74}};
+    const QColor shadow{dark ? QColor{0x19, 0x1b, 0x1d} : QColor{0x7f, 0x80, 0x81}};
+    const QColor light{dark ? QColor{0x2d, 0x31, 0x34} : QColor{0xff, 0xff, 0xff}};
+
+    const QColor highlight{0x3d, 0xae, 0xe9};
+    const QColor highlightedText{0xfc, 0xfc, 0xfc};
+    const QColor link{0x29, 0x80, 0xb9};
+    for (const auto group : {QPalette::Active, QPalette::Inactive, QPalette::Disabled}) {
+        pal.setColor(group, QPalette::Window, window);
+        pal.setColor(group, QPalette::WindowText, text);
+        pal.setColor(group, QPalette::Base, base);
+        pal.setColor(group, QPalette::Text, text);
+        pal.setColor(group, QPalette::Button, window);
+        pal.setColor(group, QPalette::ButtonText, text);
+        pal.setColor(group, QPalette::BrightText, text);
+        pal.setColor(group, QPalette::Highlight, highlight);
+        pal.setColor(group, QPalette::HighlightedText, highlightedText);
+        pal.setColor(group, QPalette::Link, link);
+        pal.setColor(group, QPalette::Light, light);
+        pal.setColor(group, QPalette::Midlight, light);
+        pal.setColor(group, QPalette::Mid, mid);
+        pal.setColor(group, QPalette::Dark, darkRole);
+        pal.setColor(group, QPalette::Shadow, shadow);
+    }
+    return pal;
+}
+} // namespace
+
 bool UIContext::isDarkTheme()
 {
-    const QColor bgColor = QGuiApplication::palette().color(QPalette::Window);
-    return bgColor.lightnessF() < 0.5;
+    // the app offers exactly two modes (menu / kcfg Appearance.ThemeMode);
+    // the system Plasma color scheme is deliberately not consulted
+    return GlowNoteGlobalConfig::themeMode() == GlowNoteGlobalConfig::EnumThemeMode::Dark;
 }
 
 void UIContext::slotThemeChanged()
 {
     const bool isDark = isDarkTheme();
+
+    qGuiApp->setPalette(themePalette(isDark));
 
     // Some theme combinations ship unreadable tooltip colors (e.g. white
     // text on a light background). Derive readable tooltip colors from the

@@ -64,6 +64,15 @@
       <max>100</max>
     </entry>
   </group>
+  <group name="Appearance">
+    <entry name="ThemeMode" type="Enum">
+      <choices>
+        <choice name="Light"/>
+        <choice name="Dark"/>
+      </choices>
+      <default>Light</default>
+    </entry>
+  </group>
   <group name="ReferenceBaseline">
     <entry name="BaselineColorLight" type="Color">
       <default>#000000</default>

@@ -4,21 +4,21 @@
 
 #include "topleftwidgets.hpp"
 #include "context/uicontext.hpp"
+#include "glownoteglobalconfig.h"
 #include "frame.hpp"
 #include "keybindings/actionmanager.hpp"
-#include <KActionMenu>
-#include <KColorSchemeManager>
-#include <KColorSchemeMenu>
 #include <KLocalizedString>
+#include <QAction>
+#include <QActionGroup>
 #include <QMenu>
 #include <QStyle>
 #include <QToolButton>
 
 using namespace Qt::StringLiterals;
-TopLeftWidgets::TopLeftWidgets(ActionManager *actionManager, QWidget *parent)
+TopLeftWidgets::TopLeftWidgets(ActionManager *actionManager, UIContext *uiContext, QWidget *parent)
     : QWidget{parent}
     , m_layout{new QHBoxLayout{this}}
-    , mColorSchemeMenu(KColorSchemeMenu::createMenu(KColorSchemeManager::instance(), this))
+    , m_uiContext{uiContext}
 {
     m_layout->setContentsMargins(0, 0, 0, 0);
 
@@ -39,23 +39,57 @@ TopLeftWidgets::TopLeftWidgets(ActionManager *actionManager, QWidget *parent)
     auto menu{new QMenu{this}};
     menuButton->setMenu(menu);
 
-    // Add more actions as required
-    connect(menu, &QMenu::aboutToShow, this, [menu, actionManager, this]() -> void {
-        menu->addAction(actionManager->action(KStandardActions::New));
-        menu->addAction(actionManager->action(KStandardAction::OpenRecent));
-        menu->addAction(actionManager->action(KStandardActions::Open));
-        menu->addAction(actionManager->action(KStandardActions::Save));
-        menu->addAction(actionManager->action(KStandardActions::SaveAs));
-        menu->addAction(actionManager->action(ActionManager::Action::ExportAsImage));
-        menu->addSeparator();
-        menu->addAction(actionManager->action(ActionManager::Action::Clear));
-        menu->addSeparator();
-        menu->addAction(mColorSchemeMenu);
-        menu->addAction(actionManager->action(KStandardActions::KeyBindings));
-        menu->addAction(actionManager->action(KStandardActions::Preferences));
-        menu->addSeparator();
-        menu->addAction(actionManager->action(KStandardActions::Quit));
+    // Add more actions as required (built once; the action pointers are stable)
+    menu->addAction(actionManager->action(KStandardActions::New));
+    menu->addAction(actionManager->action(KStandardAction::OpenRecent));
+    menu->addAction(actionManager->action(KStandardActions::Open));
+    menu->addAction(actionManager->action(KStandardActions::Save));
+    menu->addAction(actionManager->action(KStandardActions::SaveAs));
+    menu->addAction(actionManager->action(ActionManager::Action::ExportAsImage));
+    menu->addSeparator();
+    menu->addAction(actionManager->action(ActionManager::Action::Clear));
+    menu->addSeparator();
+
+    // two-mode theme entries: Light / Dark, wired to Appearance.ThemeMode.
+    // Deliberately direct checkable items instead of a submenu: submenu
+    // popups proved unreliable in this app's popup environment.
+    auto themeGroup{new QActionGroup{this}};
+    mLightAction = new QAction{i18n("Light Mode"), menu};
+    mLightAction->setCheckable(true);
+    mDarkAction = new QAction{i18n("Dark Mode"), menu};
+    mDarkAction->setCheckable(true);
+    themeGroup->addAction(mLightAction);
+    themeGroup->addAction(mDarkAction);
+    menu->addAction(mLightAction);
+    menu->addAction(mDarkAction);
+
+    const auto syncThemeChecks = [this]() {
+        const bool isDark{GlowNoteGlobalConfig::self()->themeMode() == GlowNoteGlobalConfig::EnumThemeMode::Dark};
+        mDarkAction->setChecked(isDark);
+        mLightAction->setChecked(!isDark);
+    };
+    // kcfg setters are silent (they never emit configChanged), so persist
+    // with save() and drive the whole theme refresh (app palette, canvas
+    // background, icons, property swatches) via UIContext::slotThemeChanged()
+    const auto applyThemeMode = [this, syncThemeChecks](int mode) {
+        GlowNoteGlobalConfig::self()->setThemeMode(mode);
+        GlowNoteGlobalConfig::self()->save();
+        syncThemeChecks();
+        m_uiContext->slotThemeChanged();
+    };
+    connect(mLightAction, &QAction::triggered, this, [applyThemeMode]() {
+        applyThemeMode(GlowNoteGlobalConfig::EnumThemeMode::Light);
     });
+    connect(mDarkAction, &QAction::triggered, this, [applyThemeMode]() {
+        applyThemeMode(GlowNoteGlobalConfig::EnumThemeMode::Dark);
+    });
+    connect(GlowNoteGlobalConfig::self(), &GlowNoteGlobalConfig::configChanged, this, syncThemeChecks);
+    syncThemeChecks();
+
+    menu->addAction(actionManager->action(KStandardActions::KeyBindings));
+    menu->addAction(actionManager->action(KStandardActions::Preferences));
+    menu->addSeparator();
+    menu->addAction(actionManager->action(KStandardActions::Quit));
 
     // separator
     auto vLine{new QFrame{menuFrame}};
