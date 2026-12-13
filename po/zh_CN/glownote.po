@@ -484,6 +484,11 @@ msgstr "浅色背景"
 msgid "Dark background color"
 msgstr "深色背景"
 
+#: widgets/dialog/general/canvascolorwidget.cpp:26
+#, kde-format
+msgid "HUD background opacity"
+msgstr "HUD背景透明度"
+
 #: widgets/dialog/general/defaultcolorswidget.cpp:12
 #, kde-format
 msgid "Color Palette"

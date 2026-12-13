@@ -7,6 +7,9 @@
 #include <QPainter>
 #include <QStyle>
 
+#include "canvas/canvas.hpp"
+#include "glownoteglobalconfig.h"
+
 using namespace Qt::Literals::StringLiterals;
 Frame::Frame(QWidget *parent)
     : QFrame(parent)
@@ -17,6 +20,12 @@ Frame::Frame(QWidget *parent)
 
     setAttribute(Qt::WA_Hover, true);
     setFocusPolicy(Qt::StrongFocus);
+
+    // Repaint when the HUD background opacity (or any other setting) changes
+    // so the translucent background updates immediately.
+    connect(GlowNoteGlobalConfig::self(), &GlowNoteGlobalConfig::configChanged, this, [this]() {
+        update();
+    });
 }
 
 void Frame::paintEvent([[maybe_unused]] QPaintEvent *event)
@@ -26,7 +35,10 @@ void Frame::paintEvent([[maybe_unused]] QPaintEvent *event)
 
     const QPalette pal = palette();
 
-    const QColor background = pal.color(QPalette::Window);
+    QColor background = pal.color(QPalette::Window);
+    // HUD background opacity (0-100 %) from the settings; the border stays
+    // fully opaque.
+    background.setAlphaF(background.alphaF() * static_cast<qreal>(GlowNoteGlobalConfig::hudBackgroundOpacity()) / 100.0);
     const bool isLightBackground = background.lightnessF() > 0.5;
     const QColor borderColor = isLightBackground ? pal.color(QPalette::Dark) : pal.color(QPalette::Light);
 
@@ -40,6 +52,18 @@ void Frame::paintEvent([[maybe_unused]] QPaintEvent *event)
 
     r.adjust(penWidth / 2.0, penWidth / 2.0, -penWidth / 2.0, -penWidth / 2.0);
 
+    // Reproduce the canvas content behind this widget so the translucent
+    // background blends against it even when the canvas itself did not
+    // repaint in this pass; without this base, repeated HUD repaints would
+    // compound the alpha and slowly turn the panel opaque again.
+    if (Canvas *canvas = canvasWidget()) {
+        const QPoint inCanvas{mapTo(canvas, QPoint{0, 0})};
+        const qreal scale{canvas->scale()};
+        const QRectF source{inCanvas.x() * scale, inCanvas.y() * scale,
+                            rect().width() * scale, rect().height() * scale};
+        p.drawPixmap(rect(), canvas->canvasPixmap(), source);
+    }
+
     // Background
     p.setPen(Qt::NoPen);
     p.setBrush(background);
@@ -51,6 +75,19 @@ void Frame::paintEvent([[maybe_unused]] QPaintEvent *event)
     p.setPen(pen);
     p.setBrush(Qt::NoBrush);
     p.drawRoundedRect(r, radius, radius);
+}
+
+Canvas *Frame::canvasWidget() const
+{
+    if (!m_canvas) {
+        for (QWidget *w{parentWidget()}; w; w = w->parentWidget()) {
+            m_canvas = w->findChild<Canvas *>();
+            if (m_canvas) {
+                break;
+            }
+        }
+    }
+    return m_canvas;
 }
 
 void Frame::changeEvent(QEvent *event)

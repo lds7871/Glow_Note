@@ -108,6 +108,7 @@ glownote/
 | 多页面管理 | `src/widgets/page/` |
 | 快捷键、菜单动作 | `src/widgets/keybindings/actionmanager.cpp` |
 | 属性栏（线宽/颜色等） | `src/widgets/components/propertybar.cpp` + `src/gui/properties/` |
+| HUD 面板背景（左上/正上/左侧/左下等所有悬浮面板） | 统一走 `src/widgets/components/frame.cpp` Frame::paintEvent：先 blit 身后 Canvas 内容作合成基底（避免 HUD 单独重绘时 alpha 叠加变实），再叠 `hudBackgroundOpacity()`（设置「画布设置-HUD背景透明度」，0~100，默认 75）alpha 的背景色；边框始终不透明；连接 `GlowNoteGlobalConfig::configChanged` 实时刷新 |
 | 属性栏折叠（面板下方独立的 `<` / `>` 小按钮） | `src/widgets/components/propertybar.cpp`：`PropertyBar` 是普通 `QWidget` 容器（内含 `Frame` 面板 `m_panel` + 下方按钮行）；`setCollapsed()` 用 `QVariantAnimation`（200ms / OutCubic）驱动 `m_collapseProgress`，`applyCollapseProgress()` 每帧设 `m_panel` 的 `maximumHeight` 并 `updateGeometry()`，`sizeHint()` 按进度插值（1.0 时只剩按钮尺寸）；箭头由 `PropertyBarToggleButton::paintEvent` 自绘粗折线（`QRectF{rect()}.center()` 保证精确居中），状态跨工具切换保持 |
 | 默认调色板 | `src/widgets/dialog/general/defaultcolorswidget.cpp` |
 | 拖放导入/复制粘贴 | `src/widgets/mime/` |

@@ -58,6 +58,11 @@
     <entry name="BackgroundColorDark" type="Color">
       <default>#121212</default>
     </entry>
+    <entry name="HudBackgroundOpacity" type="Int">
+      <default>50</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
   </group>
   <group name="ReferenceBaseline">
     <entry name="BaselineColorLight" type="Color">

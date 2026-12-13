@@ -6,6 +6,8 @@
 
 #include <QFrame>
 
+class Canvas;
+
 class Frame : public QFrame
 {
     Q_OBJECT
@@ -15,4 +17,10 @@ public:
 protected:
     void paintEvent(QPaintEvent *event) override;
     void changeEvent(QEvent *event) override;
+
+private:
+    // The canvas widget behind this HUD frame, used as the compositing base
+    // for the translucent background; cached after the first lookup.
+    [[nodiscard]] Canvas *canvasWidget() const;
+    mutable Canvas *m_canvas{nullptr};
 };
