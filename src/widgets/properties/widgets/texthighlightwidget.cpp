@@ -8,8 +8,27 @@
 #include <KLocalizedString>
 #include <QButtonGroup>
 #include <QHBoxLayout>
+#include <QIcon>
+#include <QPainter>
+#include <QPixmap>
 #include <QToolButton>
 using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+// red diagonal slash: makes the "no highlight" state self-explanatory on the
+// translucent HUD panel, where a transparent swatch is otherwise invisible
+QIcon noHighlightIcon()
+{
+    QPixmap pixmap{16, 16};
+    pixmap.fill(Qt::transparent);
+    QPainter painter{&pixmap};
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(QPen{QColor{190, 60, 60}, 2});
+    painter.drawLine(3, 13, 13, 3);
+    return QIcon{pixmap};
+}
+} // namespace
 
 TextHighlightWidget::TextHighlightWidget(QWidget *parent)
     : PropertyWidget{parent}
@@ -17,15 +36,23 @@ TextHighlightWidget::TextHighlightWidget(QWidget *parent)
     m_widget = new QWidget{parent};
     auto layout{new QHBoxLayout{m_widget}};
     layout->setContentsMargins({});
+    // keep the two swatches packed to the left like the other color rows
+    layout->setAlignment(Qt::AlignLeft);
+
+    // same footprint as the stroke-color swatches above (28x28)
+    constexpr int swatchExtent{28};
 
     m_noneButton = new QToolButton{m_widget};
     m_noneButton->setCheckable(true);
+    m_noneButton->setFixedSize(swatchExtent, swatchExtent);
     m_noneButton->setToolTip(i18n("No Highlight"));
-    m_noneButton->setStyleSheet(u"background-color: transparent;"_s);
+    m_noneButton->setIcon(noHighlightIcon());
+    m_noneButton->setStyleSheet(u"background-color: transparent; border: 1px solid rgba(0, 0, 0, 80);"_s);
 
     m_yellowButton = new QToolButton{m_widget};
     m_yellowButton->setCheckable(true);
-    m_yellowButton->setStyleSheet(u"background-color: #ffff00;"_s);
+    m_yellowButton->setFixedSize(swatchExtent, swatchExtent);
+    m_yellowButton->setStyleSheet(u"background-color: #ffff00; border: 1px solid rgba(0, 0, 0, 80);"_s);
 
     m_group = new QButtonGroup{m_widget};
     m_group->addButton(m_noneButton);

@@ -41,7 +41,9 @@
 #include "tools/selectiontool/selectiontool.hpp"
 #include "tools/texttool.hpp"
 #include <KLocalizedString>
+#include <QGuiApplication>
 #include <QMenu>
+#include <QPalette>
 
 UIContext::UIContext(ApplicationContext *context)
     : QObject{context}
@@ -123,6 +125,17 @@ bool UIContext::isDarkTheme()
 void UIContext::slotThemeChanged()
 {
     const bool isDark = isDarkTheme();
+
+    // Some theme combinations ship unreadable tooltip colors (e.g. white
+    // text on a light background). Derive readable tooltip colors from the
+    // theme's own base / window-text colors instead of trusting the palette.
+    {
+        QPalette pal{qGuiApp->palette()};
+        pal.setColor(QPalette::ToolTipBase, pal.color(QPalette::Base));
+        pal.setColor(QPalette::ToolTipText, pal.color(QPalette::WindowText));
+        qGuiApp->setPalette(pal);
+    }
+
     const auto bgColor = isDark ? GlowNoteGlobalConfig::backgroundColorDark() : GlowNoteGlobalConfig::backgroundColorLight();
     m_applicationContext->renderingContext()->setCanvasBackground(bgColor);
     Q_EMIT themeChanged(isDark);
