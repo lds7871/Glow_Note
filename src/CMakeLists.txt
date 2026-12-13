@@ -8,7 +8,6 @@ add_subdirectory(widgets)
 add_subdirectory(apps)
 add_subdirectory(icons)
 add_subdirectory(data)
-add_subdirectory(plugins)
 
 # Set bundle properties for macOS / iOS.
 if(APPLE)

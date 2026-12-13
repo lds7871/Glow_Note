@@ -174,23 +174,6 @@ msgstr "更改边角矩形类型"
 msgid "Change List Style"
 msgstr "更改列表样式"
 
-#: plugins/basicshapes/basicshapesplugin.cpp:31
-#, kde-format
-msgid "Basic Shapes"
-msgstr "基本形状"
-
-#: plugins/basicshapes/triangle/triangle.cpp:83
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Triangle"
-msgstr "三角形"
-
-#: plugins/basicshapes/xbox/xbox.cpp:71
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "X Box"
-msgstr "X 形框"
-
 #: widgets/command/alignitemcommand.cpp:140
 #, kde-format
 msgid "Align Items"

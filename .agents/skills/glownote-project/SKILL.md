@@ -15,7 +15,7 @@ description: GlowNote 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-m
 - **文件格式**：`.glownote` = JSON + ZSTD 压缩。
 - **关键机制**：QuadTree 空间索引（命中检测+按需重绘）、命令模式（撤销/重做）、ItemCache/CacheGrid 渲染缓存、Canvas 内容层+覆盖层双缓冲、每 Page 独立撤销栈。
 - **构建**：`cmake --preset release && cmake --build build-release`。本机依赖已全部就绪（Qt6/KF6/ECM/kdoctools/ktextaddons/libzstd）。
-- **插件扩展点**：`KPluginMetaData::findPlugins("glownotepluginforms")`，参考 `src/plugins/basicshapes/`（Triangle/XBox 示例，每种形状含 item + factory + serializer/deserializer 四件套）。
+- **插件扩展点**：`KPluginMetaData::findPlugins("glownotepluginforms")` + `src/gui/pluginform/`（PluginFormManager/PluginForm）。官方示例插件 Basic Shapes（Triangle/XBox）已在本地副本删除，故默认无插件、顶栏插件下拉按钮自动隐藏（`ToolButtonSelectPlugin` 在 `PluginFormManager::isEmpty()` 时 setVisible(false)）；开发新形状插件仍需每种形状 item + factory + serializer/deserializer 四件套。
 
 ## 目录结构
 
@@ -86,10 +86,8 @@ glownote/
     │   ├── debug/               调试对话框
     │   ├── resources/           光标/字体/图标 qrc 资源
     │   └── autotests/           widgets 层单元测试
-    └── plugins/                 ★ 插件目录
-        └── basicshapes/         官方示例插件 Basic Shapes：Triangle / XBox
-            └── （每种形状含 item + factory + serializer/deserializer 四件套）
 ```
+（注：原 `src/plugins/basicshapes/` 官方示例插件已删除，`src/CMakeLists.txt` 不再 add_subdirectory(plugins)）
 
 ## 快速定位
 
@@ -115,7 +113,7 @@ glownote/
 | 默认调色板 | `src/widgets/dialog/general/defaultcolorswidget.cpp` |
 | 拖放导入/复制粘贴 | `src/widgets/mime/` |
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
-| 开发形状插件 | 参考 `src/gui/pluginform/` 与示例 `src/plugins/basicshapes/` |
+| 开发形状插件 | 参考 `src/gui/pluginform/`（PluginFormManager/PluginForm 接口；官方示例插件 Basic Shapes 已删除，新插件按 item + factory + serializer/deserializer 四件套编写，放到插件搜索路径如 `bin/glownotepluginforms/`） |
 | 设置项 | `src/config/glownoteglobalconfig.kcfg` + `src/widgets/dialog/` |
 | 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄；基准线上每 `Common::referenceCoordinateStep`（500，定义于 `src/gui/common/constants.hpp`）世界像素画一个坐标刻度+数字标签（竖线标 y 在刻度右侧、横线标 x 居中在刻度下方且空间不足时翻到线上方，从 500 起，原点 0 不标）；坐标轴与刻度始终完全不透明，仅数字平时 90% 透明（10% 不透明度）、鼠标悬停其上时**即时**切为完全不透明（无动画）；设置「常规-基准线-刻度数字始终显示」（kcfg `BaselineLabelsAlwaysOpaque`，默认关）打开后数字始终不透明；鼠标位置经 `Controller::mouseMoved` → `RenderingContext::setMouseViewPos` 跟踪、`leave` 时清除，悬停状态存于 `RenderingContext::setBaselineLabelsHovered` |
 | 文本拖框排版交互 | `src/widgets/tools/texttool.cpp`（overlay 拖框预览 + `setWrapWidth`） |
