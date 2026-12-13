@@ -32,8 +32,12 @@ inline constexpr qreal selectionHandleSize{10.0};
 // edges of the canvas, which is anchored at the world origin and extends only
 // towards the right and downwards. When a line sits on a viewport edge it is
 // drawn the configured margin inside it (see the ReferenceBaseline group of
-// glownoteglobalconfig.kcfg for color and edge offset).
+// glownoteglobalconfig.kcfg for color and edge offset). Each line also carries
+// coordinate ticks and labels every referenceCoordinateStep world px, so the
+// user can read off positions while drawing.
 inline constexpr int referenceBaselineWidth{2}; // in px
+inline constexpr int referenceCoordinateStep{500}; // world px between coordinate labels
+inline constexpr qreal referenceCoordinateTickHalf{4.0}; // half tick length in px (screen)
 
 inline constexpr QSize fontStyleIconSize{25, 25};
 inline constexpr int minFontSize{1};

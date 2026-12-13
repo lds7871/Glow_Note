@@ -114,7 +114,7 @@ glownote/
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
 | 开发形状插件 | 参考 `src/gui/pluginform/` 与示例 `src/plugins/basicshapes/` |
 | 设置项 | `src/config/glownoteglobalconfig.kcfg` + `src/widgets/dialog/` |
-| 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄 |
+| 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄；基准线上每 `Common::referenceCoordinateStep`（500，定义于 `src/gui/common/constants.hpp`）世界像素画一个坐标刻度+数字标签（竖线标 y、横线标 x，从 500 起，原点 0 不标；横线标签空间不足时翻到线下方）；坐标轴与刻度始终完全不透明，仅数字平时 90% 透明（10% 不透明度）、鼠标悬停其上时完全不透明，由 `RenderingContext` 的 QVariantAnimation（180ms/OutCubic）平滑过渡，鼠标位置经 `Controller::mouseMoved` → `setMouseViewPos` 跟踪、`leave` 时清除 |
 | 文本拖框排版交互 | `src/widgets/tools/texttool.cpp`（overlay 拖框预览 + `setWrapWidth`） |
 | 滚轮平滑滚动缓动 | `src/widgets/context/spatialcontext.cpp` `smoothScrollBy`（目标累加 + 指数缓动，直接 setOffsetPos 即取消） |
 | 图标/光标资源 | `src/widgets/resources/`、`src/icons/` |

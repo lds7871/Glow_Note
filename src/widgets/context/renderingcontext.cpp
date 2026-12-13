@@ -4,6 +4,7 @@
 
 #include "renderingcontext.hpp"
 
+#include <QEasingCurve>
 #include <QPoint>
 #include <QScreen>
 
@@ -30,6 +31,17 @@ RenderingContext::RenderingContext(ApplicationContext *context)
     canvasResized();
 
     connect(m_canvas, &Canvas::resizeEventCalled, this, &RenderingContext::canvasResized);
+
+    // Smooth fade of the reference-baseline coordinate labels from 90%
+    // transparent (idle) to fully opaque while the mouse hovers over them.
+    // Every animation frame marks the canvas for a re-render so the fade is
+    // actually painted.
+    m_baselineLabelHoverAnim.setDuration(180);
+    m_baselineLabelHoverAnim.setEasingCurve(QEasingCurve::OutCubic);
+    connect(&m_baselineLabelHoverAnim, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        m_baselineLabelHoverProgress = value.toReal();
+        markForRender();
+    });
     connect(&m_frameTimer, &QTimer::timeout, m_canvas, [&]() {
         if (m_needsReRender) {
             Common::renderCanvas(m_applicationContext);
@@ -195,6 +207,39 @@ void RenderingContext::reset()
     setZoomFactor(1.0);
     cacheGrid().markAllDirty();
     itemCache().clear();
+}
+
+void RenderingContext::setMouseViewPos(const QPointF &pos)
+{
+    m_mouseViewPos = pos;
+}
+
+void RenderingContext::clearMouseViewPos()
+{
+    m_mouseViewPos = {-1, -1};
+    setBaselineLabelsHovered(false);
+}
+
+QPointF RenderingContext::mouseViewPos() const
+{
+    return m_mouseViewPos;
+}
+
+void RenderingContext::setBaselineLabelsHovered(bool hovered)
+{
+    if (m_baselineLabelsHovered == hovered) {
+        return;
+    }
+
+    m_baselineLabelsHovered = hovered;
+    m_baselineLabelHoverAnim.setStartValue(m_baselineLabelHoverProgress);
+    m_baselineLabelHoverAnim.setEndValue(hovered ? 1.0 : 0.0);
+    m_baselineLabelHoverAnim.start();
+}
+
+qreal RenderingContext::baselineLabelHoverProgress() const
+{
+    return m_baselineLabelHoverProgress;
 }
 
 #include "moc_renderingcontext.cpp"

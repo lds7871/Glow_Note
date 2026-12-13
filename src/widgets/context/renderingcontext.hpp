@@ -4,8 +4,10 @@
 
 #pragma once
 
+#include <QPointF>
 #include <QRect>
 #include <QTimer>
+#include <QVariantAnimation>
 
 class Canvas;
 class ApplicationContext;
@@ -40,6 +42,17 @@ public:
     void setCanvasBackground(const QColor &color);
     void reset();
 
+    // Reference-baseline coordinate label hover effect: the mouse position in
+    // view (canvas pixmap) coordinates, plus a smoothed 0..1 progress that
+    // fades the labels between 90% transparent (idle) and fully opaque
+    // (hovered).
+    void setMouseViewPos(const QPointF &pos);
+    void clearMouseViewPos();
+    [[nodiscard]] QPointF mouseViewPos() const; // x < 0 when outside the canvas
+
+    void setBaselineLabelsHovered(bool hovered);
+    [[nodiscard]] qreal baselineLabelHoverProgress() const;
+
 Q_SIGNALS:
     void zoomFactorChanged(qreal newZoomFactor);
     void canvasRendered();
@@ -58,4 +71,9 @@ private:
     std::unique_ptr<CacheGrid> m_cacheGrid{nullptr};
     std::unique_ptr<ItemCache> m_itemCache{nullptr};
     ApplicationContext *const m_applicationContext;
+
+    QPointF m_mouseViewPos{-1, -1}; // invalid (-1, -1) while outside the canvas
+    QVariantAnimation m_baselineLabelHoverAnim;
+    qreal m_baselineLabelHoverProgress{0.0};
+    bool m_baselineLabelsHovered{false};
 };

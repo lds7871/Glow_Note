@@ -140,6 +140,11 @@ void Controller::mouseMoved(QMouseEvent *event)
     contextEvent->setButton(event->button());
     contextEvent->setModifiers(event->modifiers());
 
+    // Track the mouse in view coordinates so the reference-baseline
+    // coordinate labels can react to hover (fade to full opacity).
+    m_context->renderingContext()->setMouseViewPos(QPointF{event->pos()} * canvas->scale());
+    m_context->renderingContext()->markForRender();
+
     if (m_movingWithMiddleClick) {
         toolBar->tool(Tool::Type::Move).mouseMoved(m_context);
         return;
@@ -297,6 +302,9 @@ void Controller::leave([[maybe_unused]] QEvent *event)
     }
 
     auto toolBar{m_context->uiContext()->toolBar()};
+
+    // The mouse left the canvas: fade the coordinate labels back to idle.
+    m_context->renderingContext()->clearMouseViewPos();
 
     toolBar->curTool().leave(m_context);
 }

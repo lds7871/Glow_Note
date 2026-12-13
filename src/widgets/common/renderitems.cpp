@@ -4,10 +4,13 @@
 
 #include "renderitems.hpp"
 
+#include <QFont>
 #include <QPen>
 #include <QPointF>
 #include <QRectF>
 #include <QSize>
+#include <QString>
+#include <QVector>
 #include <cmath>
 #include <utility>
 
@@ -126,7 +129,13 @@ void Common::renderCanvas(ApplicationContext *context)
     // at or outside the viewport edges; when they sit exactly on an edge they
     // are drawn the configured margin inside it. Color and margin come from
     // the settings (ReferenceBaseline group); the color follows the theme,
-    // just like the canvas background color.
+    // just like the canvas background color. Each line also carries reference
+    // coordinate ticks and labels every Common::referenceCoordinateStep world
+    // px (500 by default), so positions can be read off the lines directly.
+    // The lines and ticks are always drawn fully opaque; only the coordinate
+    // numbers idle at 90% transparency (10% opacity) and fade to fully opaque
+    // while the mouse hovers over them (smoothed by an animation in the
+    // rendering context), so they stay unobtrusive until needed.
     {
         const QPointF originInView{transformer.worldToView(QPointF{0, 0})};
         const QSize viewSize{canvas->dimensions()};
@@ -135,20 +144,122 @@ void Common::renderCanvas(ApplicationContext *context)
         const qreal edgeOffset{static_cast<qreal>(GlowNoteGlobalConfig::baselineEdgeOffset())};
         const QColor baselineColor{UIContext::isDarkTheme() ? GlowNoteGlobalConfig::baselineColorDark()
                                                             : GlowNoteGlobalConfig::baselineColorLight()};
+        constexpr int step{Common::referenceCoordinateStep};
+        constexpr qreal tickHalf{Common::referenceCoordinateTickHalf};
+        constexpr qreal labelBoxWidth{60};
+        constexpr qreal labelBoxHeight{16};
+
+        const qreal x{originInView.x()};
+        const qreal y{originInView.y()};
+        const bool verticalVisible{x >= 0 && x <= viewWidth};
+        const bool horizontalVisible{y >= 0 && y <= viewHeight};
+        const qreal drawX{qMax(x, edgeOffset)};
+        const qreal drawY{qMax(y, edgeOffset)};
+
+        // Collect the label data first (pure geometry, no painter needed) so
+        // it can be hit-tested against the mouse position before painting.
+        struct CoordinateLabel {
+            QRectF rect;  // text box
+            QPointF tick; // tick center on the baseline
+            int value;    // world coordinate value
+        };
+        QVector<CoordinateLabel> verticalLabels;
+        QVector<CoordinateLabel> horizontalLabels;
+
+        // Vertical baseline at world x = 0: label world y coordinates. Start
+        // at the first multiple of step at or below the top viewport edge, but
+        // at least one step past the origin.
+        if (verticalVisible) {
+            const qreal topWorldY{transformer.viewToWorld(QPointF{0, 0}).y()};
+            for (int k{std::max(1, static_cast<int>(std::ceil(topWorldY / step)))}; ; ++k) {
+                const QPointF p{transformer.worldToView(QPointF{0, static_cast<qreal>(k * step)})};
+                if (p.y() > viewHeight) {
+                    break;
+                }
+                verticalLabels.append(CoordinateLabel{
+                    QRectF{drawX + tickHalf + 4, qMax(p.y() - labelBoxHeight / 2, 0.0),
+                           labelBoxWidth, labelBoxHeight},
+                    QPointF{drawX, p.y()},
+                    k * step});
+            }
+        }
+
+        // Horizontal baseline at world y = 0: label world x coordinates, same
+        // stepping as above. The labels prefer to sit above the line; when the
+        // line is too close to the top edge for that, they flip below it so
+        // they are never clipped away.
+        if (horizontalVisible) {
+            const qreal leftWorldX{transformer.viewToWorld(QPointF{0, 0}).x()};
+            const qreal above{drawY - tickHalf - 2 - labelBoxHeight};
+            const qreal labelY{above >= 0 ? above : drawY + tickHalf + 2};
+            for (int k{std::max(1, static_cast<int>(std::ceil(leftWorldX / step)))}; ; ++k) {
+                const QPointF p{transformer.worldToView(QPointF{static_cast<qreal>(k * step), 0})};
+                if (p.x() > viewWidth) {
+                    break;
+                }
+                horizontalLabels.append(CoordinateLabel{
+                    QRectF{p.x() + 4, labelY, labelBoxWidth, labelBoxHeight},
+                    QPointF{p.x(), drawY},
+                    k * step});
+            }
+        }
+
+        // Hover detection: the mouse counts as hovering when it is over one of
+        // the label boxes (with a little padding).
+        const QPointF mousePos{rendering.mouseViewPos()};
+        bool hovered{false};
+        if (mousePos.x() >= 0 && mousePos.y() >= 0) {
+            const QRectF padded{mousePos, QSize{8, 8}};
+            const auto hits{[&](const QVector<CoordinateLabel> &labels) {
+                for (const auto &label : std::as_const(labels)) {
+                    if (label.rect.adjusted(-4, -4, 4, 4).intersects(padded)) {
+                        return true;
+                    }
+                }
+                return false;
+            }};
+            hovered = hits(verticalLabels) || hits(horizontalLabels);
+        }
+        rendering.setBaselineLabelsHovered(hovered);
+
+        // The numbers idle at 90% transparent (10% opacity); hovered: fully
+        // opaque. The progress value is animated smoothly by the rendering
+        // context. Lines and ticks always use the full baseline color.
+        QColor labelColor{baselineColor};
+        labelColor.setAlphaF(0.1 + 0.9 * rendering.baselineLabelHoverProgress());
 
         canvas->paintCanvas([&](QPainter &painter) {
-            painter.setPen(QPen{baselineColor, Common::referenceBaselineWidth});
+            const QPen baselinePen{baselineColor, Common::referenceBaselineWidth};
+            painter.setPen(baselinePen);
 
-            const qreal x{originInView.x()};
-            if (x >= 0 && x <= viewWidth) {
-                const qreal drawX{qMax(x, edgeOffset)};
+            QFont labelFont{painter.font()};
+            labelFont.setPixelSize(11);
+            painter.setFont(labelFont);
+
+            const QPen labelPen{labelColor, 1}; // pen width is irrelevant for text
+
+            if (verticalVisible) {
                 painter.drawLine(QPointF{drawX, 0}, QPointF{drawX, viewHeight});
+                for (const auto &label : std::as_const(verticalLabels)) {
+                    painter.setPen(baselinePen);
+                    painter.drawLine(QPointF{drawX - tickHalf, label.tick.y()},
+                                     QPointF{drawX + tickHalf, label.tick.y()});
+                    painter.setPen(labelPen);
+                    painter.drawText(label.rect, Qt::AlignLeft | Qt::AlignVCenter,
+                                     QString::number(label.value));
+                }
             }
 
-            const qreal y{originInView.y()};
-            if (y >= 0 && y <= viewHeight) {
-                const qreal drawY{qMax(y, edgeOffset)};
+            if (horizontalVisible) {
                 painter.drawLine(QPointF{0, drawY}, QPointF{viewWidth, drawY});
+                for (const auto &label : std::as_const(horizontalLabels)) {
+                    painter.setPen(baselinePen);
+                    painter.drawLine(QPointF{label.tick.x(), drawY - tickHalf},
+                                     QPointF{label.tick.x(), drawY + tickHalf});
+                    painter.setPen(labelPen);
+                    painter.drawText(label.rect, Qt::AlignLeft | Qt::AlignVCenter,
+                                     QString::number(label.value));
+                }
             }
         });
     }
