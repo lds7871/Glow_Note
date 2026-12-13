@@ -57,6 +57,7 @@ FontFamilyWidget::FontFamilyWidget(QWidget *parent)
             m_fontComboBox->setCurrentFont(QFont(GlowNoteGlobalConfig::self()->fontFamily()));
         }
     });
+    m_fontComboBox->view()->installEventFilter(this);
     m_fontComboBox->installEventFilter(this);
 }
 
@@ -70,6 +71,19 @@ bool FontFamilyWidget::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == m_fontComboBox && event->type() == QEvent::Show) {
         m_fontComboBox->view()->window()->setFixedWidth(popupWidth);
+    }
+    // stretch the popup list down to the bottom of the app window instead of
+    // a short fixed-height list with a scrollbar; the view is shown together
+    // with the popup, so resize the popup window once it becomes visible
+    if (watched == m_fontComboBox->view() && event->type() == QEvent::Show) {
+        const QWidget *const window{m_fontComboBox->window()};
+        const int windowBottom{window->mapToGlobal(QPoint{0, window->height()}).y()};
+        // stop 20px above the window bottom instead of touching it
+        const int height{windowBottom - 20 - m_fontComboBox->view()->window()->geometry().top()};
+        if (height > 0 && m_fontComboBox->view()->minimumHeight() != height) {
+            m_fontComboBox->view()->setMinimumHeight(height);
+            m_fontComboBox->view()->window()->adjustSize();
+        }
     }
     return PropertyWidget::eventFilter(watched, event);
 }
