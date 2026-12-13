@@ -26,7 +26,7 @@ glownote/
 ├── config-glownote.h.in            版本宏头文件模板
 ├── sanitizers.supp              ASAN/LSAN 泄漏抑制文件
 ├── Doxyfile                     Doxygen 文档配置
-├── .dsh/skills/glownote-project/   本 skill（项目级架构知识库）
+├── .agents/skills/glownote-project/   本 skill（项目级架构知识库）
 ├── assets/
 │   ├── screenshot.png           应用截图
 │   └── uml/                     UML 类图（puml 源 + png）
@@ -55,6 +55,7 @@ glownote/
     │   ├── serializer/          ★ JSON 序列化/反序列化（每种形状一套）+ PNG/SVG 导出
     │   ├── pluginform/          ★ 插件接口 PluginForm + KPluginMetaData 发现与管理
     │   ├── customelements/      用户自定义元素（保存复用）
+    │   ├── common/constants.hpp 全局常量（基准线宽度、坐标步长、缩放限制等）
     │   └── common/utils/        ZSTD 压缩、数学、手绘工具函数
     ├── widgets/                 ★ 库 libglownotewidgets：运行时与 UI 层
     │   ├── window/              ★ MainWindow 主窗口 + BoardLayout 布局
@@ -66,6 +67,7 @@ glownote/
     │   │   └── coordinatetransformer.* 世界坐标 ↔ 屏幕坐标
     │   ├── controller/          ★ Controller：事件分发中枢（鼠标/键盘/触控笔/滚轮/拖放）
     │   ├── canvas/              Canvas 部件（内容层 + 覆盖层双缓冲）
+    │   ├── common/              画布叠加渲染（renderitems：横线/参考基准线/坐标标签）
     │   ├── tools/               ★ 13 种绘图工具（继承 Tool 接口）
     │   │   └── selectiontool/   选择工具（状态机：移动/缩放/旋转）
     │   ├── item/itemcache/      逐图元渲染缓存（CacheGrid 瓦片）
@@ -133,4 +135,4 @@ glownote/
 3. **变动记录**：由操作者主动提及时记录。按 agent-daily-log 规范将本次改动记入当天日志（`/home/lds7871/桌面/Agent日志/年_月_日_日志.md`）。
 4. **git**：非操作者主动要求，不主动更新git状态，git由操作者手动维护。
 
-本 skill 位于 `<项目根>/.dsh/skills/glownote-project/SKILL.md`（项目级 skill，Agent 在本项目工作时自动发现）。
+本 skill 位于 `<项目根>/.agents/skills/glownote-project/SKILL.md`（项目级 skill，Agent 在本项目工作时自动发现）。

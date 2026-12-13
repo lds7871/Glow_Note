@@ -54,7 +54,7 @@ Qt 事件 → Canvas 转发 → Controller 分发 → 当前 Tool 处理
 
 类图（PlantUML 生成）见 [assets/uml/uml-diagram.png](assets/uml/uml-diagram.png)，源文件 [uml-plan.puml](assets/uml/uml-plan.puml)。⚠️ 该类图早于多页面等特性，个别类与当前代码有出入，以代码为准。
 
-> 📁 完整的**目录结构**与**快速定位**表已移入项目级 skill [`.dsh/skills/glownote-project/SKILL.md`](.dsh/skills/glownote-project/SKILL.md)：Agent 在本项目工作时会自动发现并加载它，并随代码改动同步维护。
+> 📁 完整的**目录结构**与**快速定位**表已移入项目级 skill [`.agents/skills/glownote-project/SKILL.md`](.agents/skills/glownote-project/SKILL.md)：Agent 在本项目工作时会自动发现并加载它，并随代码改动同步维护。
 
 ## 编译
 
