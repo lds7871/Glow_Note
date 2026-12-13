@@ -49,7 +49,8 @@ TextTool::TextTool(ApplicationContext *context)
                     Property::Type::FontStyle,
                     Property::Type::FontFamily,
                     Property::Type::TextAlignment,
-                    Property::Type::ListStyle};
+                    Property::Type::ListStyle,
+                    Property::Type::TextHighlight};
 }
 
 void TextTool::mousePressed(ApplicationContext *context)
@@ -256,6 +257,7 @@ void TextTool::finishDragBox(ApplicationContext *context)
     m_curItem->setProperty(Property::Type::FontFamily, uiContext->propertyManager()->value(Property::Type::FontFamily));
     m_curItem->setProperty(Property::Type::TextAlignment, uiContext->propertyManager()->value(Property::Type::TextAlignment));
     m_curItem->setProperty(Property::Type::ListStyle, uiContext->propertyManager()->value(Property::Type::ListStyle));
+    m_curItem->setProperty(Property::Type::TextHighlight, uiContext->propertyManager()->value(Property::Type::TextHighlight));
 
     // The dragged width becomes the maximum text width; the box height then
     // grows with the content as the user types.

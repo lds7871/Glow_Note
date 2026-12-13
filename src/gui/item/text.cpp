@@ -31,6 +31,7 @@ TextItem::TextItem()
     m_properties[Property::Type::FontFamily] = Property{QStringLiteral("Fuzzy Bubbles"), Property::Type::FontFamily};
     m_properties[Property::Type::TextAlignment] = Property{u"AlignLeft"_s, Property::Type::TextAlignment};
     m_properties[Property::Type::ListStyle] = Property{u"None"_s, Property::Type::ListStyle};
+    m_properties[Property::Type::TextHighlight] = Property{QColor{0, 0, 0, 0}, Property::Type::TextHighlight};
 
     m_document.setDefaultFont(getFont());
 
@@ -83,12 +84,44 @@ void TextItem::draw(QPainter &painter, const QPointF &offset)
 
     QAbstractTextDocumentLayout::PaintContext ctx;
     if (m_mode == Mode::Edit && m_cursor.hasSelection()) {
-        // draw selection
-        QAbstractTextDocumentLayout::Selection selection;
-        selection.cursor = m_cursor;
-        selection.format.setBackground(Common::selectionBackgroundColor);
-        selection.format.setFontUnderline(false);
-        ctx.selections.append(std::move(selection));
+        // Draw the selection split into runs sharing the same baked highlight
+        // background: a solid selection color would mask the highlight of the
+        // selected text, making it impossible to tell what is highlighted.
+        // Highlighted runs keep their own color, plain runs get the classic
+        // selection color.
+        const int selStart{qMin(m_cursor.selectionStart(), m_cursor.selectionEnd())};
+        const int selEnd{qMax(m_cursor.selectionStart(), m_cursor.selectionEnd())};
+
+        QTextCursor cursor{&m_document};
+        // QTextCursor::charFormat() reports the character LEFT of the cursor,
+        // so peek at the character at `position` by placing the cursor just
+        // after it; reading at the cursor position itself would pick up the
+        // preceding character (bug: first selected char lost its run color)
+        const auto backgroundAt = [&cursor](int position) {
+            cursor.setPosition(position + 1);
+            const QBrush brush{cursor.charFormat().background()};
+            return brush.style() == Qt::NoBrush ? QColor() : brush.color();
+        };
+
+        int pos{selStart};
+        while (pos < selEnd) {
+            const int runStart{pos};
+            const QColor runBackground{backgroundAt(pos)};
+            ++pos;
+            while (pos < selEnd && backgroundAt(pos) == runBackground) {
+                ++pos;
+            }
+
+            QTextCursor runCursor{&m_document};
+            runCursor.setPosition(runStart);
+            runCursor.setPosition(pos, QTextCursor::KeepAnchor);
+
+            QAbstractTextDocumentLayout::Selection selection;
+            selection.cursor = runCursor;
+            selection.format.setBackground(runBackground.isValid() ? runBackground : Common::selectionBackgroundColor);
+            selection.format.setFontUnderline(false);
+            ctx.selections.append(std::move(selection));
+        }
     }
 
     if (m_mode == Mode::Edit) {
@@ -612,6 +645,25 @@ void TextItem::setProperty(const Property::Type propertyType, Property newObj)
         }
         cursor.mergeBlockCharFormat(cursor.charFormat());
         break;
+    }
+    case Property::Type::TextHighlight: {
+        const QColor highlight{newObj.value<QColor>()};
+        Item::setProperty(propertyType, std::move(newObj));
+        // bake the color into the selected text range so the highlight
+        // survives leaving the text box (it lives in the document, which is
+        // serialized as HTML); transparent color clears the background
+        QTextCharFormat fmt;
+        if (highlight.isValid() && highlight.alpha() > 0) {
+            fmt.setBackground(highlight);
+        } else {
+            fmt.setBackground(QBrush());
+        }
+        if (m_cursor.hasSelection()) {
+            m_cursor.beginEditBlock();
+            m_cursor.mergeCharFormat(fmt);
+            m_cursor.endEditBlock();
+        }
+        return;
     }
     default:
         Item::setProperty(propertyType, std::move(newObj));

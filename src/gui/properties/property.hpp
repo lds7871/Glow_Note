@@ -36,6 +36,7 @@ public:
         ZOrder,
         CornerRectangleType,
         ListStyle,
+        TextHighlight,
     };
 
     enum FontStyle : int8_t {
@@ -88,6 +89,8 @@ public:
             return 18;
         case Type::Null:
             return 19;
+        case Type::TextHighlight:
+            return 20;
         }
 
         return 0;

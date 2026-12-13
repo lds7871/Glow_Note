@@ -175,7 +175,13 @@ void SelectionContext::updatePropertyOfSelectedItems(const Property &property)
 
     const auto propertyType{property.type()};
     for (const auto &item : items) {
-        if (item->hasProperty(propertyType) && item->needsPropertyUpdate(property)) {
+        // TextHighlight is an apply-to-selection action, not a state change:
+        // every click must bake into the current selection even when the
+        // stored color is unchanged (the selection itself may be new)
+        const bool applies{propertyType == Property::Type::TextHighlight
+                               ? item->hasProperty(propertyType)
+                               : item->hasProperty(propertyType) && item->needsPropertyUpdate(property)};
+        if (applies) {
             shouldUpdateProperty = true;
             break;
         }

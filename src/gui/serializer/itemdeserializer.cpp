@@ -69,7 +69,7 @@ Property ItemDeserializer::createProperty(const QJsonObject &obj)
     const Property::Type type{Property::convertStringToEnum(value(obj, u"type"_s).toString())};
     QVariant val{value(obj, u"value"_s).toVariant()};
 
-    if (type == Property::Type::StrokeColor || type == Property::Type::BackgroundColor) {
+    if (type == Property::Type::StrokeColor || type == Property::Type::BackgroundColor || type == Property::Type::TextHighlight) {
         val = QColor(val.toString());
     } else if (type == Property::Type::StrokeWidth || type == Property::Type::Opacity || type == Property::Type::FontSize || type == Property::Type::EraserSize
                || type == Property::Type::ZOrder) {

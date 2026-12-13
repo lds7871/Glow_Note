@@ -58,6 +58,8 @@ Property::Type Property::convertStringToEnum(const QString &str)
         return Property::Type::CornerRectangleType;
     } else if (str == u"ListStyle") {
         return Property::Type::ListStyle;
+    } else if (str == u"TextHighlight") {
+        return Property::Type::TextHighlight;
     } else {
         qCWarning(GLOWNOTE_GUI_LOG) << "Property::Type is not defined for: " << str;
     }
@@ -104,6 +106,8 @@ QString Property::convertEnumToString(Property::Type type)
         return u"CornerRectangleType"_s;
     case Property::Type::ListStyle:
         return u"ListStyle"_s;
+    case Property::Type::TextHighlight:
+        return u"TextHighlight"_s;
     case Property::Type::Null:
         qCWarning(GLOWNOTE_GUI_LOG) << "Don't save null property ";
     }
@@ -150,6 +154,8 @@ QString Property::information(Type type)
         return i18n("Change Corner Rectangle Type");
     case Property::Type::ListStyle:
         return i18n("Change List Style");
+    case Property::Type::TextHighlight:
+        return i18n("Change Text Highlight");
     case Property::Type::Null:
         qCWarning(GLOWNOTE_GUI_LOG) << "Don't save null property ";
     }

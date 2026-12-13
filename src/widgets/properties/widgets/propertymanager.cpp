@@ -23,6 +23,7 @@
 #include "startarrowtypewidget.hpp"
 #include "strokecolorwidget.hpp"
 #include "strokewidthwidget.hpp"
+#include "texthighlightwidget.hpp"
 
 PropertyManager::PropertyManager(ActionManager *actionManager, QWidget *parent)
     : QObject{parent}
@@ -44,6 +45,7 @@ PropertyManager::PropertyManager(ActionManager *actionManager, QWidget *parent)
     m_widgets[Property::Type::EndArrowType] = new EndArrowTypeWidget(parent);
     m_widgets[Property::Type::TextAlignment] = new TextAlignmentWidget(parent);
     m_widgets[Property::Type::ListStyle] = new ListStyleWidget(parent);
+    m_widgets[Property::Type::TextHighlight] = new TextHighlightWidget(parent);
     m_widgets[Property::Type::CornerRectangleType] = new CornerRectangleTypeWidget(parent);
 
     for (auto i = m_widgets.cbegin(), end = m_widgets.cend(); i != end; ++i) {
