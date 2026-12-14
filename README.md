@@ -16,7 +16,8 @@ GlowNote 是一款以**简洁**与**高性能**为设计目标的轻量级无限
 6. 多页面、撤销/重做、自动保存
 7. 滚轮上下滚动采用平滑缓动移动
 8. 左侧属性浮动栏**下方**带一个独立的小折叠按钮（粗箭头）：点击 `<` 收起面板，按钮变为 `>`，点击 `>` 再展开，展开/收起带 200ms 缓动动画；收起状态在切换工具时保持
-9. 以及更多！
+9. 数据同步：设置中可启用同步、填写同步服务器地址并测试链接；启用且链接测试通过后，**每次保存文件都会自动上传**到服务器；也可在设置页浏览、下载服务器上已同步的文件（同步服务见 `synchronization_service/`，基于 .NET 10）
+10. 以及更多！
 
 ## 技术栈
 
@@ -53,6 +54,14 @@ Qt 事件 → Canvas 转发 → Controller 分发 → 当前 Tool 处理
 ```
 
 类图（PlantUML 生成）见 [assets/uml/uml-diagram.png](assets/uml/uml-diagram.png)，源文件 [uml-plan.puml](assets/uml/uml-plan.puml)。⚠️ 该类图早于多页面等特性，个别类与当前代码有出入，以代码为准。
+
+### 数据同步
+
+- **客户端**：`src/widgets/sync/syncmanager.*`（同步逻辑单例）+ `src/widgets/dialog/sync/`（设置页「数据同步」）。
+  同步条件：设置中「是否启用」已勾选 **且** 「测试链接」通过；满足后每次保存（含自动保存）都会把文件自动上传到服务器，
+  上传失败会清除验证状态、需重新测试。设置页下方可浏览服务器已同步的文件并下载。
+- **服务端**：[synchronization_service/](synchronization_service/)，基于 **.NET 10**（ASP.NET Core 最小 Web API），
+  所有同步数据默认保存在服务器项目文件夹内的 `synced_data/` 目录中。详见 [synchronization_service/README.md](synchronization_service/README.md)。
 
 > 📁 完整的**目录结构**与**快速定位**表已移入项目级 skill [`.agents/skills/glownote-project/SKILL.md`](.agents/skills/glownote-project/SKILL.md)：Agent 在本项目工作时会自动发现并加载它，并随代码改动同步维护。
 

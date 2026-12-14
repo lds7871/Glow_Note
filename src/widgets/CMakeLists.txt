@@ -242,6 +242,14 @@ target_sources(
         dialog/input/freehandsettingswidget.cpp
         dialog/input/selectionsettingswidget.hpp
         dialog/input/selectionsettingswidget.cpp
+        dialog/sync/configuresyncwidget.hpp
+        dialog/sync/configuresyncwidget.cpp
+        dialog/sync/syncconnectionwidget.hpp
+        dialog/sync/syncconnectionwidget.cpp
+        dialog/sync/syncfileswidget.hpp
+        dialog/sync/syncfileswidget.cpp
+        sync/syncmanager.hpp
+        sync/syncmanager.cpp
         iconmanager/iconmanager.hpp
         iconmanager/iconmanager.cpp
         mime/glownotemimehandler.cpp
@@ -321,6 +329,7 @@ target_link_libraries(
         libglownotegui
     PRIVATE
         Qt::Widgets
+        Qt::Network
         KF6::WidgetsAddons
         KF6::ConfigWidgets
         KF6::XmlGui

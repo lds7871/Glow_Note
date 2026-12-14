@@ -1301,3 +1301,138 @@ msgstr "隐藏属性栏"
 msgctxt "@info:tooltip"
 msgid "Show properties panel"
 msgstr "显示属性栏"
+
+#: widgets/dialog/configuresettingsdialog.cpp
+#, kde-format
+msgid "Data Sync"
+msgstr "数据同步"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Server Connection"
+msgstr "服务器连接"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Enable data synchronization"
+msgstr "是否启用"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Server URL"
+msgstr "链接服务器"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Test Connection"
+msgstr "测试链接"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Testing connection..."
+msgstr "正在测试连接…"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Connection successful. Files will be synchronized automatically on save."
+msgstr "连接成功，保存时将自动同步"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Connection failed: %1"
+msgstr "连接失败：%1"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Data synchronization is not enabled"
+msgstr "数据同步未启用"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Connection not verified. Please test the connection first."
+msgstr "连接未验证，请先点击「测试链接」"
+
+#: widgets/dialog/sync/syncconnectionwidget.cpp
+#, kde-format
+msgid "Connected. Files will be synchronized automatically on save."
+msgstr "连接正常，保存时将自动同步"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Synced Files"
+msgstr "已同步文件"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "File name"
+msgstr "文件名"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Size"
+msgstr "大小"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Modified"
+msgstr "修改时间"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Refresh"
+msgstr "刷新"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Download"
+msgstr "下载"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "No server URL configured"
+msgstr "未配置服务器地址"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Loading file list..."
+msgstr "正在获取文件列表…"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Failed to load file list: %1"
+msgstr "获取文件列表失败：%1"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "No synced files on the server yet"
+msgstr "服务器上暂无已同步文件"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Server files: %1"
+msgstr "服务器文件：%1 个"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Downloading %1 ..."
+msgstr "正在下载 %1 ……"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Download File"
+msgstr "下载文件"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Download failed: %1"
+msgstr "下载失败：%1"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Download failed: cannot write %1"
+msgstr "下载失败：无法写入 %1"
+
+#: widgets/dialog/sync/syncfileswidget.cpp
+#, kde-format
+msgid "Download complete: %1"
+msgstr "下载完成：%1"

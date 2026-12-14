@@ -163,4 +163,12 @@
       <max>1.0</max>
     </entry>
   </group>
+  <group name="Sync">
+    <entry name="SyncEnabled" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="SyncServerUrl" type="String">
+      <default>http://localhost:5000</default>
+    </entry>
+  </group>
 </kcfg>

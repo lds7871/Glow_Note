@@ -60,6 +60,7 @@
 #include "serializer/pngserializer.hpp"
 #include "serializer/serializerutils.hpp"
 #include "serializer/svgserializer.hpp"
+#include "sync/syncmanager.hpp"
 #include "tools/selectiontool/selectiontool.hpp"
 
 using namespace Qt::StringLiterals;
@@ -584,6 +585,8 @@ void ActionManager::saveAsNewFile()
     job->setSaveAsInfo(info);
     connect(job, &SaveAsJob::saveFileDone, this, [fileName](const QJsonObject &obj) {
         SerializerUtils::saveInFile(obj, fileName);
+        // 数据同步：满足同步条件（已启用且链接测试通过）时自动上传已保存文件
+        SyncManager::self()->notifyFileSaved(fileName);
     });
     job->start();
 }
@@ -628,6 +631,8 @@ void ActionManager::saveCurrentFile()
     job->setSaveAsInfo(info);
     connect(job, &SaveAsJob::saveFileDone, this, [fileName](const QJsonObject &obj) {
         SerializerUtils::saveInFile(obj, fileName);
+        // 数据同步：满足同步条件（已启用且链接测试通过）时自动上传已保存文件
+        SyncManager::self()->notifyFileSaved(fileName);
     });
 
     job->start();

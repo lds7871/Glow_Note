@@ -10,6 +10,7 @@
 #include "jobs/saveasjob.hpp"
 #include "page/pagemanager.hpp"
 #include "serializer/serializerutils.hpp"
+#include "sync/syncmanager.hpp"
 #include <QTimer>
 
 AutoSaveJob::AutoSaveJob(ApplicationContext *context, QObject *parent)
@@ -42,6 +43,9 @@ void AutoSaveJob::saveFile()
     connect(saveAsJob, &SaveAsJob::saveFileDone, this, [fileName, this](const QJsonObject &obj) {
         SerializerUtils::saveInFile(obj, fileName);
         qCDebug(GLOWNOTE_AUTOSAVE_LOG) << "Autosave file done: " << fileName;
+
+        // 数据同步：满足同步条件（已启用且链接测试通过）时自动上传已保存文件
+        SyncManager::self()->notifyFileSaved(fileName);
 
         // Restart timer
         start();

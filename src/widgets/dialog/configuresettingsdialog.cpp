@@ -8,6 +8,7 @@
 #include "general/configuregeneralwidget.hpp"
 #include "input/configureinputwidget.hpp"
 #include "misc/configuremiscwidget.hpp"
+#include "sync/configuresyncwidget.hpp"
 #include <KConfigGroup>
 #include <KLocalizedString>
 #include <KSharedConfig>
@@ -24,6 +25,7 @@ ConfigureSettingsDialog::ConfigureSettingsDialog(QWidget *parent)
     : KPageDialog(parent)
     , mConfigureGeneralWidget(new ConfigureGeneralWidget(this))
     , mConfigureInputWidget(new ConfigureInputWidget(this))
+    , mConfigureSyncWidget(new ConfigureSyncWidget(this))
 #if WITH_DBUS
     , mConfigureMiscWidget(new ConfigureMiscWidget(this))
 #endif
@@ -41,6 +43,10 @@ ConfigureSettingsDialog::ConfigureSettingsDialog(QWidget *parent)
     mConfigureInputWidgetPage->setIcon(QIcon::fromTheme(u"dialog-input-devices-symbolic"_s));
     addPage(mConfigureInputWidgetPage);
 
+    const QString syncPageName = i18n("Data Sync");
+    mConfigureSyncWidgetPage = new KPageWidgetItem(mConfigureSyncWidget, syncPageName);
+    mConfigureSyncWidgetPage->setIcon(QIcon::fromTheme(u"folder-sync-symbolic"_s));
+    addPage(mConfigureSyncWidgetPage);
 
 
 #if WITH_DBUS
@@ -82,6 +88,7 @@ void ConfigureSettingsDialog::slotAccepted()
 {
     mConfigureGeneralWidget->save();
     mConfigureInputWidget->save();
+    mConfigureSyncWidget->save();
 #if WITH_DBUS
     mConfigureMiscWidget->save();
 #endif
@@ -91,6 +98,7 @@ void ConfigureSettingsDialog::load()
 {
     mConfigureGeneralWidget->load();
     mConfigureInputWidget->load();
+    mConfigureSyncWidget->load();
 #if WITH_DBUS
     mConfigureMiscWidget->load();
 #endif
@@ -100,6 +108,7 @@ void ConfigureSettingsDialog::slotRestoreDefaults()
 {
     mConfigureGeneralWidget->restoreToDefaults();
     mConfigureInputWidget->restoreToDefaults();
+    mConfigureSyncWidget->restoreToDefaults();
 #if WITH_DBUS
     mConfigureMiscWidget->restoreToDefaults();
 #endif

@@ -10,6 +10,7 @@
 class ConfigureGeneralWidget;
 class ConfigureMiscWidget;
 class ConfigureInputWidget;
+class ConfigureSyncWidget;
 
 class LIBGLOWNOTEWIDGETS_TESTS_EXPORT ConfigureSettingsDialog : public KPageDialog
 {
@@ -28,6 +29,8 @@ private:
     ConfigureInputWidget *const mConfigureInputWidget;
     KPageWidgetItem *mConfigureInputWidgetPage = nullptr;
     KPageWidgetItem *mConfigureGeneralWidgetPage = nullptr;
+    ConfigureSyncWidget *const mConfigureSyncWidget;
+    KPageWidgetItem *mConfigureSyncWidgetPage = nullptr;
 #if WITH_DBUS
     ConfigureMiscWidget *const mConfigureMiscWidget;
     KPageWidgetItem *mConfigureMiscWidgetPage = nullptr;

@@ -9,6 +9,7 @@ description: GlowNote 项目（KDE 无限白板，/home/lds7871/CodeSave/drawy-m
 
 - **GlowNote** 是 KDE 官方轻量级无限白板/头脑风暴工具（GPL-3.0-or-later），版本 1.0.43。
 - **技术栈**：C++23 + Qt6 Widgets（≥6.10）+ KF6（≥6.19：KConfig/KXmlGui/KI18n/IconThemes 等）+ CMake（≥3.27）+ ECM；压缩库 libzstd。本地二次开发已移除：UserFeedback 遥测、Sonnet 拼写检查、KCrash 崩溃报告（完全本地化）。
+- **数据同步服务**（本地新增）：`synchronization_service/`，**.NET 10**（ASP.NET Core 最小 Web API）独立项目，与 C++ 主程序解耦；同步数据默认保存在该项目文件夹内的 `synced_data/`。
 - **本地副本**：`/home/lds7871/CodeSave/drawy-master`（上游源码压缩包副本，无 `.git`；已清理云端 CI 配置与上游 pre-commit 配置；文档已中文化，法律文本 LICENSES/ 保留英文）。
 - **核心功能**：压感手绘（Bezier 平滑）、无限画布、图片/文本/基础形状（矩形/椭圆/直线/箭头/菱形）、PNG/SVG 导出、多页面、撤销/重做、自动保存、插件系统、拖放与剪贴板。
 - **三层库结构**：`libglownotegui`（src/gui，纯数据模型）→ `libglownotewidgets`（src/widgets，运行时+UI）→ `glownote` 可执行（src/apps）。依赖单向，模型层可独立测试。
@@ -33,6 +34,10 @@ glownote/
 ├── doc/                         KDE 手册（docbook，已中文化）
 ├── LICENSES/                    REUSE 合规许可证文本（法律文本，保留英文原文）
 ├── po/                          中文翻译（仅 zh_CN；英文为源语言，其余 28 种已精简删除）
+├── synchronization_service/     ★ .NET 10 数据同步服务（服务器端，独立项目）
+│   ├── SyncService.csproj       net10.0 Web 项目；构建时把项目文件夹路径写入程序集元数据
+│   ├── Program.cs               最小 Web API：/api/status、/api/files、/api/files/upload、/api/files/download
+│   └── synced_data/             同步数据存储目录（服务启动时自动创建；所有同步数据保存在此）
 └── src/
     ├── apps/                    可执行目标
     │   ├── main.cpp             ★ 程序入口：图标主题/命令行解析/MainWindow
@@ -80,8 +85,12 @@ glownote/
     │   ├── keybindings/         ActionManager（动作+快捷键）/ KeybindManager
     │   ├── components/          ToolBar / PropertyBar / TopWidgets 等 UI 组件
     │   ├── customelementswidget/ 自定义元素列表 UI
-    │   ├── dialog/              设置对话框（通用/输入/其他）
-    │   │   └── general/         常规设置页部件（自动保存/画布颜色/参考基准线/横线/调色板）
+    │   ├── dialog/              设置对话框（通用/输入/数据同步/其他）
+    │   │   ├── general/         常规设置页部件（自动保存/画布颜色/参考基准线/横线/调色板）
+    │   │   ├── input/           输入设置页部件（手绘/选择）
+    │   │   ├── misc/            其他设置页部件（电源管理）
+    │   │   └── sync/            ★ 数据同步设置页部件（服务器连接：启用/链接测试；已同步文件：列表/下载）
+    │   ├── sync/                ★ SyncManager：数据同步单例（连接测试门控、保存时自动上传、文件列表/下载）
     │   ├── dbus/                ManagePowerManagement（全屏时抑制锁屏）
     │   ├── debug/               调试对话框
     │   ├── resources/           光标/字体/图标 qrc 资源
@@ -114,7 +123,10 @@ glownote/
 | 拖放导入/复制粘贴 | `src/widgets/mime/` |
 | 变换句柄（移动/缩放/旋转） | `src/widgets/transformhandler/` |
 | 开发形状插件 | 参考 `src/gui/pluginform/`（PluginFormManager/PluginForm 接口；官方示例插件 Basic Shapes 已删除，新插件按 item + factory + serializer/deserializer 四件套编写，放到插件搜索路径如 `bin/glownotepluginforms/`） |
-| 设置项 | `src/config/glownoteglobalconfig.kcfg` + `src/widgets/dialog/` |
+| 设置项 | `src/config/glownoteglobalconfig.kcfg` + `src/widgets/dialog/`（注意：kcfg 生成的方法名直接取 entry 名，如 Sync 组 `SyncEnabled` entry → `syncEnabled()`，**不会**自动加组名前缀） |
+| 数据同步（设置页 UI） | `src/widgets/dialog/sync/`：`configuresyncwidget`（页）+ `syncconnectionwidget`（是否启用/链接服务器/测试链接）+ `syncfileswidget`（已同步文件列表/下载） |
+| 数据同步（逻辑） | `src/widgets/sync/syncmanager.*`：单例；同步条件=Sync/SyncEnabled 已启用且链接测试通过；保存钩子在 `actionmanager.cpp`（saveCurrentFile/saveAsNewFile）与 `jobs/autosavejob.cpp`，启动时已启用则后台静默测试（`window.cpp`）；上传失败会清除验证状态 |
+| 同步服务器（.NET 10） | `synchronization_service/`：`dotnet build -c Release && dotnet run`；接口见其 README；数据存项目文件夹内 `synced_data/`（可用环境变量 GLOWNOTE_SYNC_DATA_DIR 覆盖） |
 | 主题模式（主菜单直接两项浅色/深色） | kcfg `Appearance.ThemeMode` 枚举（`EnumThemeMode::Light/Dark`，默认 Light）；两个互斥可勾选项**直接挂在主菜单**（`src/widgets/components/topleftwidgets.cpp`，**已替换掉 KColorSchemeMenu 的全方案列表**；子菜单 popup 在本应用的弹出环境里打不开，故不用子菜单，主菜单 also 改为构造时一次性构建）；`UIContext::isDarkTheme()` 改读该配置（不再看系统 Plasma 主题），`slotThemeChanged()` 用内置 `themePalette()`（Breeze 系浅色/深色，Active/Inactive/Disabled 三组；注意 Qt6.10 只有 `setColor(group, role, color)` 重载）应用应用级调色板 + 派生 tooltip 色 + 选画布浅/深背景色（与设置里 Light/Dark 背景色对应）。**坑**：kcfg 生成的 setter 只给成员赋值、从不 emit `configChanged`（信号声明了但无人发射，frame.cpp/uicontext 里的 configChanged 连接对写配置无效）；切换后必须 `save()` 持久化 + 手动调 `UIContext::slotThemeChanged()`（TopLeftWidgets 持 UIContext 指针直接驱动）；生成的枚举是 class 包嵌套 enum（`EnumThemeMode::type`），setter 实参是 int |
 | 画布叠加渲染层级（参考基准线/书写横线） | `src/widgets/common/renderitems.cpp` renderCanvas：画布背景 → 横线 → 内容瓦片 → 基准线 → 选择句柄；基准线上每 `Common::referenceCoordinateStep`（500，定义于 `src/gui/common/constants.hpp`）世界像素画一个坐标刻度+数字标签（竖线标 y 在刻度右侧、横线标 x 居中在刻度下方且空间不足时翻到线上方，从 500 起，原点 0 不标）；坐标轴与刻度始终完全不透明，仅数字平时 90% 透明（10% 不透明度）、鼠标悬停其上时**即时**切为完全不透明（无动画）；设置「常规-基准线-刻度数字始终显示」（kcfg `BaselineLabelsAlwaysOpaque`，默认关）打开后数字始终不透明；鼠标位置经 `Controller::mouseMoved` → `RenderingContext::setMouseViewPos` 跟踪、`leave` 时清除，悬停状态存于 `RenderingContext::setBaselineLabelsHovered` |
 | 文本拖框排版交互 | `src/widgets/tools/texttool.cpp`（overlay 拖框预览 + `setWrapWidth`） |

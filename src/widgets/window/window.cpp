@@ -37,6 +37,7 @@
 #include "jobs/restoreautosavejob.hpp"
 #include "keybindings/actionmanager.hpp"
 #include "keybindings/keybindmanager.hpp"
+#include "sync/syncmanager.hpp"
 
 #if WITH_DBUS
 #include "dbus/managepowermanagement.hpp"
@@ -101,6 +102,11 @@ MainWindow::MainWindow(
 
     AutoSaveJobUtil::createAutoSaveStandardPath();
     m_autoSaveJob->start();
+
+    // 数据同步：已启用时后台静默测试一次链接，通过后方可在保存时自动同步
+    if (GlowNoteGlobalConfig::self()->syncEnabled()) {
+        SyncManager::self()->requestConnectionTest();
+    }
 
     auto actionCollection{mApplicationContext->uiContext()->keybindManager()->actionCollection()};
     QAction *fullScreenAction = KStandardAction::fullScreen(nullptr, nullptr, this, actionCollection);

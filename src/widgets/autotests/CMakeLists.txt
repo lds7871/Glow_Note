@@ -85,3 +85,4 @@ set_tests_properties(
 add_glownote_unittest(cornerrectangletypewidgettest.cpp)
 add_glownote_unittest(customelementswidgettest.cpp)
 add_glownote_unittest(customelementslistviewtest.cpp)
+add_glownote_unittest(syncwidgettest.cpp)

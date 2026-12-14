@@ -123,3 +123,11 @@ glownote-kde.kdev4
 
 #for reuse on CI
 ci-utilities/
+
+# .NET synchronization service (synchronization_service)
+# 构建产物（dotnet build 输出）
+synchronization_service/bin/
+synchronization_service/obj/
+# 运行时同步数据目录：用占位文件 .gitkeep 保留目录本身入库，其余内容一律忽略
+synchronization_service/synced_data/*
+!synchronization_service/synced_data/.gitkeep

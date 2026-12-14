@@ -1,0 +1,6 @@
+# 占位文件：确保 synchronized_service/synced_data 目录在仓库中保留。
+# 目录内其余内容（同步数据）均被 .gitignore 忽略，不会入库。
+#
+# SPDX-FileCopyrightText: 2026 The GlowNote Project contributors
+#
+# SPDX-License-Identifier: GPL-3.0-or-later

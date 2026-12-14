@@ -39,7 +39,7 @@ kde_enable_exceptions()
 ecm_set_disabled_deprecation_versions(QT 6.12.0  KF 6.30.0)
 
 # Find Qt6
-find_package(Qt6 ${QT_REQUIRED_VERSION} REQUIRED COMPONENTS Widgets)
+find_package(Qt6 ${QT_REQUIRED_VERSION} REQUIRED COMPONENTS Widgets Network)
 if(BUILD_TESTING)
     find_package(Qt6 ${QT_REQUIRED_VERSION} REQUIRED COMPONENTS Test)
     add_definitions(-DBUILD_TESTING)
