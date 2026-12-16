@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
 {
     KIconTheme::initTheme();
     QApplication a{argc, argv};
-    a.setDesktopFileName(u"org.kde.glownote"_s);
+    a.setDesktopFileName(u"glownote"_s);
     a.setWindowIcon(QIcon(u":/glownote/glownote.svg"_s));
 
     KStyleManager::initStyle();

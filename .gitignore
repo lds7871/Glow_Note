@@ -131,3 +131,6 @@ synchronization_service/obj/
 # 运行时同步数据目录：用占位文件 .gitkeep 保留目录本身入库，其余内容一律忽略
 synchronization_service/synced_data/*
 !synchronization_service/synced_data/.gitkeep
+
+# Agent 技能/知识库目录：本地资料，不入库
+.agents/

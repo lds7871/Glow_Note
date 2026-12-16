@@ -2,7 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-id: org.kde.glownote
+id: glownote
+# 注：org.kde.Platform / org.kde.Sdk 是 KDE 发布的第三方运行时引用（构建所需），并非本应用标识
 runtime: org.kde.Platform
 runtime-version: '6.10'
 sdk: org.kde.Sdk

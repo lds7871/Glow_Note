@@ -59,6 +59,6 @@ Comment[zh_CN]=您便捷、无限的头脑风暴工具
 Comment[zh_TW]=好用的無限畫布腦力激盪工具
 Exec=glownote %f
 Icon=glownote
-Categories=Qt;KDE;Graphics
+Categories=Qt;Graphics
 X-DocPath=glownote/index.html
 MimeType=application/x-glownote

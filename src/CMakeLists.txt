@@ -25,7 +25,7 @@ if(APPLE)
             MACOSX_BUNDLE_BUNDLE_VERSION
                 "${PROJECT_VERSION}"
             MACOSX_BUNDLE_GUI_IDENTIFIER
-                "org.kde.glownote"
+                "glownote"
             MACOSX_BUNDLE_COPYRIGHT
                 "2025-2026 The GlowNote Developers"
     )

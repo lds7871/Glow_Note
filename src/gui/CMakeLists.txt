@@ -151,11 +151,11 @@ target_sources(
 )
 
 ecm_qt_declare_logging_category(libglownotegui HEADER glownote_gui_debug.h IDENTIFIER GLOWNOTE_GUI_LOG
-    CATEGORY_NAME org.kde.glownote_gui DESCRIPTION "glownote (libglownotegui)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_gui DESCRIPTION "glownote (libglownotegui)" EXPORT GLOWNOTE
 )
 
 ecm_qt_declare_logging_category(libglownotegui HEADER glownote_gui_intercept_item_debug.h IDENTIFIER GLOWNOTE_GUI_INTERCEPT_ITEM_LOG
-    CATEGORY_NAME org.kde.glownote_intercept_item_gui DESCRIPTION "glownote (libglownotegui intercept item)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_intercept_item_gui DESCRIPTION "glownote (libglownotegui intercept item)" EXPORT GLOWNOTE
 )
 
 # precompiled headers support

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component type="desktop-application">
-  <id>org.kde.glownote</id>
+  <id>glownote</id>
   <name>GlowNote</name>
   <name xml:lang="ar">السبورة</name>
   <name xml:lang="ca">GlowNote</name>
@@ -56,10 +56,6 @@
   <summary xml:lang="ug">قولايلىق، چەكسىز تەسەۋۋۇر قورالى</summary>
   <summary xml:lang="uk">Ваша зручна, нескінченна програма для мозкових штурмів</summary>
   <summary xml:lang="zh-TW">好用的無限畫布腦力激盪工具</summary>
-  <developer id="org.kde">
-    <name translate="no">KDE</name>
-    <url>https://kde.org</url>
-  </developer>
   <metadata_license>CC-BY-4.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <description>
@@ -88,15 +84,10 @@
     <p xml:lang="zh-CN">GlowNote可以让你在一个无限的白板上创建想法、图表和视觉笔记，并有一个顺畅和响应性的画布。 您可以在压力敏感的平板电脑支持下绘图，添加文本，插入图像， 并使用基本形状，例如长方形、椭圆、箭头和线条来清楚地组织您的内容。 您可以在需要时选择自己的色板并将工作导出为图像文件。 建立GlowNote是为了保持轻量和快速，从而很容易在不受干扰的情况下收集想法和自由工作。</p>
     <p xml:lang="zh-TW">GlowNote 讓您在無限白板上自由建立想法、流程圖、視覺筆記等等。GlowNote 支援繪圖板與繪圖筆壓力，並提供多種元件，像是文字、影像，以及矩形、橢圓與圓形、箭頭、直線等等基礎形狀，幫助您整理您的內容。您可以選擇使用自己喜歡的配色方案，並在需要的時候隨時匯出成影像檔。GlowNote 設計維持輕量且快速，幫助您專注在記錄想法上面而不被效能問題分心。</p>
   </description>
-  <url type="homepage">https://invent.kde.org/graphics/glownote</url>
-  <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?product=glownote</url>
-  <url type="vcs-browser">https://invent.kde.org/graphics/glownote</url>
-  <url type="contribute">https://community.kde.org/Get_Involved/</url>
   <categories>
     <category>Graphics</category>
     <category>Education</category>
     <category>Qt</category>
-    <category>KDE</category>
   </categories>
   <supports>
     <control>pointing</control>
@@ -104,13 +95,12 @@
     <control>tablet</control>
     <control>touch</control>
   </supports>
-  <project_group>KDE</project_group>
   <content_rating type="oars-1.0"/>
   <provides>
     <binary>glownote</binary>
     <mediatype>application/x-glownote</mediatype>
   </provides>
-  <launchable type="desktop-id">org.kde.glownote.desktop</launchable>
+  <launchable type="desktop-id">glownote.desktop</launchable>
   <branding>
     <color type="primary" scheme_preference="light">#21C8FB</color>
     <color type="primary" scheme_preference="dark">#197CF1</color>
@@ -151,7 +141,6 @@
       <caption xml:lang="tr">Sonsuz beyaz tahta üzerinde diyagramlar, notlar ve fikirler oluşturun.</caption>
       <caption xml:lang="uk">Створення діаграм, нотаток та записів ідей на нескінченному полотні.</caption>
       <caption xml:lang="zh-TW">在無限白板上建立流程圖、筆記與想法。</caption>
-      <image type="source">https://cdn.kde.org/screenshots/glownote/glownote.png</image>
     </screenshot>
     <screenshot environment="plasma">
       <caption>Adjust colors, stroke styles, and tools with ease.</caption>
@@ -177,7 +166,6 @@
       <caption xml:lang="tr">Renkleri, çizgi stillerini ve araçları kolayca ayarlayın.</caption>
       <caption xml:lang="uk">Просте коригування кольорів, стилів ліній та інструментів.</caption>
       <caption xml:lang="zh-TW">輕易調整色彩、筆畫風格、工具。</caption>
-      <image type="source">https://cdn.kde.org/screenshots/glownote/glownote-2.png</image>
     </screenshot>
     <screenshot environment="plasma:dark">
       <caption>Stay focused with a dark mode workspace.</caption>
@@ -203,7 +191,6 @@
       <caption xml:lang="tr">Koyu kipli çalışma alanı ile dikkatinizi dağıtmayın.</caption>
       <caption xml:lang="uk">Фокусування на вмісті у темному режимі робочого простору.</caption>
       <caption xml:lang="zh-TW">用深色模式工作空間幫助維持專心。</caption>
-      <image type="source">https://cdn.kde.org/screenshots/glownote/glownote-dark.png</image>
     </screenshot>
     <screenshot environment="plasma:dark">
       <caption>Work smoothly with fast and responsive tools.</caption>
@@ -229,7 +216,6 @@
       <caption xml:lang="tr">Hızlı ve duyarlı araçlarla sorunsuz çalışın.</caption>
       <caption xml:lang="uk">Зручна робота за допомогою швидких і точних інструментів.</caption>
       <caption xml:lang="zh-TW">多種高效率且高效能的工具幫助您順暢工作。</caption>
-      <image type="source">https://cdn.kde.org/screenshots/glownote/glownote-dark-2.png</image>
     </screenshot>
   </screenshots>
   <releases>

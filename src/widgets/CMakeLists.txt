@@ -345,27 +345,27 @@ endif()
 # kconfig_add_kcfg_files(libglownotewidgets settings/glownoteglobalconfig.kcfgc)
 
 ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_debug.h IDENTIFIER GLOWNOTE_LOG
-    CATEGORY_NAME org.kde.glownote DESCRIPTION "glownote" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote DESCRIPTION "glownote" EXPORT GLOWNOTE
 )
 
 ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_command_debug.h IDENTIFIER GLOWNOTE_COMMAND_LOG
-    CATEGORY_NAME org.kde.glownote_command DESCRIPTION "glownote (command)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_command DESCRIPTION "glownote (command)" EXPORT GLOWNOTE
 )
 
 ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_autosave_debug.h IDENTIFIER GLOWNOTE_AUTOSAVE_LOG
-    CATEGORY_NAME org.kde.glownote_autosave DESCRIPTION "glownote (autosave job)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_autosave DESCRIPTION "glownote (autosave job)" EXPORT GLOWNOTE
 )
 
 ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_powermanager_debug.h IDENTIFIER GLOWNOTE_POWERMANAGER_LOG
-    CATEGORY_NAME org.kde.glownote_powermanager DESCRIPTION "glownote (powermanager)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_powermanager DESCRIPTION "glownote (powermanager)" EXPORT GLOWNOTE
 )
 
 ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_resize_debug.h IDENTIFIER GLOWNOTE_RESIZE_LOG
-    CATEGORY_NAME org.kde.glownote_resize DESCRIPTION "glownote (resize)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_resize DESCRIPTION "glownote (resize)" EXPORT GLOWNOTE
 )
 
 ecm_qt_declare_logging_category(libglownotewidgets HEADER glownote_page_debug.h IDENTIFIER GLOWNOTE_PAGE_LOG
-    CATEGORY_NAME org.kde.glownote_page DESCRIPTION "glownote (page)" EXPORT GLOWNOTE
+    CATEGORY_NAME glownote_page DESCRIPTION "glownote (page)" EXPORT GLOWNOTE
 )
 
 # install(FILES settings/glownoteglobalconfig.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
