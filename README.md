@@ -8,7 +8,7 @@
 
 GlowNote 是一款继承了[Drawy](https://apps.kde.org/zh-cn/drawy/)的**简洁**与**高性能**的笔记软件，使用体验类似于微软 OneNote——既能像白板一样自由书写绘制，也能像笔记软件一样组织图文内容。
 
-> 微软白板在2026年10月停止支持，用户甚至连打开的权利都没有。作为微软白板（Microsoft Whiteboard）和 OneNote 的用户来说，这两个软件不仅不好用，其中一个甚至已经不让用了...此时[Drawy](https://apps.kde.org/zh-cn/drawy/)如同天神降临一般指引着我未来的路，在简单体验[Drawy](https://apps.kde.org/zh-cn/drawy/)后发现对触控和笔控以外的不错，遂进行修改与二次开发。
+> 微软白板在2026年10月停止支持，用户甚至连打开的权利都没有。作为微软白板（Microsoft Whiteboard）和 OneNote 的用户来说，这两个软件不仅不好用，其中一个甚至已经不让用了...此时[Drawy](https://apps.kde.org/zh-cn/drawy/)如同天神降临一般指引着我，在简单体验[Drawy](https://apps.kde.org/zh-cn/drawy/)后发现对触控和笔控意外的不错，遂进行修改与二次开发。
 
 | 功能 | 说明 |
 | --- | --- |
