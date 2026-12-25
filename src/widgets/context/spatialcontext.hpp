@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
+#include "libglownotewidgets_private_export.h"
 #include <QList>
 #include <QObject>
 #include <QPointF>
@@ -13,7 +14,7 @@ class CommandHistory;
 class Page;
 class QTimer;
 
-class SpatialContext : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT SpatialContext : public QObject
 {
     Q_OBJECT
 public:

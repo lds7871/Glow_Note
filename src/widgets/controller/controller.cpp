@@ -4,8 +4,12 @@
 
 #include "controller.hpp"
 
+#include <QApplication>
 #include <QDateTime>
+#include <QLineF>
+#include <QPainter>
 #include <QPointingDevice>
+#include <QTouchEvent>
 #include <QWheelEvent>
 
 #include "canvas/canvas.hpp"
@@ -34,10 +38,14 @@ Controller::Controller(ApplicationContext *context, QObject *parent)
 {
     connect(m_zoomTimer, &QTimer::timeout, this, &Controller::renderZoom);
     connect(qApp, &QGuiApplication::applicationStateChanged, this, &Controller::applicationStateChanged);
+    // Watch all events to observe raw touch events and suppress the
+    // touch-emulated mouse events while a two-finger gesture is running.
+    qApp->installEventFilter(this);
 }
 
 Controller::~Controller()
 {
+    qApp->removeEventFilter(this);
     qCDebug(GLOWNOTE_LOG) << "Object deleted: Controller";
 }
 
@@ -526,6 +534,11 @@ void Controller::zoomAt(const QPoint &pos, const int delta)
 
 void Controller::wheel(QWheelEvent *event)
 {
+    if (m_twoFingerGesture) {
+        // A two-finger touch gesture is driving the viewport right now.
+        return;
+    }
+
     const QPointF &offsetPos{m_context->spatialContext()->offsetPos()};
     auto canvas{m_context->renderingContext()->canvas()};
     auto contextEvent{m_context->uiContext()->appEvent()};
@@ -572,6 +585,12 @@ void Controller::wheel(QWheelEvent *event)
 
 void Controller::nativeGesture(QNativeGestureEvent *event)
 {
+    // Remember that the platform is emitting native gestures: the two-finger
+    // touch handler suppresses itself for a short while afterwards so the same
+    // physical pinch is not applied twice (pan/zoom from touch points on top
+    // of the native gesture zoom).
+    m_lastNativeGestureTime = QDateTime::currentMSecsSinceEpoch();
+
     if (event->gestureType() != Qt::ZoomNativeGesture) {
         return;
     }
@@ -590,6 +609,223 @@ void Controller::nativeGesture(QNativeGestureEvent *event)
             m_pinchAccumulator += pinchThreshold;
         }
     }
+}
+
+bool Controller::eventFilter(QObject *watched, QEvent *event)
+{
+    // Note: this filter is installed on qApp, so it observes every event of
+    // the application; `watched` is the event's receiver (a window widget for
+    // touch input), not qApp. Attribution to the canvas is decided per touch
+    // point below (widgetAt), so events aimed at other windows are ignored.
+    switch (event->type()) {
+    case QEvent::TouchBegin:
+    case QEvent::TouchUpdate:
+    case QEvent::TouchEnd:
+    case QEvent::TouchCancel:
+        if (handleTouchEvent(static_cast<QTouchEvent *>(event))) {
+            return true; // the gesture consumed the event
+        }
+        break;
+    case QEvent::MouseMove:
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseButtonRelease:
+    case QEvent::MouseButtonDblClick:
+        // While a two-finger gesture sequence is running, the fingers
+        // drive the viewport: drop the mouse events emulated from touch
+        // so the first finger does not keep drawing/panning meanwhile.
+        // Real mouse input (MouseEventNotSynthesized) passes through.
+        if (m_twoFingerGesture && isTouchEmulatedMouse(*static_cast<QMouseEvent *>(event))) {
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+    return QObject::eventFilter(watched, event);
+}
+
+bool Controller::handleTouchEvent(QTouchEvent *event)
+{
+    if (event->type() == QEvent::TouchCancel) {
+        if (m_pinchActive) {
+            applyTwoFingerPinchResult();
+        }
+        resetTwoFingerGesture();
+        return false;
+    }
+
+    // Track the finger set: released points leave, everything else stays.
+    for (const QEventPoint &point : event->points()) {
+        if (point.state() == QEventPoint::State::Released) {
+            m_activeTouchIds.remove(point.id());
+        } else {
+            m_activeTouchIds.insert(point.id());
+        }
+    }
+
+    if (m_activeTouchIds.size() < 2) {
+        // The pinch is over: commit whatever the gesture accumulated so far
+        // (the canvas currently shows the snapshot, not the real tiles).
+        if (m_pinchActive) {
+            applyTwoFingerPinchResult();
+        }
+        if (m_activeTouchIds.isEmpty()) {
+            resetTwoFingerGesture(); // the whole sequence is done
+        }
+        return false;
+    }
+
+    // Two or more fingers are down: this is a two-finger gesture sequence.
+    m_twoFingerGesture = true;
+
+    if (m_zoomInProgress) {
+        // A wheel zoom burst is still rendering; do not interleave.
+        return false;
+    }
+
+    // Platforms that emit native gestures for the same physical pinch
+    // (macOS/Wayland trackpads) are already driving the zoom through
+    // nativeGesture(): do not apply the touch-derived gesture on top of it.
+    if (m_lastNativeGestureTime != 0
+        && QDateTime::currentMSecsSinceEpoch() - m_lastNativeGestureTime < 500) {
+        return false;
+    }
+
+    auto *renderingContext{m_context->renderingContext()};
+    auto *canvas{renderingContext->canvas()};
+    auto *spatialContext{m_context->spatialContext()};
+
+    // Gesture participants: fingers directly over the canvas (touch on
+    // toolbars, dialogs or other windows does not count). Positions are
+    // converted to view coordinates (device px), like the mouse path does.
+    QHash<int, QPointF> candidates;
+    for (const QEventPoint &point : event->points()) {
+        if (point.state() == QEventPoint::State::Released) {
+            continue;
+        }
+        if (QApplication::widgetAt(point.globalPosition().toPoint()) != canvas) {
+            continue;
+        }
+        const QPoint local{canvas->mapFromGlobal(point.globalPosition().toPoint())};
+        candidates.insert(point.id(), QPointF{local} * canvas->scale());
+    }
+
+    if (candidates.size() < 2) {
+        return false;
+    }
+
+    // Pick stable anchors: keep the previous pair while both are still over
+    // the canvas, otherwise (re)anchor on two candidates without applying
+    // motion for this frame (avoids a jump when fingers are picked up or
+    // swapped).
+    QPointF p1;
+    QPointF p2;
+    if (m_pinchAnchorId1 != m_pinchAnchorId2
+        && candidates.contains(m_pinchAnchorId1)
+        && candidates.contains(m_pinchAnchorId2)) {
+        p1 = candidates.value(m_pinchAnchorId1);
+        p2 = candidates.value(m_pinchAnchorId2);
+    } else {
+        auto it = candidates.constBegin();
+        p1 = it.value();
+        m_pinchAnchorId1 = it.key();
+        ++it;
+        p2 = it.value();
+        m_pinchAnchorId2 = it.key();
+        m_pinchReanchor = true;
+    }
+
+    if (!m_pinchActive) {
+        // Start the gesture: snapshot the canvas, interrupt whatever tool
+        // operation was in progress (same pattern as the middle-button pan
+        // and the stylus-eraser tool switch).
+        m_pinchActive = true;
+        m_pinchBaseZoom = renderingContext->zoomFactor();
+        m_pinchBaseOffset = spatialContext->offsetPos();
+        m_pinchZoom = m_pinchBaseZoom;
+        m_pinchOffset = m_pinchBaseOffset;
+        m_pinchPixmap = canvas->canvasPixmap();
+        m_context->uiContext()->toolBar()->curTool().cleanup();
+    }
+
+    const QPointF mid{(p1 + p2) / 2};
+    const qreal dist{QLineF{p1, p2}.length()};
+
+    if (m_pinchReanchor) {
+        m_pinchReanchor = false;
+    } else if (m_pinchLastDist > qreal{1} && dist > qreal{1}) {
+        // 1) Pan: keep the world point under the moving midpoint fixed.
+        QPointF newOffset{m_pinchOffset + (m_pinchLastMid - mid) / m_pinchZoom};
+        // 2) Pinch zoom around the current midpoint.
+        const qreal ratio{dist / m_pinchLastDist};
+        const qreal newZoom{qBound(Common::zoomOutLimit, m_pinchZoom * ratio, Common::zoomInLimit)};
+        const QPointF worldUnderMid{mid / m_pinchZoom + newOffset};
+        newOffset = worldUnderMid - mid / newZoom;
+
+        // The page anchors the world origin at the viewport's top-left corner,
+        // so the offset can never go negative (Page::setOffsetPos enforces the
+        // same). Clamp here as well so the displayed snapshot and the state
+        // committed at the end of the gesture stay consistent.
+        m_pinchOffset = {qMax(qreal{0}, newOffset.x()), qMax(qreal{0}, newOffset.y())};
+        m_pinchZoom = newZoom;
+    }
+    m_pinchLastMid = mid;
+    m_pinchLastDist = dist;
+
+    // Show the gesture result as a transformed snapshot of the canvas start
+    // state (same idea as the wheel-zoom intermediate rendering): a world
+    // point w was at v0 = (w - baseOffset) * baseZoom in the snapshot and
+    // belongs at v1 = (w - offset) * zoom now, i.e. v1 = v0 * (zoom /
+    // baseZoom) + (baseOffset - offset) * baseZoom after scaling.
+    const qreal scale{m_pinchZoom / m_pinchBaseZoom};
+    const QPointF snapshotTranslation{(m_pinchBaseOffset - m_pinchOffset) * m_pinchBaseZoom};
+
+    canvas->setCanvasBg(canvas->canvasBg());
+    canvas->paintCanvas([&](QPainter &painter) -> void {
+        painter.scale(scale, scale);
+        painter.translate(snapshotTranslation);
+        painter.drawPixmap(0, 0, m_pinchPixmap);
+    });
+    renderingContext->markForUpdate();
+
+    return true;
+}
+
+void Controller::applyTwoFingerPinchResult()
+{
+    auto *renderingContext{m_context->renderingContext()};
+    auto *spatialContext{m_context->spatialContext()};
+
+    renderingContext->setZoomFactor(m_pinchZoom);
+    spatialContext->setOffsetPos(m_pinchOffset);
+    renderingContext->cacheGrid().markAllDirty();
+    renderingContext->itemCache().clear();
+    renderingContext->markForRender();
+    renderingContext->markForUpdate();
+
+    m_pinchActive = false;
+    m_pinchPixmap = QPixmap{};
+    m_pinchAnchorId1 = -1;
+    m_pinchAnchorId2 = -1;
+    m_pinchReanchor = false;
+}
+
+void Controller::resetTwoFingerGesture()
+{
+    m_twoFingerGesture = false;
+    m_pinchActive = false;
+    m_pinchReanchor = false;
+    m_pinchAnchorId1 = -1;
+    m_pinchAnchorId2 = -1;
+    m_pinchLastDist = 0;
+    m_activeTouchIds.clear();
+    m_pinchPixmap = QPixmap{};
+}
+
+bool Controller::isTouchEmulatedMouse(const QMouseEvent &event)
+{
+    const auto source{event.source()};
+    return source == Qt::MouseEventSynthesizedByQt || source == Qt::MouseEventSynthesizedBySystem;
 }
 
 #include "moc_controller.cpp"

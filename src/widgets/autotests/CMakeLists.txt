@@ -75,6 +75,7 @@ add_glownote_unittest(imagetooltest.cpp)
 add_glownote_unittest(pagetest.cpp)
 add_glownote_unittest(pagemanagertest.cpp)
 add_glownote_unittest(pagemodeltest.cpp)
+add_glownote_unittest(touchgesturetest.cpp)
 set_tests_properties(
     svgexporttest
     PROPERTIES

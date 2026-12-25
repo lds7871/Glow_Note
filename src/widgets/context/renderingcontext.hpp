@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include "libglownotewidgets_private_export.h"
 #include <QPointF>
 #include <QRect>
 #include <QTimer>
@@ -13,7 +14,7 @@ class ApplicationContext;
 class CacheGrid;
 class ItemCache;
 
-class RenderingContext : public QObject
+class LIBGLOWNOTEWIDGETS_TESTS_EXPORT RenderingContext : public QObject
 {
     Q_OBJECT
 public:
