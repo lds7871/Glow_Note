@@ -103,6 +103,7 @@ pyvenv.cfg
 
 # build
 build*/
+publish/
 release/
 archive/
 html/

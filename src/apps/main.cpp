@@ -5,6 +5,8 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QStyle>
+#include <QStyleFactory>
 
 #include <KIconTheme>
 #include <KLocalizedString>
@@ -34,6 +36,25 @@ int main(int argc, char *argv[])
     a.setWindowIcon(QIcon(u":/glownote/glownote.svg"_s));
 
     KStyleManager::initStyle();
+
+    // The app ships its own light/dark palettes (UIContext::themePalette())
+    // and therefore needs a style that actually honours the application
+    // palette. KStyleManager can only enforce a KDE style (Breeze & co.);
+    // on Windows those plugins are usually absent, so the platform default
+    // style (windows11 / windowsvista) stays active. Those native styles
+    // paint most elements with their own code plus the system accent color
+    // and ignore the palette: selection highlights vanish (dark mode), menu
+    // and item text render white-on-light (light mode), check indicators use
+    // the accent color, etc. Fusion ships with Qt on every platform and is
+    // fully palette-aware, so fall back to it whenever a native Windows
+    // style was resolved. On other platforms (or when a KDE style is
+    // available) this is a no-op.
+    if (const QStyle *const resolvedStyle = a.style()) {
+        if (QString::fromLatin1(resolvedStyle->metaObject()->className()).startsWith(QLatin1StringView("QWindows"))) {
+            a.setStyle(QStyleFactory::create(QStringLiteral("Fusion")));
+        }
+    }
+
     KLocalizedString::setApplicationDomain("glownote"_ba);
 
 #if HAVE_WHATSNEWSNGSUPPORT

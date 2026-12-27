@@ -4,7 +4,7 @@
 
 cmake_minimum_required(VERSION 3.27)
 
-set(GLOWNOTE_VERSION "1.0.43")
+set(GLOWNOTE_VERSION "1.11")
 project(glownote VERSION ${GLOWNOTE_VERSION})
 
 set(GLOWNOTE_LIB_VERSION "${GLOWNOTE_VERSION}")
@@ -216,6 +216,12 @@ endif()
 # 本地二次开发修改：安装 RPATH 使用相对路径，使安装到任意前缀（如 ~/.local）后
 # 仍能在同前缀的 lib/lib64 下找到本项目的库，实现可重定位安装
 set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib;$ORIGIN/../lib64")
+# 发布用便携式打包（AppImage/自带依赖的 tar 包）要求 RPATH 可传递：链接器
+# 默认发 DT_RUNPATH（只对本对象的直接依赖生效，不传递给间接依赖），打包后
+# 捆绑的 Qt/KF6 库自身依赖找不到彼此。改用传统 DT_RPATH（--disable-new-dtags
+# ），主程序的 RPATH 会沿依赖树继承，使 lib/ 内全部库可解析。
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--disable-new-dtags")
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,--disable-new-dtags")
 
 add_subdirectory(src)
 
