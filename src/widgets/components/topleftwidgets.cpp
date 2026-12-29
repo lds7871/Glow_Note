@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "iconmanager/iconmanager.hpp"
 #include "topleftwidgets.hpp"
 #include "context/uicontext.hpp"
 #include "glownoteglobalconfig.h"
@@ -30,7 +31,7 @@ TopLeftWidgets::TopLeftWidgets(ActionManager *actionManager, UIContext *uiContex
     const QSize iconSize{iconWidth, iconWidth};
 
     auto menuButton{new QToolButton{menuFrame}};
-    menuButton->setIcon(QIcon::fromTheme(u"application-menu"_s));
+    menuButton->setIcon(IconManager::uiIcon(u"application-menu"_s));
     menuButton->setAutoRaise(true);
     menuButton->setIconSize(iconSize);
     menuButton->setToolTip(i18nc("@info:tooltip", "Open Menu"));

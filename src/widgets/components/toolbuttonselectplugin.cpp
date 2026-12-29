@@ -42,7 +42,7 @@ QToolButton *createPluginToolButton(const PluginForm::PluginFormInfo &item, int 
     if (item.useCustomIcon) {
         IconManager::instance().setIcon(toolButton, item.iconName);
     } else {
-        toolButton->setIcon(QIcon::fromTheme(item.iconName));
+        toolButton->setIcon(IconManager::uiIcon(item.iconName));
     }
 
     return toolButton;
@@ -60,7 +60,7 @@ ToolButtonSelectPlugin::ToolButtonSelectPlugin(QWidget *parent)
 
     const int iconSize = style()->pixelMetric(QStyle::PM_ToolBarIconSize);
     setIconSize(QSize{iconSize, iconSize});
-    setIcon(QIcon::fromTheme(u"expand"_s));
+    setIcon(IconManager::uiIcon(u"expand"_s));
     setToolTip(i18nc("@info:tooltip", "More Tools"));
 
     setPopupMode(QToolButton::InstantPopup);

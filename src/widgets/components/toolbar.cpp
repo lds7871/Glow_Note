@@ -61,7 +61,7 @@ void ToolBar::addImageTool(const std::shared_ptr<Tool> &tool)
     auto btn = new QToolButton(this);
     btn->setFocusPolicy(Qt::NoFocus);
     btn->setToolTip(i18nc("@action:button", "Image"));
-    btn->setIcon(QIcon::fromTheme(tool->icon()));
+    btn->setIcon(IconManager::uiIcon(tool->icon()));
     btn->setAutoRaise(true);
     btn->setCheckable(true);
 
@@ -96,7 +96,7 @@ void ToolBar::addTool(const std::shared_ptr<Tool> &tool, Tool::Type type, const 
     if (tool->useCustomIcon()) {
         IconManager::instance().setIcon(btn, tool->icon());
     } else {
-        btn->setIcon(QIcon::fromTheme(tool->icon()));
+        btn->setIcon(IconManager::uiIcon(tool->icon()));
     }
 
     const int iconSize{style()->pixelMetric(QStyle::PM_ToolBarIconSize)};

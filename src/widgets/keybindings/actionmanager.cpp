@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "iconmanager/iconmanager.hpp"
 #include "actionmanager.hpp"
 
 #include <KActionCollection>
@@ -70,41 +71,57 @@ ActionManager::ActionManager(KActionCollection *actionCollection, ApplicationCon
     , m_actionCollection(actionCollection)
     , m_recentFiles(KStandardAction::openRecent(this, &ActionManager::openRecentFile, actionCollection))
 {
-    KStandardActions::preferences(this, &ActionManager::configureSettings, actionCollection);
-    KStandardActions::openNew(this, &ActionManager::newFile, actionCollection);
-    KStandardActions::save(this, &ActionManager::saveCurrentFile, actionCollection);
-    KStandardActions::saveAs(this, &ActionManager::saveAsNewFile, actionCollection);
-    KStandardActions::open(this, &ActionManager::openFile, actionCollection);
-    KStandardActions::undo(this, &ActionManager::undo, actionCollection)->setEnabled(false); // disabled initially
-    KStandardActions::redo(this, &ActionManager::redo, actionCollection)->setEnabled(false); // disabled initially
-    KStandardActions::copy(this, &ActionManager::copy, actionCollection);
-    KStandardActions::paste(this, &ActionManager::paste, actionCollection);
-    KStandardActions::zoomIn(this, &ActionManager::zoomIn, actionCollection)->setIcon(QIcon::fromTheme(u"value-increase"_s));
-    KStandardActions::zoomOut(this, &ActionManager::zoomOut, actionCollection)->setIcon(QIcon::fromTheme(u"value-decrease"_s));
-    KStandardActions::actualSize(this, &ActionManager::zoomReset, actionCollection)->setIcon(QIcon::fromTheme(u"zoom_reset"_s));
-    KStandardActions::selectAll(this, &ActionManager::selectAll, actionCollection);
+    // KStandardActions assigns theme icons internally with light-tuned
+    // colors; re-assign the palette-adapted icons (same KDE standard theme
+    // names) so menus and the HUD stay readable in dark mode.
+    KStandardActions::preferences(this, &ActionManager::configureSettings, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"configure"_s));
+    KStandardActions::openNew(this, &ActionManager::newFile, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"document-new"_s));
+    KStandardActions::save(this, &ActionManager::saveCurrentFile, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"document-save"_s));
+    KStandardActions::saveAs(this, &ActionManager::saveAsNewFile, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"document-save-as"_s));
+    KStandardActions::open(this, &ActionManager::openFile, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"document-open"_s));
+    auto *undoAction{KStandardActions::undo(this, &ActionManager::undo, actionCollection)};
+    undoAction->setIcon(IconManager::uiIcon(u"edit-undo"_s));
+    undoAction->setEnabled(false); // disabled initially
+    auto *redoAction{KStandardActions::redo(this, &ActionManager::redo, actionCollection)};
+    redoAction->setIcon(IconManager::uiIcon(u"edit-redo"_s));
+    redoAction->setEnabled(false); // disabled initially
+    KStandardActions::copy(this, &ActionManager::copy, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"edit-copy"_s));
+    KStandardActions::paste(this, &ActionManager::paste, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"edit-paste"_s));
+    KStandardActions::zoomIn(this, &ActionManager::zoomIn, actionCollection)->setIcon(IconManager::uiIcon(u"value-increase"_s));
+    KStandardActions::zoomOut(this, &ActionManager::zoomOut, actionCollection)->setIcon(IconManager::uiIcon(u"value-decrease"_s));
+    KStandardActions::actualSize(this, &ActionManager::zoomReset, actionCollection)->setIcon(IconManager::uiIcon(u"zoom_reset"_s));
+    KStandardActions::selectAll(this, &ActionManager::selectAll, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"edit-select-all"_s));
 
-    KStandardActions::keyBindings(this, &ActionManager::configureShortcuts, actionCollection);
+    KStandardActions::keyBindings(this, &ActionManager::configureShortcuts, actionCollection)
+        ->setIcon(IconManager::uiIcon(u"configure-shortcuts"_s));
 
     createAction(Action::ExportAsImage,
                  i18nc("@action", "Export as Image"),
                  {QKeySequence(QKeyCombination(Qt::CTRL | Qt::SHIFT, Qt::Key_E))},
                  this,
                  &ActionManager::exportToImage)
-        ->setIcon(QIcon::fromTheme(u"document-export"_s));
+        ->setIcon(IconManager::uiIcon(u"document-export"_s));
     createAction(Action::ExportSelectedElementsAsImage, i18nc("@action", "Export as Image"), {}, this, &ActionManager::exportSelectedElementsToImage)
-        ->setIcon(QIcon::fromTheme(u"document-export"_s));
+        ->setIcon(IconManager::uiIcon(u"document-export"_s));
     createAction(Action::GroupItems, i18nc("@action", "Group Items"), {QKeySequence(QKeyCombination(Qt::CTRL, Qt::Key_G))}, this, &ActionManager::groupItems)
-        ->setIcon(QIcon::fromTheme(u"object-group"_s));
+        ->setIcon(IconManager::uiIcon(u"object-group"_s));
     createAction(Action::UngroupItems,
                  i18nc("@action", "Ungroup Items"),
                  {QKeySequence(QKeyCombination(Qt::CTRL | Qt::SHIFT, Qt::Key_G))},
                  this,
                  &ActionManager::ungroupItems)
-        ->setIcon(QIcon::fromTheme(u"object-ungroup"_s));
+        ->setIcon(IconManager::uiIcon(u"object-ungroup"_s));
     createAction(Action::DeleteSelection, i18nc("@action", "Delete"), {QKeySequence::Delete}, this, &ActionManager::deleteSelection)
-        ->setIcon(QIcon::fromTheme(u"edit-delete"_s));
-    createAction(Action::Clear, i18nc("@action", "Clear Canvas"), {}, this, &ActionManager::clear)->setIcon(QIcon::fromTheme(u"edit-delete"_s));
+        ->setIcon(IconManager::uiIcon(u"edit-delete"_s));
+    createAction(Action::Clear, i18nc("@action", "Clear Canvas"), {}, this, &ActionManager::clear)->setIcon(IconManager::uiIcon(u"edit-delete"_s));
 
     createToolAction(Action::SwitchToFreeformTool,
                      i18nc("@action", "Freeform Tool"),
@@ -123,39 +140,39 @@ ActionManager::ActionManager(KActionCollection *actionCollection, ApplicationCon
 
     createAction(Action::SendToBack, i18nc("@action", "Send To Back"), {}, this, [this]() {
         zorderMove(ItemUtils::ZorderMove::SendToBack);
-    })->setIcon(QIcon::fromTheme(u"arrow-down-double"_s));
+    })->setIcon(IconManager::uiIcon(u"arrow-down-double"_s));
     createAction(Action::SendBackward, i18nc("@action", "Send Backward"), {}, this, [this]() {
         zorderMove(ItemUtils::ZorderMove::SendBackward);
-    })->setIcon(QIcon::fromTheme(u"arrow-down"_s));
+    })->setIcon(IconManager::uiIcon(u"arrow-down"_s));
     createAction(Action::BringForward, i18nc("@action", "Bring Forward"), {}, this, [this]() {
         zorderMove(ItemUtils::ZorderMove::BringForward);
-    })->setIcon(QIcon::fromTheme(u"arrow-up"_s));
+    })->setIcon(IconManager::uiIcon(u"arrow-up"_s));
     createAction(Action::BringToFront, i18nc("@action", "Bring To Front"), {}, this, [this]() {
         zorderMove(ItemUtils::ZorderMove::BringToFront);
-    })->setIcon(QIcon::fromTheme(u"arrow-up-double"_s));
+    })->setIcon(IconManager::uiIcon(u"arrow-up-double"_s));
 
     createAction(Action::AlignTop, i18nc("@action", "Align Top"), {}, this, [this]() {
         alignItems(ItemUtils::AlignType::AlignTop);
-    })->setIcon(QIcon::fromTheme(u"align-vertical-top"_s));
+    })->setIcon(IconManager::uiIcon(u"align-vertical-top"_s));
     createAction(Action::AlignVerticalCenter, i18nc("@action", "Center Vertically"), {}, this, [this]() {
         alignItems(ItemUtils::AlignType::AlignVerticalCenter);
-    })->setIcon(QIcon::fromTheme(u"align-vertical-center"_s));
+    })->setIcon(IconManager::uiIcon(u"align-vertical-center"_s));
     createAction(Action::AlignBottom, i18nc("@action", "Align Bottom"), {}, this, [this]() {
         alignItems(ItemUtils::AlignType::AlignBottom);
-    })->setIcon(QIcon::fromTheme(u"align-vertical-bottom"_s));
+    })->setIcon(IconManager::uiIcon(u"align-vertical-bottom"_s));
     createAction(Action::AlignLeft, i18nc("@action", "Align Left"), {}, this, [this]() {
         alignItems(ItemUtils::AlignType::AlignLeft);
-    })->setIcon(QIcon::fromTheme(u"align-horizontal-left"_s));
+    })->setIcon(IconManager::uiIcon(u"align-horizontal-left"_s));
     createAction(Action::AlignHorizontalCenter, i18nc("@action", "Center Horizontally"), {}, this, [this]() {
         alignItems(ItemUtils::AlignType::AlignHorizontalCenter);
-    })->setIcon(QIcon::fromTheme(u"align-horizontal-center"_s));
+    })->setIcon(IconManager::uiIcon(u"align-horizontal-center"_s));
     createAction(Action::AlignRight, i18nc("@action", "Align Right"), {}, this, [this]() {
         alignItems(ItemUtils::AlignType::AlignRight);
-    })->setIcon(QIcon::fromTheme(u"align-horizontal-right"_s));
+    })->setIcon(IconManager::uiIcon(u"align-horizontal-right"_s));
 
-    createAction(Action::LockItems, i18nc("@action", "Lock"), {}, this, &ActionManager::slotLock)->setIcon(QIcon::fromTheme(u"lock"_s));
+    createAction(Action::LockItems, i18nc("@action", "Lock"), {}, this, &ActionManager::slotLock)->setIcon(IconManager::uiIcon(u"lock"_s));
 
-    createAction(Action::UnLockItem, i18nc("@action", "Unlock"), {}, this, &ActionManager::slotUnLock)->setIcon(QIcon::fromTheme(u"unlock"_s));
+    createAction(Action::UnLockItem, i18nc("@action", "Unlock"), {}, this, &ActionManager::slotUnLock)->setIcon(IconManager::uiIcon(u"unlock"_s));
 
     createAction(Action::AddCustomElement, i18nc("@action", "Add to Library"), {}, this, &ActionManager::slotAddCustomElement);
 
@@ -164,20 +181,20 @@ ActionManager::ActionManager(KActionCollection *actionCollection, ApplicationCon
                  {QKeySequence(QKeyCombination(Qt::CTRL | Qt::SHIFT, Qt::Key_N))},
                  this,
                  &ActionManager::slotNewPage)
-        ->setIcon(QIcon::fromTheme(u"list-add"_s));
-    createAction(Action::DeletePage, i18nc("@action", "Delete Page"), {}, this, &ActionManager::slotDeletePage)->setIcon(QIcon::fromTheme(u"list-remove"_s));
+        ->setIcon(IconManager::uiIcon(u"list-add"_s));
+    createAction(Action::DeletePage, i18nc("@action", "Delete Page"), {}, this, &ActionManager::slotDeletePage)->setIcon(IconManager::uiIcon(u"list-remove"_s));
     createAction(Action::NextPage,
                  i18nc("@action", "Next Page"),
                  {QKeySequence(QKeyCombination(Qt::CTRL, Qt::Key_PageDown))},
                  this,
                  &ActionManager::slotNextPage)
-        ->setIcon(QIcon::fromTheme(u"go-next"_s));
+        ->setIcon(IconManager::uiIcon(u"go-next"_s));
     createAction(Action::PreviousPage,
                  i18nc("@action", "Previous Page"),
                  {QKeySequence(QKeyCombination(Qt::CTRL, Qt::Key_PageUp))},
                  this,
                  &ActionManager::slotPreviousPage)
-        ->setIcon(QIcon::fromTheme(u"go-previous"_s));
+        ->setIcon(IconManager::uiIcon(u"go-previous"_s));
 
     createAction(Action::Debug, i18nc("@action", "Debug"), {}, this, &ActionManager::slotDebug);
     actionCollection->readSettings();

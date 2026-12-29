@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
+#include "iconmanager/iconmanager.hpp"
 #include "textalignmentwidget.hpp"
 
 #include "common/constants.hpp"
@@ -32,7 +33,7 @@ TextAlignmentWidget::TextAlignmentWidget(QWidget *parent)
 
     m_alignLeft = new QToolButton(m_widget);
     m_alignLeft->setCheckable(true);
-    m_alignLeft->setIcon(QIcon::fromTheme(u"format-justify-left"_s));
+    m_alignLeft->setIcon(IconManager::uiIcon(u"format-justify-left"_s));
     m_alignLeft->setToolTip(i18nc("@info:tooltip", "Align Left"));
     m_alignLeft->setIconSize(size);
     m_alignLeft->setAutoRaise(true);
@@ -41,7 +42,7 @@ TextAlignmentWidget::TextAlignmentWidget(QWidget *parent)
 
     m_alignCenter = new QToolButton(m_widget);
     m_alignCenter->setCheckable(true);
-    m_alignCenter->setIcon(QIcon::fromTheme(u"format-justify-center"_s));
+    m_alignCenter->setIcon(IconManager::uiIcon(u"format-justify-center"_s));
     m_alignCenter->setToolTip(i18nc("@info:tooltip", "Align Center"));
     m_alignCenter->setIconSize(size);
     m_alignCenter->setAutoRaise(true);
@@ -50,7 +51,7 @@ TextAlignmentWidget::TextAlignmentWidget(QWidget *parent)
 
     m_alignRight = new QToolButton(m_widget);
     m_alignRight->setCheckable(true);
-    m_alignRight->setIcon(QIcon::fromTheme(u"format-justify-right"_s));
+    m_alignRight->setIcon(IconManager::uiIcon(u"format-justify-right"_s));
     m_alignRight->setToolTip(i18nc("@info:tooltip", "Align Right"));
     m_alignRight->setIconSize(size);
     m_alignRight->setAutoRaise(true);
@@ -59,7 +60,7 @@ TextAlignmentWidget::TextAlignmentWidget(QWidget *parent)
 
     m_alignJustify = new QToolButton(m_widget);
     m_alignJustify->setCheckable(true);
-    m_alignJustify->setIcon(QIcon::fromTheme(u"format-justify-fill"_s));
+    m_alignJustify->setIcon(IconManager::uiIcon(u"format-justify-fill"_s));
     m_alignJustify->setToolTip(i18nc("@info:tooltip", "Justify"));
     m_alignJustify->setIconSize(size);
     m_alignJustify->setAutoRaise(true);

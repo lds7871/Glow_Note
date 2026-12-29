@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
+#include "iconmanager/iconmanager.hpp"
 #include "backgroundstylewidget.hpp"
 #include "backgroundstyleactionswidget.h"
 #include "item/itemutils.hpp"
@@ -30,7 +31,7 @@ BackgroundStyleWidget::BackgroundStyleWidget(QWidget *parent)
     noneButton->setToolTip(i18nc("@info:tooltip", "None"));
     noneButton->setCheckable(true);
     // Laurent: wait for icons (from kde team)
-    noneButton->setIcon(QIcon::fromTheme(u"line_solid"_s));
+    noneButton->setIcon(IconManager::uiIcon(u"line_solid"_s));
     m_group->addButton(noneButton);
 
     auto solidButton{new BackgroundStyleActionsWidget(m_widget)};
@@ -39,7 +40,7 @@ BackgroundStyleWidget::BackgroundStyleWidget(QWidget *parent)
     solidButton->setToolTip(i18nc("@info:tooltip", "Solid"));
     solidButton->setCheckable(true);
     // Laurent: wait for icons (from kde team)
-    solidButton->setIcon(QIcon::fromTheme(u"line_solid"_s));
+    solidButton->setIcon(IconManager::uiIcon(u"line_solid"_s));
     m_group->addButton(solidButton);
 
     auto diagonalCrossButton{new BackgroundStyleActionsWidget(m_widget)};
@@ -48,7 +49,7 @@ BackgroundStyleWidget::BackgroundStyleWidget(QWidget *parent)
     diagonalCrossButton->setToolTip(i18nc("@info:tooltip", "Diagonal Cross"));
     diagonalCrossButton->setCheckable(true);
     // Laurent: wait for icons (from kde team)
-    diagonalCrossButton->setIcon(QIcon::fromTheme(u"line_solid"_s));
+    diagonalCrossButton->setIcon(IconManager::uiIcon(u"line_solid"_s));
     m_group->addButton(diagonalCrossButton);
 
     auto diagonalButton{new BackgroundStyleActionsWidget(m_widget)};
@@ -57,7 +58,7 @@ BackgroundStyleWidget::BackgroundStyleWidget(QWidget *parent)
     diagonalButton->setToolTip(i18nc("@info:tooltip", "Diagonal"));
     diagonalButton->setCheckable(true);
     // Laurent: wait for icons (from kde team)
-    diagonalButton->setIcon(QIcon::fromTheme(u"line_solid"_s));
+    diagonalButton->setIcon(IconManager::uiIcon(u"line_solid"_s));
     m_group->addButton(diagonalButton);
 
     layout->addWidget(noneButton);

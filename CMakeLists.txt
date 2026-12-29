@@ -4,7 +4,7 @@
 
 cmake_minimum_required(VERSION 3.27)
 
-set(GLOWNOTE_VERSION "1.11")
+set(GLOWNOTE_VERSION "1.20")
 project(glownote VERSION ${GLOWNOTE_VERSION})
 
 set(GLOWNOTE_LIB_VERSION "${GLOWNOTE_VERSION}")

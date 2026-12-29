@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "iconmanager/iconmanager.hpp"
 #include "autosavewidget.hpp"
 #include "dialog/general/configuregeneralwidget.hpp"
 
@@ -34,7 +35,7 @@ AutoSaveWidget::AutoSaveWidget(QWidget *parent)
     auto pathLabel{new QLabel(i18n("Directory for automatic saving"), this)};
     auto pathLayout{new QHBoxLayout{m_pathWidget}};
     auto pathBrowseButton{new QToolButton{m_pathWidget}};
-    pathBrowseButton->setIcon(QIcon::fromTheme(u"folder-open"_s));
+    pathBrowseButton->setIcon(IconManager::uiIcon(u"folder-open"_s));
 
     pathLayout->addWidget(m_path);
     pathLayout->addWidget(pathBrowseButton);

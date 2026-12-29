@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "iconmanager/iconmanager.hpp"
 #include "bottomleftwidgets.hpp"
 #include "common/constants.hpp"
 #include "context/uicontext.hpp"
@@ -32,7 +33,7 @@ BottomLeftWidgets::BottomLeftWidgets(ActionManager *actionManager, PageManager *
 
     // Hamburger menu
     auto hamburgerMenu{new QToolButton{this}};
-    hamburgerMenu->setIcon(QIcon::fromTheme(u"application-menu"_s));
+    hamburgerMenu->setIcon(IconManager::uiIcon(u"application-menu"_s));
     hamburgerMenu->setIconSize(iconSize);
 
     // Zoom controls

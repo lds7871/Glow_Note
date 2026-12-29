@@ -2,6 +2,7 @@
  * SPDX-FileCopyrightText: 2026 The GlowNote Project contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#include "iconmanager/iconmanager.hpp"
 #include "syncconnectionwidget.hpp"
 
 #include "glownoteglobalconfig.h"
@@ -34,7 +35,7 @@ SyncConnectionWidget::SyncConnectionWidget(QWidget *parent)
     m_url->setClearButtonEnabled(true);
 
     m_testButton->setText(i18n("Test Connection"));
-    m_testButton->setIcon(QIcon::fromTheme(u"network-connectivity-indicator-symbolic"_s));
+    m_testButton->setIcon(IconManager::uiIcon(u"network-connectivity-indicator-symbolic"_s));
     connect(m_testButton, &QPushButton::clicked, this, &SyncConnectionWidget::slotTestConnection);
 
     connect(m_url, &QLineEdit::textChanged, this, &SyncConnectionWidget::serverUrlEdited);

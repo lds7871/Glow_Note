@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include "iconmanager/iconmanager.hpp"
 #include "configuresettingsdialog.hpp"
 #include "general/configuregeneralwidget.hpp"
 #include "input/configureinputwidget.hpp"
@@ -35,24 +36,24 @@ ConfigureSettingsDialog::ConfigureSettingsDialog(QWidget *parent)
 
     const QString generalPageName = i18n("General");
     mConfigureGeneralWidgetPage = new KPageWidgetItem(mConfigureGeneralWidget, generalPageName);
-    mConfigureGeneralWidgetPage->setIcon(QIcon::fromTheme(u"settings-configure"_s));
+    mConfigureGeneralWidgetPage->setIcon(IconManager::uiIcon(u"settings-configure"_s));
     addPage(mConfigureGeneralWidgetPage);
 
     const QString inputPageName = i18n("Input");
     mConfigureInputWidgetPage = new KPageWidgetItem(mConfigureInputWidget, inputPageName);
-    mConfigureInputWidgetPage->setIcon(QIcon::fromTheme(u"dialog-input-devices-symbolic"_s));
+    mConfigureInputWidgetPage->setIcon(IconManager::uiIcon(u"dialog-input-devices-symbolic"_s));
     addPage(mConfigureInputWidgetPage);
 
     const QString syncPageName = i18n("Data Sync");
     mConfigureSyncWidgetPage = new KPageWidgetItem(mConfigureSyncWidget, syncPageName);
-    mConfigureSyncWidgetPage->setIcon(QIcon::fromTheme(u"folder-sync-symbolic"_s));
+    mConfigureSyncWidgetPage->setIcon(IconManager::uiIcon(u"folder-sync-symbolic"_s));
     addPage(mConfigureSyncWidgetPage);
 
 
 #if WITH_DBUS
     const QString miscPageName = i18n("Misc");
     mConfigureMiscWidgetPage = new KPageWidgetItem(mConfigureMiscWidget, miscPageName);
-    mConfigureMiscWidgetPage->setIcon(QIcon::fromTheme(u"preferences-other"_s));
+    mConfigureMiscWidgetPage->setIcon(IconManager::uiIcon(u"preferences-other"_s));
     addPage(mConfigureMiscWidgetPage);
 #endif
     buttonBox()->setStandardButtons(QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::RestoreDefaults);

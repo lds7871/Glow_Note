@@ -57,7 +57,13 @@ void Frame::paintEvent([[maybe_unused]] QPaintEvent *event)
     // repaint in this pass; without this base, repeated HUD repaints would
     // compound the alpha and slowly turn the panel opaque again.
     if (Canvas *canvas = canvasWidget()) {
-        const QPoint inCanvas{mapTo(canvas, QPoint{0, 0})};
+        // The HUD frames are siblings of the canvas in the board layout, not
+        // descendants. QWidget::mapTo() is only defined between widgets in a
+        // parent-child relation; for unrelated widgets it degenerates to
+        // global coordinates, which drags the window's screen offset into
+        // the source rect and misaligns the translucent background. Map
+        // through global coordinates instead -- valid for any two widgets.
+        const QPoint inCanvas{canvas->mapFromGlobal(mapToGlobal(QPoint{0, 0}))};
         const qreal scale{canvas->scale()};
         const QRectF source{inCanvas.x() * scale, inCanvas.y() * scale,
                             rect().width() * scale, rect().height() * scale};

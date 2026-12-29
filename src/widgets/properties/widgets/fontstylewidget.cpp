@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
+#include "iconmanager/iconmanager.hpp"
 #include "fontstylewidget.hpp"
 #include <QHBoxLayout>
 #include <QStyle>
@@ -30,7 +31,7 @@ FontStyleWidget::FontStyleWidget(QWidget *parent)
     m_bold = new QToolButton(m_widget);
     m_bold->setObjectName("m_bold");
     m_bold->setCheckable(true);
-    m_bold->setIcon(QIcon::fromTheme(u"format-text-bold"_s));
+    m_bold->setIcon(IconManager::uiIcon(u"format-text-bold"_s));
     m_bold->setToolTip(i18nc("@info:tooltip", "Bold"));
     m_bold->setIconSize(size);
     m_bold->setAutoRaise(true);
@@ -39,7 +40,7 @@ FontStyleWidget::FontStyleWidget(QWidget *parent)
     m_italic = new QToolButton(m_widget);
     m_italic->setObjectName("m_italic");
     m_italic->setCheckable(true);
-    m_italic->setIcon(QIcon::fromTheme(u"format-text-italic"_s));
+    m_italic->setIcon(IconManager::uiIcon(u"format-text-italic"_s));
     m_italic->setToolTip(i18nc("@info:tooltip", "Italic"));
     m_italic->setIconSize(size);
     m_italic->setAutoRaise(true);
@@ -48,7 +49,7 @@ FontStyleWidget::FontStyleWidget(QWidget *parent)
     m_underlined = new QToolButton(m_widget);
     m_underlined->setObjectName("m_underlined");
     m_underlined->setCheckable(true);
-    m_underlined->setIcon(QIcon::fromTheme(u"format-text-underline"_s));
+    m_underlined->setIcon(IconManager::uiIcon(u"format-text-underline"_s));
     m_underlined->setToolTip(i18nc("@info:tooltip", "Underlined"));
     m_underlined->setIconSize(size);
     m_underlined->setAutoRaise(true);
@@ -57,7 +58,7 @@ FontStyleWidget::FontStyleWidget(QWidget *parent)
     m_strikethrough = new QToolButton(m_widget);
     m_strikethrough->setObjectName("m_strikethrough");
     m_strikethrough->setCheckable(true);
-    m_strikethrough->setIcon(QIcon::fromTheme(u"format-text-strikethrough"_s));
+    m_strikethrough->setIcon(IconManager::uiIcon(u"format-text-strikethrough"_s));
     m_strikethrough->setToolTip(i18nc("@info:tooltip", "Strikethrough"));
     m_strikethrough->setIconSize(size);
     m_strikethrough->setAutoRaise(true);

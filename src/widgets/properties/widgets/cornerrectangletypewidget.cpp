@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#include "iconmanager/iconmanager.hpp"
 #include "cornerrectangletypewidget.hpp"
 #include "buttonactionswidget.hpp"
 #include "item/itemutils.hpp"
@@ -25,7 +26,7 @@ CornerRectangleTypeWidget::CornerRectangleTypeWidget(QWidget *parent)
     roundedCornerButton->setObjectName(u"roundedCornerButton"_s);
     roundedCornerButton->setToolTip(i18nc("@info:tooltip", "Rounded Corner"));
     roundedCornerButton->setCheckable(true);
-    roundedCornerButton->setIcon(QIcon::fromTheme(u"tool_rounded_rectangle"_s));
+    roundedCornerButton->setIcon(IconManager::uiIcon(u"tool_rounded_rectangle"_s));
     roundedCornerButton->setProperty("corner-rectangle-type", ItemUtils::convertItemCornerRectangleTypeEnumToString(Item::CornerRectangleType::Rounded));
     m_group->addButton(roundedCornerButton);
 
@@ -33,7 +34,7 @@ CornerRectangleTypeWidget::CornerRectangleTypeWidget(QWidget *parent)
     pointedCornerButton->setObjectName(u"pointedCornerButton"_s);
     pointedCornerButton->setToolTip(i18nc("@info:tooltip", "Pointed Corner"));
     pointedCornerButton->setCheckable(true);
-    pointedCornerButton->setIcon(QIcon::fromTheme(u"tool_rectangle"_s));
+    pointedCornerButton->setIcon(IconManager::uiIcon(u"tool_rectangle"_s));
     pointedCornerButton->setProperty("corner-rectangle-type", ItemUtils::convertItemCornerRectangleTypeEnumToString(Item::CornerRectangleType::Pointed));
     m_group->addButton(pointedCornerButton);
 

@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#include "iconmanager/iconmanager.hpp"
 #include "toolbuttonspluginwidget.hpp"
 #include "iconmanager/iconmanager.hpp"
 #include "toolbuttonplugin.hpp"
@@ -46,7 +47,7 @@ void ToolButtonsPluginWidget::slotToolActivated(const PluginForm::PluginFormInfo
     if (item.useCustomIcon) {
         IconManager::instance().setIcon(mToolButtonPlugin, item.iconName);
     } else {
-        mToolButtonPlugin->setIcon(QIcon::fromTheme(item.iconName));
+        mToolButtonPlugin->setIcon(IconManager::uiIcon(item.iconName));
     }
 
     Q_EMIT toolChanged(*mTool);

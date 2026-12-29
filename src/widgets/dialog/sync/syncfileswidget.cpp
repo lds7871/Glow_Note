@@ -2,6 +2,7 @@
  * SPDX-FileCopyrightText: 2026 The GlowNote Project contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#include "iconmanager/iconmanager.hpp"
 #include "syncfileswidget.hpp"
 
 #include "glownoteglobalconfig.h"
@@ -65,11 +66,11 @@ SyncFilesWidget::SyncFilesWidget(QWidget *parent)
     m_table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
 
     m_refreshButton->setText(i18n("Refresh"));
-    m_refreshButton->setIcon(QIcon::fromTheme(u"view-refresh-symbolic"_s));
+    m_refreshButton->setIcon(IconManager::uiIcon(u"view-refresh-symbolic"_s));
     connect(m_refreshButton, &QPushButton::clicked, this, &SyncFilesWidget::refreshFiles);
 
     m_downloadButton->setText(i18n("Download"));
-    m_downloadButton->setIcon(QIcon::fromTheme(u"document-save-symbolic"_s));
+    m_downloadButton->setIcon(IconManager::uiIcon(u"document-save-symbolic"_s));
     m_downloadButton->setEnabled(false);
     connect(m_downloadButton, &QPushButton::clicked, this, &SyncFilesWidget::slotDownloadSelected);
 

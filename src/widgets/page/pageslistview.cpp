@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#include "iconmanager/iconmanager.hpp"
 #include "pageslistview.hpp"
 #include "keybindings/actionmanager.hpp"
 #include "pagemodel.hpp"
@@ -138,20 +139,20 @@ void PagesListView::contextMenuEvent(QContextMenuEvent *event)
         const int row{index.row()};
         const int count{model()->rowCount()};
         menu.addSeparator();
-        menu.addAction(QIcon::fromTheme(u"edit-rename"_s), i18nc("@action", "Rename…"), this, [this, index]() {
+        menu.addAction(IconManager::uiIcon(u"edit-rename"_s), i18nc("@action", "Rename…"), this, [this, index]() {
             edit(index);
         });
-        auto moveUpAction = menu.addAction(QIcon::fromTheme(u"go-up"_s), i18nc("@action", "Move Up"), this, [this, row]() {
+        auto moveUpAction = menu.addAction(IconManager::uiIcon(u"go-up"_s), i18nc("@action", "Move Up"), this, [this, row]() {
             movePage(row, row - 1);
         });
         moveUpAction->setEnabled(row > 0);
-        auto moveDownAction = menu.addAction(QIcon::fromTheme(u"go-down"_s), i18nc("@action", "Move Down"), this, [this, row]() {
+        auto moveDownAction = menu.addAction(IconManager::uiIcon(u"go-down"_s), i18nc("@action", "Move Down"), this, [this, row]() {
             movePage(row, row + 2);
         });
         moveDownAction->setEnabled(row < count - 1);
         if (count > 1) {
             menu.addSeparator();
-            menu.addAction(QIcon::fromTheme(u"list-remove"_s), i18nc("@action", "Delete Page"), this, [this, row]() {
+            menu.addAction(IconManager::uiIcon(u"list-remove"_s), i18nc("@action", "Delete Page"), this, [this, row]() {
                 mActionManager->deletePage(row);
             });
         }
